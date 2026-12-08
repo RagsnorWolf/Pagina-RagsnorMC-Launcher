@@ -4,60 +4,78 @@
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
+/* Paleta tomada del mundo: noche en el bosque (dark) y día de arena (light).
+   Los tonos duros vienen del juego: pasto, tierra, piedra, diamante, oro,
+   redstone. Nada de azules corporativos. */
 :root {
-  --bg: #0B0F14;
-  --bg-rgb: 11, 15, 20;
-  --bg-2: #0E131A;
-  --surface-1: rgba(255, 255, 255, 0.045);
+  --bg: #0A0E0B;
+  --bg-rgb: 10, 14, 11;
+  --bg-2: #0D130F;
+  --surface-1: rgba(255, 255, 255, 0.05);
   --surface-2: rgba(255, 255, 255, 0.022);
-  --surface-solid: #111821;
-  --text: #F8FAFC;
-  --text-2: #A3B0C2;
-  --text-3: #7E8CA0;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.15);
-  --glass: rgba(255, 255, 255, 0.04);
-  --glass-strong: rgba(17, 24, 39, 0.72);
-  --nav-bg: rgba(11, 15, 20, 0.74);
-  --accent: #E85D4C;
-  --accent-rgb: 232, 93, 76;
-  --accent-display: #E85D4C;
-  --accent-ink: #F07B6C;
-  --accent-cta: #C9432F;
+  --surface-solid: #121A14;
+  --panel-1: #1B241C;
+  --panel-2: #131A14;
+  --text: #F3F7EE;
+  --text-2: #A9B8A6;
+  --text-3: #7F9182;
+  --line: rgba(210, 255, 199, 0.1);
+  --line-strong: rgba(210, 255, 199, 0.2);
+  --glass: rgba(255, 255, 255, 0.045);
+  --glass-strong: rgba(14, 22, 16, 0.78);
+  --nav-bg: rgba(10, 14, 11, 0.76);
+  --accent: #7CCB3F;
+  --accent-rgb: 124, 203, 63;
+  --accent-display: #8FE04A;
+  --accent-ink: #A6EE6B;
+  --accent-cta: #4E8F22;
+  --diamond: #43E7D0;
+  --gold: #FFC93C;
+  --redstone: #E2533C;
   --green: #22C55E;
-  --green-ink: #4ADE80;
-  --grid-line: rgba(255, 255, 255, 0.05);
-  --toast-bg: rgba(17, 24, 39, 0.94);
-  --shadow-card: 0 30px 70px -45px rgba(0, 0, 0, 0.85);
+  --green-ink: #7BE495;
+  --grid-line: rgba(255, 255, 255, 0.042);
+  --toast-bg: rgba(19, 26, 20, 0.96);
+  --shadow-card: 0 30px 70px -45px rgba(0, 0, 0, 0.9);
+  --title-shadow: 0 3px 0 rgba(0, 0, 0, 0.32);
   --font-display: "Clash Display", "Satoshi", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-pixel: "Silkscreen", "Press Start 2P", ui-monospace, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 [data-theme="light"] {
-  --bg: #F7F8FA;
-  --bg-rgb: 247, 248, 250;
-  --bg-2: #FFFFFF;
-  --surface-1: #FFFFFF;
-  --surface-2: #FBFCFD;
-  --surface-solid: #FFFFFF;
-  --text: #0B0F14;
-  --text-2: #475569;
-  --text-3: #5F6F84;
-  --line: rgba(11, 15, 20, 0.09);
-  --line-strong: rgba(11, 15, 20, 0.17);
+  --bg: #EDE6D4;
+  --bg-rgb: 237, 230, 212;
+  --bg-2: #F6F0E0;
+  --surface-1: #FFFDF7;
+  --surface-2: #FAF4E6;
+  --surface-solid: #FFFDF7;
+  --panel-1: #FFFDF7;
+  --panel-2: #F1E9D7;
+  --text: #1D2418;
+  --text-2: #4C5745;
+  --text-3: #6A7561;
+  --line: rgba(29, 36, 24, 0.11);
+  --line-strong: rgba(29, 36, 24, 0.2);
   --glass: rgba(255, 255, 255, 0.72);
-  --glass-strong: rgba(255, 255, 255, 0.92);
-  --nav-bg: rgba(247, 248, 250, 0.84);
-  --accent-rgb: 201, 67, 47;
-  --accent-display: #C9432F;
-  --accent-ink: #C9432F;
-  --green-ink: #15803D;
-  --grid-line: rgba(11, 15, 20, 0.06);
-  --toast-bg: rgba(255, 255, 255, 0.96);
-  --shadow-card: 0 24px 60px -40px rgba(15, 23, 42, 0.22);
+  --glass-strong: rgba(255, 253, 246, 0.93);
+  --nav-bg: rgba(237, 230, 212, 0.86);
+  --accent: #4E9A21;
+  --accent-rgb: 78, 154, 33;
+  --accent-display: #3F8A18;
+  --accent-ink: #35750F;
+  --accent-cta: #3F7D16;
+  --diamond: #0E8C7E;
+  --gold: #B0761A;
+  --redstone: #C1412C;
+  --green-ink: #2F7A16;
+  --grid-line: rgba(29, 36, 24, 0.07);
+  --toast-bg: rgba(255, 253, 246, 0.96);
+  --shadow-card: 0 24px 60px -40px rgba(45, 40, 25, 0.28);
+  --title-shadow: 0 3px 0 rgba(0, 0, 0, 0.09);
 }
 
 /* ---------- Reset / base ---------- */
@@ -788,7 +806,7 @@ body.menu-open .site-header {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(460px circle at var(--mx, 68%) var(--my, 38%), rgba(232, 93, 76, 0.11), transparent 68%);
+  background: radial-gradient(460px circle at var(--mx, 68%) var(--my, 38%), rgba(var(--accent-rgb), 0.13), transparent 68%);
   opacity: 0;
   transition: opacity 0.4s ease;
 }
@@ -2748,8 +2766,8 @@ html.js body:not(.loaded) .hero-anim {
   inset: -12% -18% -26% -12%;
   z-index: 0;
   pointer-events: none;
-  opacity: .55;
-  filter: blur(16px) saturate(1.3) brightness(1);
+  opacity: .42;
+  filter: blur(18px) saturate(1.18) brightness(.92);
   transform: scale(1.06);
   -webkit-mask-image: radial-gradient(50% 66% at 78% 46%, #000 0%, rgba(0,0,0,.7) 48%, transparent 84%);
   mask-image: radial-gradient(50% 66% at 78% 46%, #000 0%, rgba(0,0,0,.7) 48%, transparent 84%);
@@ -2767,7 +2785,7 @@ html.js body:not(.loaded) .hero-anim {
 }
 @keyframes diorama-in { from { opacity: 0 } to { opacity: 1 } }
 
-[data-theme="light"] .hero-diorama { opacity: .32; filter: blur(26px) saturate(1.1) brightness(1.06); }
+[data-theme="light"] .hero-diorama { opacity: .26; filter: blur(26px) saturate(1.1) brightness(1.06); }
 
 @media (max-width: 1100px) {
   .hero-diorama { inset: -10% -22% -22% -14%; opacity: .42; filter: blur(24px) saturate(1.2); }
@@ -2781,4 +2799,392 @@ html.js body:not(.loaded) .hero-anim {
 @media (prefers-reduced-motion: reduce) {
   .hero-diorama { filter: blur(24px) saturate(1.15); }
   .hero-diorama video { animation: none; }
+}
+
+
+/* ==========================================================================
+   CAPA MINECRAFT
+   --------------------------------------------------------------------------
+   Todo lo del juego: tipografía de píxel, marcos de GUI con bisel, texturas
+   de 16x16 generadas a mano (tools/gen_tex.py) y la franja de tierra del
+   horizonte. Se aplica sobre el sistema de tokens, no lo reemplaza.
+   ========================================================================== */
+
+/* ---------- 1. Tipografía de píxel en etiquetas y controles ---------- */
+.eyebrow,
+.eyebrow .mono,
+.label,
+.pill,
+.chip,
+.social-tag,
+.brand-tag,
+.toast,
+.loader-row,
+.nav-cta,
+.btn,
+.step-num,
+.hero-meta {
+  font-family: var(--font-pixel);
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.eyebrow { font-size: 11px; line-height: 1.4; }
+.eyebrow .mono { font-size: 11px; }
+.label { font-size: 9px; letter-spacing: .02em; }
+.pill { font-size: 9px; padding: 5px 8px; line-height: 1.6; }
+.chip { font-size: 9px; }
+.social-tag { font-size: 9px; }
+.brand-tag { font-size: 9px; }
+.hero-meta { font-size: 10px; }
+.hero-stats dt { font-family: var(--font-pixel); font-size: 9px; letter-spacing: 0; }
+.loader-row { font-size: 9px; }
+
+/* ---------- 2. Botones: bisel de GUI ---------- */
+.btn {
+  border-radius: 0;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  font-size: 12px;
+  line-height: 1;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.2),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.38);
+  transition: background-color .12s ease, box-shadow .12s ease, transform .06s ease;
+  overflow: hidden;
+}
+.btn-sm { font-size: 10px; }
+.btn-lg { font-size: 13px; }
+.btn-xl { font-size: 15px; }
+.btn svg { flex: none; }
+
+.btn-primary {
+  background: linear-gradient(180deg, #79C63D 0%, #4C8B21 100%);
+  border-color: rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.24),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.38);
+}
+.btn-primary::before { display: none; }
+.btn-primary:hover {
+  background: linear-gradient(180deg, #8ADB4B 0%, #56991F 100%);
+  transform: none;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.3),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.38),
+    0 0 0 3px rgba(var(--accent-rgb), 0.22);
+}
+.btn-primary:active {
+  transform: none;
+  background: linear-gradient(180deg, #46801E 0%, #3A6A19 100%);
+  box-shadow:
+    inset 3px 3px 0 rgba(0, 0, 0, 0.42),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-ghost {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+  border-color: rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.14),
+    inset -3px -3px 0 rgba(0, 0, 0, 0.3);
+}
+.btn-ghost:hover {
+  transform: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.07));
+  border-color: var(--line-strong);
+}
+.btn-ghost:active {
+  box-shadow:
+    inset 3px 3px 0 rgba(0, 0, 0, 0.35),
+    inset -2px -2px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- 3. Piezas chicas: pills, iconos, pasos ---------- */
+.pill, .chip, .icon-btn, .toast, .step-num, .brand-tag { border-radius: 0; }
+.icon-btn {
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.12),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.32);
+}
+.icon-btn:hover { border-color: var(--line-strong); }
+.status-dot { border-radius: 0; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.step-num { border-radius: 0; font-family: var(--font-pixel); font-size: 10px; }
+.hero-meta i { border-radius: 0; width: 4px; height: 4px; }
+
+/* ---------- 4. Paneles con textura (GUI del juego) ---------- */
+.card,
+.social-card,
+.server-card,
+.download-card,
+.spec-card,
+.install-card,
+.faq-item,
+.ip-box,
+.hash-box,
+.dl-side {
+  border-radius: 0;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  background-color: var(--panel-2);
+  background-image:
+    linear-gradient(180deg, rgba(19, 26, 20, 0.74), rgba(15, 21, 16, 0.9)),
+    url("assets/textures/cobble-64.png");
+  background-size: auto, 64px 64px;
+  background-repeat: repeat, repeat;
+  background-blend-mode: normal, soft-light;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.07),
+    inset -2px -2px 0 rgba(0, 0, 0, 0.4),
+    var(--shadow-card);
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .social-card,
+[data-theme="light"] .server-card,
+[data-theme="light"] .download-card,
+[data-theme="light"] .spec-card,
+[data-theme="light"] .install-card,
+[data-theme="light"] .faq-item,
+[data-theme="light"] .ip-box,
+[data-theme="light"] .hash-box,
+[data-theme="light"] .dl-side {
+  border-color: rgba(90, 78, 55, 0.45);
+  background-image:
+    linear-gradient(180deg, rgba(255, 253, 247, 0.8), rgba(246, 240, 230, 0.92)),
+    url("assets/textures/cobble-64.png");
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, 0.85),
+    inset -2px -2px 0 rgba(120, 105, 78, 0.22),
+    var(--shadow-card);
+}
+
+.dl-side-head, .spec-head { border-bottom: 1px solid var(--line); }
+.ip-box, .hash-box { padding: 14px 16px; }
+
+/* ---------- 5. Secciones y franjas de terreno ---------- */
+.section-alt {
+  background-color: var(--bg-2);
+  background-image:
+    linear-gradient(180deg, rgba(var(--bg-rgb), 0.88), rgba(var(--bg-rgb), 0.93)),
+    url("assets/textures/stone-64.png");
+  background-size: auto, 64px 64px;
+  background-repeat: repeat, repeat;
+  background-blend-mode: normal, soft-light;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.mc-ground {
+  position: relative;
+  z-index: 1;
+  height: 64px;
+  margin: 0;
+  background-image: url("assets/textures/grass-side-64.png");
+  background-size: 64px 64px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  box-shadow:
+    inset 0 5px 0 rgba(255, 255, 255, 0.07),
+    0 24px 48px -24px rgba(0, 0, 0, 0.9);
+}
+.mc-ground::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+.mc-ground::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 6px;
+  background-image: url("assets/textures/dirt.png");
+  background-size: 32px 32px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+  opacity: .85;
+}
+
+.site-footer {
+  background-color: #070B08;
+  background-image:
+    linear-gradient(180deg, rgba(7, 11, 8, 0.78), rgba(7, 11, 8, 0.86)),
+    url("assets/textures/bedrock-64.png");
+  background-size: auto, 64px 64px;
+  background-repeat: repeat, repeat;
+  background-blend-mode: normal, soft-light;
+  border-top: 2px solid rgba(255, 255, 255, 0.06);
+}
+[data-theme="light"] .site-footer {
+  background-color: #E1D7C0;
+  background-image:
+    linear-gradient(180deg, rgba(225, 215, 192, 0.82), rgba(216, 206, 182, 0.9)),
+    url("assets/textures/bedrock-64.png");
+  border-top: 2px solid rgba(120, 105, 78, 0.25);
+}
+
+/* ---------- 6. Loader: pantalla de "generando mundo" ---------- */
+.loader {
+  background-color: var(--bg);
+  background-image: url("assets/textures/dirt.png");
+  background-size: 96px 96px;
+  background-repeat: repeat;
+  background-blend-mode: soft-light;
+}
+.loader-halo { background: radial-gradient(circle, rgba(var(--accent-rgb), 0.3), transparent 68%); }
+.loader-word {
+  font-family: var(--font-pixel);
+  font-size: 21px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: var(--title-shadow);
+}
+.loader-bar {
+  height: 12px;
+  border-radius: 0;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.5);
+}
+.loader-bar span {
+  background: linear-gradient(180deg, #A6EE6B 0%, #4E8F22 100%);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- 7. Barra de progreso como barra de XP ---------- */
+.read-bar {
+  height: 7px;
+  background: linear-gradient(180deg, #9BEA55 0%, #4E8F22 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+.read-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 13px);
+  pointer-events: none;
+}
+[data-theme="light"] .read-bar {
+  background: linear-gradient(180deg, #7FD63B 0%, #3F7D16 100%);
+}
+
+/* ---------- 8. Navegación y detalles ---------- */
+.desktop-nav a::after {
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+.desktop-nav a { font-size: 13px; }
+.mobile-nav a .mono { font-family: var(--font-pixel); font-size: 10px; letter-spacing: 0; }
+.hero-title, .sec-title, .server-title, .faq-q, .about-copy h2 {
+  text-shadow: var(--title-shadow);
+}
+.hero-badge { border-radius: 0; }
+.hero-badge::after { border-radius: 0; }
+.version-picker, .swatches, .lang-toggle { border-radius: 0; }
+.text-link { font-family: var(--font-pixel); font-size: 10px; text-transform: uppercase; }
+
+/* ---------- 9. Scrollbar, selección, foco ---------- */
+::selection { background: rgba(var(--accent-rgb), 0.38); color: var(--text); }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.35); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6B7A5E 0%, #3B4733 100%);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55), inset 2px 2px 0 rgba(255, 255, 255, 0.18);
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #7E8F6F 0%, #48563D 100%); }
+[data-theme="light"] ::-webkit-scrollbar-track { background: rgba(120, 105, 78, 0.14); }
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #A08F6C 0%, #75664A 100%);
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0; }
+
+/* ---------- 10. Respeta a quien pidió menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .read-bar::after { display: none; }
+}
+
+/* ---------- 11. Cielo: nubes de bloque ---------- */
+.hero-clouds {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(44vh, 390px);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: .38;
+}
+.hero-clouds::before,
+.hero-clouds::after {
+  content: "";
+  position: absolute;
+  left: -512px;
+  right: -512px;
+  top: 66px;
+  height: 112px;
+  background-image: url("assets/textures/clouds.png");
+  background-repeat: repeat-x;
+  background-size: 448px 112px;
+  image-rendering: pixelated;
+  animation: clouds-drift 150s linear infinite;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%);
+}
+.hero-clouds::after {
+  top: 34%;
+  height: 96px;
+  background-size: 300px 75px;
+  opacity: .55;
+  animation-duration: 240s;
+  animation-direction: reverse;
+}
+@keyframes clouds-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: -4096px 0, 0 0; }
+}
+[data-theme="light"] .hero-clouds { opacity: .78; }
+
+@media (max-width: 820px) {
+  .hero-clouds { opacity: .26; height: min(40vh, 320px); }
+  .hero-clouds::before { top: 58px; background-size: 320px 80px; height: 80px; }
+  .hero-clouds::after { top: 30%; background-size: 240px 60px; height: 60px; opacity: .45; }
+}
+[data-theme="light"] .hero-clouds { opacity: .72; }
+
+/* ---------- 12. Particulas de bloque roto ---------- */
+.mc-bit {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  z-index: 9999;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .35);
+  will-change: transform, opacity;
+}
+[data-theme="light"] .mc-bit { box-shadow: 0 0 0 1px rgba(60, 45, 20, .28); }
+
+/* ---------- 13. El chunk del 404 ---------- */
+.error404-isla img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .5));
+  animation: isla-float 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+[data-theme="light"] .error404-isla img {
+  filter: drop-shadow(0 22px 42px rgba(40, 55, 25, .26));
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-clouds::before,
+  .hero-clouds::after { animation: none; }
+  .error404-isla img { animation: none; }
 }

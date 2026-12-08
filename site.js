@@ -5,7 +5,7 @@
     es: {
       "meta.title": "RagsMc Launcher — Minecraft sin fricción",
       "meta.desc": "RagsMc Launcher es un launcher independiente de Minecraft: rápido, simple y con identidad propia. Gestor de mods, múltiples versiones y servidor comunitario. Gratis para Windows 10/11.",
-      "loader.text": "Iniciando launcher",
+      "loader.text": "Generando mundo",
 
       "nav.project": "Proyecto",
       "nav.features": "Características",
@@ -271,7 +271,7 @@
     en: {
       "meta.title": "RagsMc Launcher — Minecraft without the friction",
       "meta.desc": "RagsMc Launcher is an independent Minecraft launcher: fast, simple, and with an identity of its own. Mod manager, multiple versions, and a community server. Free for Windows 10/11.",
-      "loader.text": "Starting launcher",
+      "loader.text": "Generating world",
 
       "nav.project": "Project",
       "nav.features": "Features",

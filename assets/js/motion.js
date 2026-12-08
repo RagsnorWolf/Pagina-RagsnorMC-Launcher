@@ -184,6 +184,67 @@
     } catch (e) {}
   }
 
+  /* ---------- nubes: parallax propio ademas del drift CSS ---------- */
+  function clouds() {
+    var layer = document.querySelector(".hero-clouds");
+    if (!layer || reduce) return;
+    var t = 0;
+    function onScroll() {
+      t = window.pageYOffset || 0;
+      window.requestAnimationFrame(function () {
+        layer.style.transform = "translate3d(0," + (t * 0.16).toFixed(2) + "px,0)";
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- romper bloque: el clic suelta particulas de 16x16 ---------- */
+  function blockBreak() {
+    if (reduce) return;
+    var COLORS = ["#5FA83A", "#4E7C2E", "#79543A", "#7F7F7F", "#3FD9CC", "#D8CB8E"];
+    var fire = function (x, y) {
+      for (var i = 0; i < 14; i++) {
+        var bit = document.createElement("i");
+        bit.className = "mc-bit";
+        bit.style.left = (x - 3) + "px";
+        bit.style.top = (y - 3) + "px";
+        bit.style.background = COLORS[(Math.random() * COLORS.length) | 0];
+        var size = 5 + Math.random() * 5;
+        bit.style.width = bit.style.height = size.toFixed(1) + "px";
+        document.body.appendChild(bit);
+
+        var ang = (Math.PI * 2 * i) / 14 + Math.random() * 0.5;
+        var dist = 34 + Math.random() * 62;
+        var dx = Math.cos(ang) * dist;
+        var dy = Math.sin(ang) * dist - 26;
+        bit.style.transform = "translate3d(0,0,0)";
+        var anim = bit.animate(
+          [
+            { transform: "translate3d(0,0,0) rotate(0deg)", opacity: 1 },
+            { transform: "translate3d(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px,0) rotate(" + ((Math.random() * 180) | 0) + "deg)", opacity: 0 }
+          ],
+          { duration: 520 + Math.random() * 320, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }
+        );
+        anim.onfinish = (function (n) { return function () { if (n.parentNode) n.parentNode.removeChild(n); }; })(bit);
+      }
+    };
+
+    var targets = document.querySelectorAll(".btn-primary, .hero-badge, .social-card, .gallery-next, .gallery-prev");
+    for (var i = 0; i < targets.length; i++) {
+      (function (el) {
+        el.addEventListener("click", function (ev) {
+          var r = el.getBoundingClientRect();
+          fire(r.left + r.width * 0.5, ev.clientY || (r.top + r.height * 0.5));
+          if (el.tagName === "BUTTON") {
+            var rr = el.getBoundingClientRect();
+            fire(ev.clientX, rr.top + rr.height * 0.5);
+          }
+        });
+      })(targets[i]);
+    }
+  }
+
   function boot() {
     heroDepth();
     tilt();
@@ -191,6 +252,8 @@
     progress();
     galleryParallax();
     diorama();
+    clouds();
+    blockBreak();
   }
 
   if (document.readyState === "loading") {

@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <style>
@@ -61,7 +61,7 @@
     margin: -26px auto -8px;
     pointer-events: none;
   }
-  .error404-isla video {
+  .error404-isla img {
     display: block;
     width: 100%;
     height: auto;
@@ -71,7 +71,7 @@
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, rgba(0,0,0,.45) 96%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 0%, #000 88%, rgba(0,0,0,.45) 96%, transparent 100%);
   }
-  [data-theme="light"] .error404-isla video { filter: drop-shadow(0 24px 44px rgba(24, 30, 40, .22)); }
+  [data-theme="light"] .error404-isla img { filter: drop-shadow(0 24px 44px rgba(24, 30, 40, .22)); }
   @keyframes isla-float {
     0%, 100% { transform: translateY(0) rotate(-.4deg); }
     50% { transform: translateY(-13px) rotate(.5deg); }
@@ -80,7 +80,7 @@
     .error404-isla { width: min(320px, 76vw); margin: -18px auto -6px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .error404-isla video { animation: none; }
+    .error404-isla img { animation: none; }
   }
 </style>
 </head>
@@ -113,8 +113,8 @@
 <main class="doc-main" id="main">
   <div class="container">
     <div class="error404">
-      <div class="error404-isla" id="errorIsla" data-src="/assets/videos/isla.webm">
-        <video poster="/assets/images/isla.webp" width="640" height="640" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <div class="error404-isla" id="errorIsla">
+        <img src="/assets/images/bloques.webp" width="1100" height="1100" alt="Chunk de Minecraft con pasto, arena y un arbol" decoding="async">
       </div>
       <p class="eyebrow" style="justify-content:center;"><span class="mono">Error</span><span>Ruta inexistente</span></p>
       <div class="code">404</div>
@@ -150,34 +150,5 @@
 </div>
 
 <script src="/doc.js"></script>
-<script>
-/* La isla se carga recién cuando entra en pantalla, y nunca si el
-   visitante pidió menos movimiento. El póster queda como imagen fija. */
-(function () {
-  var box = document.getElementById("errorIsla");
-  if (!box) return;
-  var video = box.querySelector("video");
-  var src = box.getAttribute("data-src");
-  if (!video || !src) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var go = function () {
-    if (video.getAttribute("src")) return;
-    video.setAttribute("src", src);
-    try { video.load(); } catch (e) {}
-    var p = video.play();
-    if (p && p.catch) p.catch(function () {});
-  };
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].isIntersecting) { go(); io.disconnect(); break; }
-      }
-    }, { rootMargin: "200px" });
-    io.observe(box);
-  } else {
-    go();
-  }
-})();
-</script>
 </body>
 </html>
