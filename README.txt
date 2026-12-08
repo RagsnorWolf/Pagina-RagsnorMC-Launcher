@@ -34,8 +34,8 @@ ARCHIVOS:
 - falsos-positivos.html → guía de verificación y descarga
 - 404.html              → página de error (rutas absolutas)
 - vercel.json           → cabeceras de seguridad y caché de /downloads
-- assets/logo/          → wolf.svg, og-cover.png
-- assets/images/        → capturas de galería y del launcher
+- assets/logo/          → wolf.svg, og-cover.jpg (1200x630)
+- assets/images/        → galería en JPEG y captura del launcher en WebP
 - downloads/            → instalador y ZIP oficiales
 
 SIN COOKIES NI ANALÍTICA:

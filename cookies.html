@@ -11,7 +11,11 @@
 (function () {
   try {
     var t = localStorage.getItem("ragsmc-theme");
-    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    var theme = t === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    /* La barra del navegador tiene que nacer del mismo color que el fondo. */
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0F14");
   } catch (e) {}
 })();
 </script>
@@ -20,14 +24,14 @@
 <meta property="og:title" content="Aviso de cookies | RagsMc Launcher">
 <meta property="og:description" content="Sin cookies. Solo preferencias locales de tema e idioma.">
 <meta property="og:url" content="https://ragslaunchermc.dpdns.org/cookies.html">
-<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
+<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aviso de cookies | RagsMc Launcher">
 <meta name="twitter:description" content="Sin cookies. Solo preferencias locales de tema e idioma.">
-<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
+<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
 <link rel="icon" type="image/svg+xml" href="./assets/logo/wolf.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

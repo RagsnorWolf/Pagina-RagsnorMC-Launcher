@@ -11,7 +11,11 @@
 (function () {
   try {
     var t = localStorage.getItem("ragsmc-theme");
-    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+    var theme = t === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    /* La barra del navegador tiene que nacer del mismo color que el fondo. */
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0F14");
   } catch (e) {}
 })();
 </script>

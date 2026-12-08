@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" data-theme="dark" class="no-js">
 <head>
 <meta charset="UTF-8">
@@ -13,7 +13,7 @@
 <meta property="og:title" content="RagsMc Launcher — Minecraft sin fricción">
 <meta property="og:description" content="El launcher que Minecraft merecía. Rápido, simple y con identidad propia. Gratis para Windows 10/11.">
 <meta property="og:url" content="https://ragslaunchermc.dpdns.org/">
-<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
+<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RagsMc Launcher — Minecraft sin fricción">
 <meta name="twitter:description" content="El launcher que Minecraft merecía. Gratis para Windows 10/11.">
-<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
+<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
 <link rel="icon" type="image/svg+xml" href="./assets/logo/wolf.svg">
 <link rel="apple-touch-icon" href="./assets/logo/wolf.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,11 @@
   d.classList.add('js');
   try {
     var t = localStorage.getItem('ragsmc-theme');
-    d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+    var theme = t === 'light' ? 'light' : 'dark';
+    d.setAttribute('data-theme', theme);
+    /* La barra del navegador tiene que nacer del mismo color que el fondo, no esperar a site.js. */
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', theme === 'light' ? '#F7F8FA' : '#0B0F14');
     if (sessionStorage.getItem('ragsmc-loader') === '1' ||
         (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       d.classList.add('loader-skip');
@@ -206,7 +210,7 @@
       <div class="hero-visual hero-anim" style="--delay:.28s">
         <div class="hero-visual-glow" aria-hidden="true"></div>
         <div class="app-window" id="heroApp">
-          <img src="./assets/images/launcher-v104.png" width="1121" height="704" alt="RagsMc Launcher v1.0.4 con la pantalla de inicio y el botón de juego" fetchpriority="high" decoding="async">
+          <img src="./assets/images/launcher-v104.webp" width="1121" height="704" alt="RagsMc Launcher v1.0.4 con la pantalla de inicio y el botón de juego" fetchpriority="high" decoding="async">
         </div>
         <div class="float-card float-card-a" aria-hidden="true">
           <span class="status-dot"></span>
@@ -449,7 +453,7 @@
 
         <div class="gallery-viewport" id="galleryViewport" tabindex="0" aria-label="Galería de capturas">
           <figure class="gallery-slide is-active" data-index="0">
-            <img src="./assets/images/launcher-v104.png" width="1121" height="704" alt="Pantalla principal de RagsMc Launcher v1.0.4" loading="eager" decoding="async">
+            <img src="./assets/images/launcher-v104.webp" width="1121" height="704" alt="Pantalla principal de RagsMc Launcher v1.0.4" loading="eager" decoding="async">
           </figure>
           <figure class="gallery-slide" data-index="1">
             <img src="./assets/images/gallery-camp.jpg" width="1920" height="1080" alt="Campamento de la comunidad en el servidor RagsMc" loading="lazy" decoding="async">

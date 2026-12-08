@@ -1,0 +1,7 @@
+# Documentación interna: se versiona en el repo, no se publica en el sitio.
+*.md
+README.txt
+
+# Dependencias y herramientas locales de verificación
+node_modules/
+tools/
