@@ -121,8 +121,8 @@
   .doc-body ul, .doc-body ol { display: grid; gap: 9px; margin: 14px 0 0; padding-left: 20px; }
   .doc-body li::marker { color: var(--text-3); }
   .doc-body strong { color: var(--text); font-weight: 600; }
-  .doc-body a { color: var(--accent-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
-  .doc-body a:hover { color: var(--text); }
+  .doc-body a:not(.btn) { color: var(--accent-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .doc-body a:not(.btn):hover { color: var(--text); }
 
   .callout {
     display: flex; align-items: flex-start; gap: 13px;
@@ -401,6 +401,11 @@
     <div class="footer-bottom">
       <p>© <span id="year">2026</span> RagsMc Launcher. Proyecto independiente.</p>
       <p class="footer-disclaimer">No afiliado a Mojang Studios ni Microsoft. Minecraft es una marca de Mojang Synergies AB.</p>
+      <nav class="footer-legal" aria-label="Documentos legales">
+        <a href="./aviso-legal.html">Aviso legal</a>
+        <a href="./privacidad.html">Privacidad</a>
+        <a href="./cookies.html">Cookies</a>
+      </nav>
       <a class="footer-top" href="./index.html"><span>Volver al inicio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
   </div>

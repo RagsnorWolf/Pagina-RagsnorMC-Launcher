@@ -34,3 +34,6 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Local tooling (capturas, scripts de verificación)
+/tools/

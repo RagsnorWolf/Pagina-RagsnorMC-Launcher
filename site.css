@@ -2312,3 +2312,104 @@ html.js body:not(.loaded) .hero-anim {
 @media (max-width: 980px) and (prefers-reduced-motion: reduce) {
   .roadmap.in .rm-line span { transform: scaleY(0.6); }
 }
+
+/* ============================================================
+   DOC PAGES — legal, guías, páginas de lectura
+   Compartido por aviso-legal, privacidad, cookies y falsos-positivos.
+   ============================================================ */
+
+.doc-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+.doc-header .header-inner { display: flex; align-items: center; gap: 16px; height: 44px; }
+.doc-back {
+  display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+  color: var(--text-2); font-size: 12px; font-weight: 500; text-decoration: none;
+  transition: color .2s;
+}
+.doc-back:hover { color: var(--text); }
+.doc-back svg { width: 14px; height: 14px; }
+
+.doc-main { padding: clamp(56px, 8vw, 92px) 0 clamp(64px, 9vw, 104px); }
+.doc-hero { max-width: 780px; margin-bottom: clamp(42px, 6vw, 64px); }
+.doc-hero h1 {
+  margin: 14px 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -.034em;
+  color: var(--text);
+}
+.doc-hero h1 em { font-style: normal; color: var(--accent-display); }
+.doc-hero .lead {
+  max-width: 62ch;
+  color: var(--text-2);
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.7;
+}
+.doc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 64px);
+}
+.doc-toc { position: sticky; top: 92px; }
+.doc-toc .label { margin-bottom: 12px; }
+.doc-toc ol { display: grid; gap: 2px; list-style: none; }
+.doc-toc a {
+  display: block; padding: 7px 10px; border-left: 1px solid var(--line);
+  color: var(--text-3); font-size: 12px; line-height: 1.4; text-decoration: none;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.doc-toc a:hover { color: var(--text); border-color: var(--line-strong); background: var(--surface-1); }
+
+.doc-body { min-width: 0; }
+.doc-single { max-width: 78ch; }
+.doc-body section { scroll-margin-top: 100px; }
+.doc-body section + section { margin-top: clamp(40px, 5vw, 56px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); }
+.doc-body h2 {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  font-weight: 600;
+  letter-spacing: -.024em;
+  line-height: 1.2;
+  color: var(--text);
+}
+.doc-body h3 { margin: 24px 0 9px; font-size: 14px; font-weight: 600; color: var(--text); }
+.doc-body p, .doc-body li { color: var(--text-2); font-size: 13.8px; line-height: 1.75; }
+.doc-body p + p { margin-top: 12px; }
+.doc-body ul, .doc-body ol { display: grid; gap: 9px; margin: 14px 0 0; padding-left: 20px; }
+.doc-body ul + p, .doc-body ol + p { margin-top: 16px; }
+.doc-body li::marker { color: var(--text-3); }
+.doc-body strong { color: var(--text); font-weight: 600; }
+.doc-body a:not(.btn) { color: var(--accent-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.doc-body a:not(.btn):hover { color: var(--text); }
+
+.doc-footer { padding: 34px 0; border-top: 1px solid var(--line); }
+.doc-footer .footer-bottom { border-top: 0; padding-top: 0; }
+.doc-footer .footer-legal { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.doc-footer a { color: var(--text-2); text-decoration: none; }
+.doc-footer a:hover { color: var(--text); }
+
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: 1fr; }
+  .doc-toc { position: static; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-1); }
+  .doc-toc ol { grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  .doc-toc a { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .doc-toc ol { grid-template-columns: 1fr; }
+  .brand-tag { display: none; }
+  .doc-back span { display: none; }
+}

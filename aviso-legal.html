@@ -2,50 +2,140 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aviso Legal | RagsMc Launcher</title>
-<meta name="description" content="Aviso legal de RagsMc Launcher. Proyecto independiente de Minecraft.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso legal | RagsMc Launcher</title>
+<meta name="description" content="Aviso legal de RagsMc Launcher: proyecto independiente, marcas de terceros, garantías, responsabilidad y verificación de descargas.">
+<meta name="theme-color" content="#0B0F14">
+<link rel="canonical" href="https://ragslaunchermc.dpdns.org/aviso-legal.html">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("ragsmc-theme");
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  } catch (e) {}
+})();
+</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RagsMc Launcher">
+<meta property="og:title" content="Aviso legal | RagsMc Launcher">
+<meta property="og:description" content="Proyecto independiente, marcas de terceros, garantías y responsabilidad.">
+<meta property="og:url" content="https://ragslaunchermc.dpdns.org/aviso-legal.html">
+<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aviso legal | RagsMc Launcher">
+<meta name="twitter:description" content="Proyecto independiente, marcas de terceros, garantías y responsabilidad.">
+<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
 <link rel="icon" type="image/svg+xml" href="./assets/logo/wolf.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
-<style>
-  .legal-page { max-width: 760px; margin: 0 auto; padding: 80px 20px; line-height: 1.8; }
-  .legal-page h2 { font-family: var(--font-pixel); color: var(--accent-bright); font-size: clamp(24px, 5vw, 32px); margin: 30px 0 14px; }
-  .legal-page p { color: var(--text-dim); margin-bottom: 16px; font-size: clamp(14px, 1.2vw, 17px); }
-  .legal-page .back { display: inline-block; margin-top: 30px; color: var(--accent-bright); text-decoration: none; font-weight: 700; }
-  .legal-page .back:hover { text-decoration: underline; }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<header class="nav" id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="brand"><img src="./assets/logo/wolf.svg" width="32" height="32" alt="Logo de lobo RagsMc"><span class="brand-text">Rags<span>Mc</span></span></a>
-    <nav class="nav-links"><a href="#" class="nav-link active" data-i18n="nav.home">Inicio</a></nav>
-    <div class="nav-actions"><a href="#descarga" class="btn btn-primary btn-sm" data-sfx="dl"><i class="fa-solid fa-download"></i> Descargar</a></div>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="page-bg" aria-hidden="true">
+  <div class="page-glow page-glow-a"></div>
+  <div class="page-glow page-glow-b"></div>
+  <div class="page-noise"></div>
+</div>
+
+<header class="doc-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="RagsMc Launcher — Inicio">
+      <img src="./assets/logo/wolf.svg" width="30" height="30" alt="">
+      <span class="brand-word">Rags<span>Mc</span></span>
+      <span class="brand-tag">Launcher</span>
+    </a>
+    <a class="doc-back" href="./index.html" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>Volver al inicio</span>
+    </a>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+    </button>
   </div>
 </header>
-<main>
-  <div class="legal-page">
-    <h2>Aviso Legal</h2>
-    <p><strong>RagsMc Launcher</strong> es un proyecto independiente de código abierto creado por Gonzalo Díaz (@RagsnorWolf). No está afiliado, patrocinado ni respaldado por Mojang Studios, Microsoft Corporation ni ninguna otra entidad relacionada con Minecraft.</p>
-    <p>Minecraft es una marca registrada de Mojang Synergies AB. El uso del nombre "RagsMc" y los activos visuales (lobo, creeper) son propiedad del autor del proyecto.</p>
-    <p>Este launcher se distribuye "tal cual", sin garantías de ningún tipo. El autor no se hace responsable de daños, pérdida de datos o problemas derivados del uso del software.</p>
-    <p>La descarga y uso del launcher es bajo tu propia responsabilidad. Se recomienda analizar el instalador con tu antivirus antes de ejecutarlo.</p>
-    <p>Para dudas, contáctanos a través de la sección Comunidad o por correo: <strong>gonzalo30diaz@gmail.com</strong></p>
-    <a href="#" class="back" data-i18n="nav.home">← Volver al inicio</a>
+
+<main class="doc-main" id="main">
+  <div class="container">
+    <div class="doc-hero">
+      <p class="eyebrow"><span class="mono">Proyecto</span><span>Aviso legal</span></p>
+      <h1>Proyecto independiente.<br><em>Sin letra chica.</em></h1>
+      <p class="lead">RagsMc Launcher es un proyecto de código abierto hecho por una sola persona. Acá está lo que sí y lo que no podés esperar del software, de este sitio y de las marcas que se mencionan.</p>
+      <div class="doc-meta">
+        <span class="pill">Actualizado el 8 dic 2026</span>
+        <span class="pill">Versión 1.0.4</span>
+      </div>
+    </div>
+
+    <article class="doc-body doc-single">
+      <section id="titularidad">
+        <h2>Titularidad</h2>
+        <p><strong>RagsMc Launcher</strong> es un proyecto independiente de código abierto creado y mantenido por <strong>Gonzalo Díaz</strong> (@RagsnorWolf). No es una empresa, no tiene socios y no vende licencias: el launcher se distribuye de forma gratuita desde este sitio y desde el repositorio público.</p>
+        <p>El código fuente está disponible en <a href="https://github.com/RagsnorWolf/Pagina-RagsnorMC-Launcher" target="_blank" rel="noopener noreferrer">github.com/RagsnorWolf/Pagina-RagsnorMC-Launcher</a>. Podés leerlo, auditarlo y compilarlo por tu cuenta antes de ejecutar cualquier archivo.</p>
+      </section>
+
+      <section id="marcas">
+        <h2>Marcas y contenido de terceros</h2>
+        <p>Este proyecto <strong>no está afiliado, patrocinado ni respaldado</strong> por Mojang Studios, Microsoft Corporation ni ninguna otra entidad relacionada con Minecraft. Las menciones a Minecraft se hacen únicamente para describir la compatibilidad del launcher.</p>
+        <p>Minecraft es una marca registrada de Mojang Synergies AB. Todos los nombres, logotipos y marcas de terceros pertenecen a sus respectivos titulares y se usan de forma descriptiva.</p>
+        <p>El nombre <strong>RagsMc</strong>, el lobo y los activos visuales propios del proyecto son creación del autor. No se autoriza su uso para hacer pasar otro software por oficial.</p>
+      </section>
+
+      <section id="garantias">
+        <h2>Garantías y responsabilidad</h2>
+        <p>El launcher se distribuye <strong>«tal cual»</strong>, sin garantía de ningún tipo, expresa o implícita. No se garantiza que funcione en todas las configuraciones de hardware, versiones de Windows o combinaciones de mods.</p>
+        <p>El autor no se hace responsable de daños directos o indirectos, pérdida de datos, corrupción de mundos, baneos en servidores de terceros ni problemas derivados del uso del software o de la instalación de complementos ajenos al proyecto.</p>
+        <p>La descarga y el uso del launcher son responsabilidad de quien los ejecuta. Se recomienda mantener una copia de seguridad de los mundos y perfiles antes de instalar cualquier actualización.</p>
+      </section>
+
+      <section id="descargas">
+        <h2>Descargas y verificación</h2>
+        <p>Los únicos archivos oficiales de la versión 1.0.4 son <strong>RagsMC_Launcher_Setup_v1.0.4.exe</strong> y <strong>RagsMC_Launcher_Setup_v1.0.4.zip</strong>, servidos desde este sitio. Cualquier otro dominio, espejo o nombre de archivo no proviene del proyecto.</p>
+        <p>Antes de ejecutar el instalador, compará su hash SHA-256 con el publicado. El procedimiento paso a paso y los valores exactos están en <a href="./falsos-positivos.html">la guía de falsos positivos</a>.</p>
+        <p>Si tu antivirus marca el archivo, no lo ignores sin verificar: un hash distinto significa que la copia fue alterada y no debe ejecutarse.</p>
+      </section>
+
+      <section id="cambios">
+        <h2>Cambios en este aviso</h2>
+        <p>Este documento puede actualizarse cuando cambie la forma de distribución, se agreguen servicios externos o se modifiquen las condiciones del proyecto. La fecha del encabezado indica la última revisión.</p>
+      </section>
+
+      <section id="contacto">
+        <h2>Contacto</h2>
+        <p>Consultas legales, reportes de uso indebido del nombre del proyecto o pedidos de retiro de contenido: <a href="mailto:gonzalo30diaz@gmail.com">gonzalo30diaz@gmail.com</a>. También podés abrir un issue en el repositorio.</p>
+      </section>
+    </article>
   </div>
 </main>
-<footer class="footer">
-  <div class="container footer-inner">
-    <a href="#" class="brand" style="justify-content:center"><img src="./assets/logo/wolf.svg" width="26" height="26" alt="Logo de lobo RagsMc"><span class="brand-text">Rags<span>Mc</span></span></a>
-    <nav class="footer-links" style="justify-content:center; gap:16px 26px;">
-      <a href="privacidad.html" data-i18n="legal.privacy">Política de privacidad</a>
-      <a href="cookies.html" data-i18n="legal.cookies">Aviso de cookies</a>
-    </nav>
-    <p class="footer-copy">© <span id="year">2026</span> RagsMc</p>
+
+<footer class="site-footer doc-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> RagsMc Launcher. Proyecto independiente.</p>
+      <p class="footer-disclaimer">No afiliado a Mojang Studios ni Microsoft. Minecraft es una marca de Mojang Synergies AB.</p>
+      <nav class="footer-legal" aria-label="Documentos legales">
+        <a href="./privacidad.html">Privacidad</a>
+        <a href="./cookies.html">Cookies</a>
+        <a href="./falsos-positivos.html">Falsos positivos</a>
+      </nav>
+      <a class="footer-top" href="./index.html"><span>Volver al inicio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
   </div>
 </footer>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Copiado</span>
+</div>
+
+<script src="./doc.js"></script>
 </body>
 </html>

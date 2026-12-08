@@ -1,44 +1,53 @@
 RAGSMC LAUNCHER — LANDING PAGE OFICIAL
 ========================================
 
-CÓMO VER LA WEB:
-1. Haz doble clic en "index.html".
-2. Se abre en Chrome, Edge o Firefox. Listo.
-3. No necesitas servidor ni npm (solo internet para fuentes e iconos CDN).
+CÓMO VER LA WEB EN LOCAL:
+1. Abrí "index.html" en Chrome, Edge o Firefox. Listo.
+2. No hace falta servidor ni npm para verla; las fuentes vienen de CDN.
+3. Para probar rutas absolutas (404, redirects) conviene un servidor estático.
 
-FUNCIONES:
-- Modo claro / modo oscuro (botón sol/luna, se recuerda tu elección).
-- Idiomas ES / EN (selector en la barra superior, se recuerda tu elección).
-- Mascota/logo: lobo pixel-art estilo Minecraft (assets/logo/wolf.svg),
-  usado en la barra superior, el pie, el favicon y el hero.
-- Sonidos: cada botón suena. Coloca tus .mp3/.ogg reales de Minecraft en
-  assets/audio/sfx/ (ver LEEME.txt): click, chest, pop, enderman, portal,
-  levelup y dragon. Si falta alguno, suena un "tock" generado.
-  Easter egg: 3 clics rápidos al lobo del menú = rugido.
-- Pantalla de carga estilo Minecraft con consejos y progreso.
-- Música: suena sola al entrar (en bucle) con botón para apagar/encender.
-  Usa assets/audio/c418.mp3 si existe; si no, ambiente generado.
-- Galería con imágenes reales + lightbox al hacer clic.
-SECCIONES: portada (video) · proyecto · características (RMC-01 a 06)
-· galería · ruta de desarrollo (5 fases) · comunidad · descarga · pie.
+RESUMEN DEL SITIO:
+- Landing de una sola página con siete secciones: proyecto, características,
+  servidor, galería, roadmap, descarga y comunidad, más FAQ y pie.
+- Tema claro / oscuro y selector ES / EN, recordados en el navegador.
+- Animaciones con GSAP + ScrollTrigger, cargadas por CDN.
+- Páginas de lectura con diseño propio: aviso legal, privacidad, cookies y
+  guía de falsos positivos.
+- 404 personalizada.
 
-DESCARGA REAL: los botones "Descargar" (menú, portada y tarjeta Windows)
-descargan downloads/RagsMC-Launcher-Setup-1.0.0.exe (73 MB, v1.0.0).
-macOS y Linux siguen como "Próximamente".
-- Redes reales: Twitch, TikTok, YouTube y canal de WhatsApp.
-- Formulario "Avísame": guarda tu correo solo en este navegador.
+DESCARGAS REALES:
+- downloads/RagsMC_Launcher_Setup_v1.0.4.exe (11.0 MB)
+- downloads/RagsMC_Launcher_Setup_v1.0.4.zip (11.0 MB)
+Los hashes SHA-256 publicados en falsos-positivos.html corresponden a estos
+dos archivos. Si se reemplazan los binarios, hay que actualizar la tabla de
+hashes y vercel.json si cambia el nombre.
 
 ARCHIVOS:
-- index.html  → estructura de la landing
-- styles.css  → estilos + temas claro/oscuro + responsive
-- script.js   → tema, idiomas, animaciones de scroll, galería
-- assets/images/  → gallery-forest/lake/jungle/camp.jpg
-- assets/videos/  → hero.mp4 (fondo animado de la portada)
-- assets/logo/    → wolf.svg (logo oficial), favicon, og-cover.svg
-- assets/icons/   → cursores creeper (normal + clic)
-- assets/audio/   → coloca aquí tu c418.mp3 (ver LEEME.txt)
+- index.html            → landing principal
+- site.css              → sistema de diseño completo, temas y responsive
+- site.js               → i18n ES/EN, tema, animaciones, galería, FAQ, copiado
+- doc.js                → comportamiento compartido de las páginas de lectura
+- aviso-legal.html      → aviso legal
+- privacidad.html       → política de privacidad
+- cookies.html          → aviso de cookies (el sitio no usa cookies)
+- falsos-positivos.html → guía de verificación y descarga
+- 404.html              → página de error (rutas absolutas)
+- vercel.json           → cabeceras de seguridad y caché de /downloads
+- assets/logo/          → wolf.svg, og-cover.png
+- assets/images/        → capturas de galería y del launcher
+- downloads/            → instalador y ZIP oficiales
 
-NOTA: el proyecto está en desarrollo. La página no muestra cifras,
-versiones ni enlaces que aún no existan.
+SIN COOKIES NI ANALÍTICA:
+El sitio no instala cookies, no carga Google Analytics ni ningún CMP.
+Solo guarda preferencias en el navegador:
+- ragsmc-theme  (localStorage)
+- ragsmc-lang   (localStorage)
+- ragsmc-loader (sessionStorage)
+Si en el futuro se agrega un servicio que recopile datos, hay que actualizar
+cookies.html y privacidad.html antes de activarlo.
+
+DEPLOY:
+Repo RagsnorWolf/Pagina-RagsnorMC-Launcher conectado a Vercel.
+Dominio canónico declarado: https://ragslaunchermc.dpdns.org/
 
 © 2026 RagsMc. Proyecto independiente. Sin afiliación con Mojang/Microsoft.

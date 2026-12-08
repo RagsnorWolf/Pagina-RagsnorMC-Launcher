@@ -2,54 +2,148 @@
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aviso de Cookies | RagsMc Launcher</title>
-<meta name="description" content="Aviso de cookies de RagsMc Launcher. Proyecto independiente de Minecraft.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aviso de cookies | RagsMc Launcher</title>
+<meta name="description" content="RagsMc Launcher no usa cookies. Solo tres claves de almacenamiento local para tema, idioma y la animación de carga. Cómo borrarlas.">
+<meta name="theme-color" content="#0B0F14">
+<link rel="canonical" href="https://ragslaunchermc.dpdns.org/cookies.html">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("ragsmc-theme");
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  } catch (e) {}
+})();
+</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RagsMc Launcher">
+<meta property="og:title" content="Aviso de cookies | RagsMc Launcher">
+<meta property="og:description" content="Sin cookies. Solo preferencias locales de tema e idioma.">
+<meta property="og:url" content="https://ragslaunchermc.dpdns.org/cookies.html">
+<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aviso de cookies | RagsMc Launcher">
+<meta name="twitter:description" content="Sin cookies. Solo preferencias locales de tema e idioma.">
+<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.png">
 <link rel="icon" type="image/svg+xml" href="./assets/logo/wolf.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css">
-<style>
-  .legal-page { max-width: 760px; margin: 0 auto; padding: 80px 20px; line-height: 1.8; }
-  .legal-page h2 { font-family: var(--font-pixel); color: var(--accent-bright); font-size: clamp(24px, 5vw, 32px); margin: 30px 0 14px; }
-  .legal-page p { color: var(--text-dim); margin-bottom: 16px; font-size: clamp(14px, 1.2vw, 17px); }
-  .legal-page .back { display: inline-block; margin-top: 30px; color: var(--accent-bright); text-decoration: none; font-weight: 700; }
-  .legal-page .back:hover { text-decoration: underline; }
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
-<header class="nav" id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="brand"><img src="./assets/logo/wolf.svg" width="32" height="32" alt="Logo de lobo RagsMc"><span class="brand-text">Rags<span>Mc</span></span></a>
-    <nav class="nav-links"><a href="#" class="nav-link active" data-i18n="nav.home">Inicio</a></nav>
-    <div class="nav-actions"><a href="#descarga" class="btn btn-primary btn-sm" data-sfx="dl"><i class="fa-solid fa-download"></i> Descargar</a></div>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="page-bg" aria-hidden="true">
+  <div class="page-glow page-glow-a"></div>
+  <div class="page-glow page-glow-b"></div>
+  <div class="page-noise"></div>
+</div>
+
+<header class="doc-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="RagsMc Launcher — Inicio">
+      <img src="./assets/logo/wolf.svg" width="30" height="30" alt="">
+      <span class="brand-word">Rags<span>Mc</span></span>
+      <span class="brand-tag">Launcher</span>
+    </a>
+    <a class="doc-back" href="./index.html" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>Volver al inicio</span>
+    </a>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+    </button>
   </div>
 </header>
-<main>
-  <div class="legal-page">
-    <h2>Aviso de Cookies</h2>
-    <p>Este sitio web utiliza Cookiebot (Usercentrics) como plataforma de gestión de consentimiento (CMP) para cumplir con la normativa de privacidad y cookies.</p>
-    <p><strong>Cookies utilizadas:</strong></p>
-    <ul style="color: var(--text-dim); margin-bottom: 16px; padding-left: 20px;">
-      <li><strong>Google Analytics (G-Z8BEQYDQMY):</strong> mide el tráfico de forma anónima para entender cómo se usa el sitio.</li>
-      <li><strong>Cookiebot:</strong> gestiona tu consentimiento y preferencias de cookies.</li>
-    </ul>
-    <p>Puedes aceptar, rechazar o personalizar las cookies mediante el banner que aparece al visitar el sitio. Tu elección se recuerda en futuras visitas.</p>
-    <p>Más información sobre Cookiebot: <a href="https://www.cookiebot.com" target="_blank" rel="noopener" style="color: var(--accent-bright);">cookiebot.com</a></p>
-    <p>Responsable: Gonzalo Díaz (@RagsnorWolf) · Correo: <strong>gonzalo30diaz@gmail.com</strong></p>
-    <a href="#" class="back" data-i18n="nav.home">← Volver al inicio</a>
+
+<main class="doc-main" id="main">
+  <div class="container">
+    <div class="doc-hero">
+      <p class="eyebrow"><span class="mono">Legal</span><span>Cookies</span></p>
+      <h1>Cero cookies.<br><em>Sin banner, sin trampa.</em></h1>
+      <p class="lead">Este sitio no instala cookies de ningún tipo, ni propias ni de terceros. No hay banner de consentimiento porque no hay nada que consentir: solo dos preferencias de interfaz guardadas en tu navegador.</p>
+      <div class="doc-meta">
+        <span class="pill pill-green"><span class="status-dot"></span>0 cookies</span>
+        <span class="pill">Actualizado el 8 dic 2026</span>
+      </div>
+    </div>
+
+    <article class="doc-body doc-single">
+      <section id="que-son">
+        <h2>Qué es una cookie</h2>
+        <p>Una cookie es un archivo pequeño que un sitio web le pide al navegador que guarde y que se reenvía automáticamente en cada solicitud al mismo dominio. Se usa para sesiones, publicidad, analítica o seguimiento entre sitios.</p>
+        <p>El almacenamiento local (<em>localStorage</em> y <em>sessionStorage</em>) es distinto: el navegador guarda datos en el equipo, pero no los envía en cada solicitud ni los comparte entre dominios. Este sitio usa solo eso.</p>
+      </section>
+
+      <section id="cookies-usadas">
+        <h2>Cookies que usa este sitio</h2>
+        <p><strong>Ninguna.</strong> No hay cookies de sesión, de preferencias, de analítica ni publicitarias. Tampoco se carga Google Analytics, Cookiebot ni ninguna plataforma de gestión de consentimiento, porque no existe tratamiento que requiera consentimiento.</p>
+      </section>
+
+      <section id="almacenamiento">
+        <h2>Almacenamiento local técnico</h2>
+        <p>Estas tres claves existen únicamente para que la interfaz recuerde lo que elegiste. No identifican personas y no salen del navegador:</p>
+        <ul>
+          <li><strong>ragsmc-theme</strong> — tema claro u oscuro. localStorage, sin vencimiento.</li>
+          <li><strong>ragsmc-lang</strong> — idioma de la interfaz, español o inglés. localStorage, sin vencimiento.</li>
+          <li><strong>ragsmc-loader</strong> — marca que la animación de carga ya se mostró en esta sesión. sessionStorage, se borra al cerrar la pestaña.</li>
+        </ul>
+        <p>Ninguna de las tres se transmite a un servidor. Si las borrás, el sitio simplemente vuelve a su tema oscuro y al idioma del navegador.</p>
+      </section>
+
+      <section id="terceros">
+        <h2>Recursos externos</h2>
+        <p>Las tipografías se cargan desde Google Fonts y Fontshare. Son solicitudes HTTP normales que exponen tu IP a esos servicios, igual que cualquier imagen alojada afuera. No incluyen cookies del sitio.</p>
+        <p>El sitio se aloja en Vercel y el código vive en GitHub. Esos proveedores pueden registrar accesos en sus propios registros técnicos, bajo sus políticas, no bajo este aviso.</p>
+      </section>
+
+      <section id="borrar">
+        <h2>Cómo borrar estos datos</h2>
+        <ul>
+          <li><strong>Chrome o Edge:</strong> Configuración → Privacidad y seguridad → Configuración de sitios → Ver datos de sitios. Buscá el dominio y eliminá sus datos.</li>
+          <li><strong>Firefox:</strong> Configuración → Privacidad y seguridad → Cookies y datos del sitio → Administrar datos. Buscá el dominio y eliminá las entradas.</li>
+          <li><strong>Safari:</strong> Ajustes → Privacidad → Gestionar datos de sitios web. Buscá el dominio y eliminá sus datos.</li>
+          <li><strong>Modo incógnito:</strong> no guarda nada. Al cerrar la ventana, las tres claves desaparecen.</li>
+        </ul>
+        <p>Borrar estas claves no afecta la descarga ni el funcionamiento del launcher instalado.</p>
+      </section>
+
+      <section id="cambios">
+        <h2>Cambios en este aviso</h2>
+        <p>Si en el futuro se incorpora analítica o cualquier servicio que instale cookies, este documento se actualiza antes de activarlo y aparece el banner de consentimiento correspondiente. Mientras dice cero, son cero.</p>
+        <p>Consultas: <a href="mailto:gonzalo30diaz@gmail.com">gonzalo30diaz@gmail.com</a> · Ver también la <a href="./privacidad.html">política de privacidad</a>.</p>
+      </section>
+    </article>
   </div>
 </main>
-<footer class="footer">
-  <div class="container footer-inner">
-    <a href="#" class="brand" style="justify-content:center"><img src="./assets/logo/wolf.svg" width="26" height="26" alt="Logo de lobo RagsMc"><span class="brand-text">Rags<span>Mc</span></span></a>
-    <nav class="footer-links" style="justify-content:center; gap:16px 26px;">
-      <a href="aviso-legal.html" data-i18n="legal.terms">Aviso legal</a>
-      <a href="privacidad.html" data-i18n="legal.privacy">Política de privacidad</a>
-    </nav>
-    <p class="footer-copy">© <span id="year">2026</span> RagsMc</p>
+
+<footer class="site-footer doc-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> RagsMc Launcher. Proyecto independiente.</p>
+      <p class="footer-disclaimer">No afiliado a Mojang Studios ni Microsoft. Minecraft es una marca de Mojang Synergies AB.</p>
+      <nav class="footer-legal" aria-label="Documentos legales">
+        <a href="./aviso-legal.html">Aviso legal</a>
+        <a href="./privacidad.html">Privacidad</a>
+        <a href="./falsos-positivos.html">Falsos positivos</a>
+      </nav>
+      <a class="footer-top" href="./index.html"><span>Volver al inicio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
   </div>
 </footer>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Copiado</span>
+</div>
+
+<script src="./doc.js"></script>
 </body>
 </html>
