@@ -7,8 +7,9 @@ CÓMO VER LA WEB EN LOCAL:
 3. Para probar rutas absolutas (404, redirects) conviene un servidor estático.
 
 RESUMEN DEL SITIO:
-- Landing de una sola página con siete secciones: proyecto, características,
-  servidor, galería, roadmap, descarga y comunidad, más FAQ y pie.
+- Landing de una sola página con diez secciones: proyecto, características,
+  servidor, galería, roadmap, descarga, instalación con requisitos, historial
+  de versiones, comunidad y FAQ, más pie.
 - Tema claro / oscuro y selector ES / EN, recordados en el navegador.
 - Animaciones con GSAP + ScrollTrigger, cargadas por CDN.
 - Páginas de lectura con diseño propio: aviso legal, privacidad, cookies y

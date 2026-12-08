@@ -115,6 +115,7 @@
       <a href="#galeria" data-nav="galeria" data-i18n="nav.gallery">Galería</a>
       <a href="#roadmap" data-nav="roadmap" data-i18n="nav.roadmap">Roadmap</a>
       <a href="#descarga" data-nav="descarga" data-i18n="nav.download">Descarga</a>
+      <a href="#instalacion" data-nav="instalacion" data-i18n="nav.install">Instalación</a>
       <a href="#comunidad" data-nav="comunidad" data-i18n="nav.community">Comunidad</a>
     </nav>
 
@@ -144,7 +145,9 @@
     <a href="#galeria"><span class="mono">04</span><span data-i18n="nav.gallery">Galería</span></a>
     <a href="#roadmap"><span class="mono">05</span><span data-i18n="nav.roadmap">Roadmap</span></a>
     <a href="#descarga"><span class="mono">06</span><span data-i18n="nav.download">Descarga</span></a>
-    <a href="#comunidad"><span class="mono">07</span><span data-i18n="nav.community">Comunidad</span></a>
+    <a href="#instalacion"><span class="mono">07</span><span data-i18n="nav.install">Instalación</span></a>
+    <a href="#historial"><span class="mono">08</span><span data-i18n="nav.changelog">Historial</span></a>
+    <a href="#comunidad"><span class="mono">09</span><span data-i18n="nav.community">Comunidad</span></a>
   </nav>
   <div class="mobile-menu-foot">
     <a class="btn btn-primary btn-lg" href="./downloads/RagsMC_Launcher_Setup_v1.0.4.exe" download>
@@ -617,12 +620,160 @@
   </div>
 </section>
 
+<!-- ===== INSTALACIÓN ===== -->
+<section class="section" id="instalacion">
+  <div class="container">
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow reveal"><span class="mono">07</span><span data-i18n="install.eyebrow">Instalación</span></p>
+        <h2 class="sec-title reveal" style="--d:60ms"><span data-i18n="install.title1">De cero a jugar</span><br><span data-i18n="install.title2">en tres pasos.</span></h2>
+      </div>
+      <p class="sec-desc reveal" style="--d:120ms" data-i18n="install.desc">Descargás, ejecutás y elegís versión. El launcher se encarga del resto.</p>
+    </header>
+
+    <div class="install-grid">
+      <ol class="install-steps reveal">
+        <li>
+          <span class="ist-num mono" data-i18n="install.s1.num">Paso 01</span>
+          <h3 data-i18n="install.s1.title">Descargá el instalador</h3>
+          <p data-i18n="install.s1.desc">Bajá el .exe oficial desde esta página. Son 11 MB y no hace falta registrarse.</p>
+        </li>
+        <li>
+          <span class="ist-num mono" data-i18n="install.s2.num">Paso 02</span>
+          <h3 data-i18n="install.s2.title">Ejecutalo y esperá</h3>
+          <p data-i18n="install.s2.desc">Windows puede pedir confirmación de administrador. El instalador crea la carpeta y los accesos directos.</p>
+        </li>
+        <li>
+          <span class="ist-num mono" data-i18n="install.s3.num">Paso 03</span>
+          <h3 data-i18n="install.s3.title">Elegí versión y jugá</h3>
+          <p data-i18n="install.s3.desc">El launcher detecta Java, arma la instancia y te deja entrar al servidor desde el mismo panel.</p>
+        </li>
+      </ol>
+
+      <aside class="install-card reveal" style="--d:120ms">
+        <span class="label" data-i18n="install.card.label">Antes de empezar</span>
+        <ul class="check-list">
+          <li><span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="install.check1">Windows 10 u 11 de 64 bits</span></li>
+          <li><span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="install.check2">4 GB de RAM libres, 8 GB recomendado</span></li>
+          <li><span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="install.check3">300 MB de disco para el launcher</span></li>
+          <li><span class="check-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="install.check4">Internet para la primera descarga</span></li>
+        </ul>
+        <a class="btn btn-primary" href="./downloads/RagsMC_Launcher_Setup_v1.0.4.exe" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          <span data-i18n="install.card.cta">Descargar launcher</span>
+        </a>
+        <p class="install-foot">v1.0.4 · Windows 10/11 · 11.0 MB</p>
+      </aside>
+    </div>
+
+    <div class="req-block reveal">
+      <p class="label" data-i18n="req.title">Requisitos del sistema</p>
+      <div class="req-table">
+        <div class="req-row is-head">
+          <span data-i18n="req.head1">Componente</span>
+          <span data-i18n="req.head2">Mínimo</span>
+          <span data-i18n="req.head3">Recomendado</span>
+        </div>
+        <div class="req-row">
+          <span class="req-key" data-i18n="req.sys">Sistema operativo</span>
+          <span class="req-val" data-k="Min" data-i18n="req.sys.min">Windows 10 de 64 bits</span>
+          <span class="req-val" data-k="Rec" data-i18n="req.sys.rec">Windows 11 de 64 bits</span>
+        </div>
+        <div class="req-row">
+          <span class="req-key" data-i18n="req.java">Java</span>
+          <span class="req-val" data-k="Min" data-i18n="req.java.min">Java 21 (x64)</span>
+          <span class="req-val" data-k="Rec" data-i18n="req.java.rec">Java 21 LTS actualizado</span>
+        </div>
+        <div class="req-row">
+          <span class="req-key" data-i18n="req.ram">Memoria RAM</span>
+          <span class="req-val" data-k="Min" data-i18n="req.ram.min">4 GB</span>
+          <span class="req-val" data-k="Rec" data-i18n="req.ram.rec">8 GB o más</span>
+        </div>
+        <div class="req-row">
+          <span class="req-key" data-i18n="req.disk">Disco</span>
+          <span class="req-val" data-k="Min" data-i18n="req.disk.min">300 MB</span>
+          <span class="req-val" data-k="Rec" data-i18n="req.disk.rec">1 GB para mundos y mods</span>
+        </div>
+        <div class="req-row">
+          <span class="req-key" data-i18n="req.gpu">Gráficos</span>
+          <span class="req-val" data-k="Min" data-i18n="req.gpu.min">OpenGL 3.2</span>
+          <span class="req-val" data-k="Rec" data-i18n="req.gpu.rec">OpenGL 4.6 o GPU dedicada</span>
+        </div>
+        <div class="req-row">
+          <span class="req-key" data-i18n="req.mc">Minecraft</span>
+          <span class="req-val" data-k="Min" data-i18n="req.mc.min">1.21.1</span>
+          <span class="req-val" data-k="Rec" data-i18n="req.mc.rec">1.21.1 con Forge</span>
+        </div>
+      </div>
+      <p class="req-foot" data-i18n="req.foot">El launcher detecta el Java del sistema al arrancar. Si tenés dudas, instalá Java 21 LTS de 64 bits antes del primer inicio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HISTORIAL ===== -->
+<section class="section section-alt" id="historial">
+  <div class="container">
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow reveal"><span class="mono">08</span><span data-i18n="hist.eyebrow">Historial</span></p>
+        <h2 class="sec-title reveal" style="--d:60ms"><span data-i18n="hist.title1">Qué cambió,</span><br><span data-i18n="hist.title2">versión por versión.</span></h2>
+      </div>
+      <p class="sec-desc reveal" style="--d:120ms" data-i18n="hist.desc">Notas de cada release, sin letra chica. Los binarios y sus hashes están en la sección de descarga.</p>
+    </header>
+
+    <ol class="log-list">
+      <li class="log-item reveal">
+        <div class="log-side">
+          <span class="log-ver mono">v1.0.4</span>
+          <span class="log-latest" data-i18n="hist.latest">Actual</span>
+        </div>
+        <div class="log-body">
+          <h3 data-i18n="hist.v104.title">Estabilidad y soporte para 1.21.1</h3>
+          <ul>
+            <li><span class="log-tag is-fix" data-i18n="hist.tag.fix">Fix</span><span data-i18n="hist.v104.i1">Arranque más rápido y menos cierres al iniciar sesión.</span></li>
+            <li><span class="log-tag is-new" data-i18n="hist.tag.new">Nuevo</span><span data-i18n="hist.v104.i2">Soporte para Minecraft 1.21.1 con Forge.</span></li>
+            <li><span class="log-tag is-new" data-i18n="hist.tag.new">Nuevo</span><span data-i18n="hist.v104.i3">Instalador y ZIP portable con hash SHA-256 publicado.</span></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="log-item reveal">
+        <div class="log-side">
+          <span class="log-ver mono">v1.0.0</span>
+        </div>
+        <div class="log-body">
+          <h3 data-i18n="hist.v100.title">Primera versión pública</h3>
+          <ul>
+            <li><span class="log-tag is-new" data-i18n="hist.tag.new">Nuevo</span><span data-i18n="hist.v100.i1">Base del launcher: instalación y arranque de Minecraft.</span></li>
+            <li><span class="log-tag is-new" data-i18n="hist.tag.new">Nuevo</span><span data-i18n="hist.v100.i2">Tema claro/oscuro y selector de idioma ES/EN.</span></li>
+            <li><span class="log-tag is-new" data-i18n="hist.tag.new">Nuevo</span><span data-i18n="hist.v100.i3">Descarga directa, sin registro ni anuncios.</span></li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="log-item reveal">
+        <div class="log-side">
+          <span class="log-ver mono">v1.1</span>
+          <span class="log-latest log-dev" data-i18n="hist.dev">En desarrollo</span>
+        </div>
+        <div class="log-body">
+          <h3 data-i18n="hist.v110.title">Mods 2.0</h3>
+          <ul>
+            <li><span class="log-tag" data-i18n="hist.tag.next">Próximo</span><span data-i18n="hist.v110.i1">Activar, desactivar y actualizar mods sin salir del launcher.</span></li>
+            <li><span class="log-tag" data-i18n="hist.tag.next">Próximo</span><span data-i18n="hist.v110.i2">Se publica cuando esté estable. Sin fecha inventada.</span></li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- ===== COMUNIDAD ===== -->
 <section class="section" id="comunidad">
   <div class="container">
     <header class="sec-head">
       <div>
-        <p class="eyebrow reveal"><span class="mono">07</span><span data-i18n="community.eyebrow">Comunidad</span></p>
+        <p class="eyebrow reveal"><span class="mono">09</span><span data-i18n="community.eyebrow">Comunidad</span></p>
         <h2 class="sec-title reveal" style="--d:60ms"><span data-i18n="community.title1">Donde pasa</span><br><span data-i18n="community.title2">todo.</span></h2>
       </div>
       <p class="sec-desc reveal" style="--d:120ms" data-i18n="community.desc">Directos, clips, avances y soporte. Elegí el canal que más te guste.</p>
@@ -677,7 +828,7 @@
   <div class="container">
     <div class="faq-layout">
       <div class="faq-intro">
-        <p class="eyebrow reveal"><span class="mono">08</span><span data-i18n="faq.eyebrow">FAQ</span></p>
+        <p class="eyebrow reveal"><span class="mono">10</span><span data-i18n="faq.eyebrow">FAQ</span></p>
         <h2 class="sec-title reveal" style="--d:60ms"><span data-i18n="faq.title1">Antes de</span><br><span data-i18n="faq.title2">descargar.</span></h2>
         <p class="body-copy reveal" style="--d:120ms" data-i18n="faq.desc">Lo que suelen preguntar antes de instalar. Si te queda algo, la comunidad está a un mensaje.</p>
         <a class="text-link reveal" style="--d:180ms" href="#comunidad">
@@ -743,6 +894,8 @@
           <li><a href="#servidor" data-i18n="nav.server">Servidor</a></li>
           <li><a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a></li>
           <li><a href="#descarga" data-i18n="nav.download">Descarga</a></li>
+          <li><a href="#instalacion" data-i18n="nav.install">Instalación</a></li>
+          <li><a href="#historial" data-i18n="nav.changelog">Historial</a></li>
         </ul>
       </div>
 
