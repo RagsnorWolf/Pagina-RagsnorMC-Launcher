@@ -2414,6 +2414,102 @@ html.js body:not(.loaded) .hero-anim {
   .doc-back span { display: none; }
 }
 
+/* ---------- Guía de falsos positivos ---------- */
+.callout {
+  display: flex; align-items: flex-start; gap: 13px;
+  margin-top: 22px; padding: 18px 20px;
+  border: 1px solid rgba(34, 197, 94, .24);
+  border-radius: 12px;
+  background: rgba(34, 197, 94, .06);
+}
+.callout svg { width: 19px; height: 19px; flex: none; margin-top: 1px; color: var(--green-ink); }
+.callout p { font-size: 12.8px; line-height: 1.65; color: var(--text-2); }
+.callout strong { color: var(--text); }
+
+.reason-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.reason {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-2));
+}
+.reason .mono { display: block; margin-bottom: 9px; font-size: 9px; letter-spacing: .1em; color: var(--accent-ink); }
+.reason h3 { margin: 0 0 5px; font-size: 13px; }
+.reason p { font-size: 11.8px; line-height: 1.6; }
+
+.cmd {
+  position: relative; margin-top: 14px; padding: 14px 48px 14px 15px;
+  border: 1px solid var(--line); border-radius: 9px;
+  background: rgba(0, 0, 0, .22);
+  overflow-x: auto;
+}
+[data-theme="light"] .cmd { background: rgba(11, 15, 20, .03); }
+.cmd code { font-family: var(--font-mono); font-size: 11px; color: var(--text-2); white-space: nowrap; }
+.cmd .copy-mini {
+  position: absolute; top: 7px; right: 7px;
+  height: 27px; padding: 0 9px;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--glass); color: var(--text-3);
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .04em;
+  cursor: pointer; transition: color .2s, border-color .2s;
+}
+.cmd .copy-mini:hover { color: var(--text); border-color: var(--line-strong); }
+.cmd .copy-mini.is-copied { color: var(--green-ink); border-color: rgba(34,197,94,.3); }
+
+.hash-table {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.hash-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 15px;
+  background: var(--surface-1);
+}
+.hash-row + .hash-row { border-top: 1px solid var(--line); }
+.hash-row .file { font-family: var(--font-mono); font-size: 10.5px; color: var(--text); }
+.hash-row .sum { margin-top: 3px; font-family: var(--font-mono); font-size: 10px; line-height: 1.6; color: var(--text-3); word-break: break-all; }
+.hash-row button {
+  height: 30px; padding: 0 11px;
+  border: 1px solid var(--line-strong); border-radius: 7px;
+  background: var(--glass); color: var(--text-2);
+  font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .03em;
+  cursor: pointer; white-space: nowrap; transition: color .2s, border-color .2s, background .2s;
+}
+.hash-row button:hover { color: var(--text); background: var(--surface-1); }
+.hash-row button.is-copied { color: var(--green-ink); border-color: rgba(34,197,94,.3); }
+
+.dl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.dl-card {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-2));
+}
+.dl-card .kind {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+  margin-bottom: 4px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid rgba(34,197,94,.24); background: rgba(34,197,94,.06);
+  color: var(--green-ink); font-family: var(--font-mono); font-size: 8.5px; letter-spacing: .05em;
+}
+.dl-card h3 { margin: 0; font-size: 14px; }
+.dl-card .meta { font-family: var(--font-mono); font-size: 9px; color: var(--text-3); }
+.dl-card .btn { margin-top: 10px; width: 100%; }
+
+@media (max-width: 700px) {
+  .reason-grid, .dl-grid { grid-template-columns: 1fr; }
+  .hash-row { grid-template-columns: 1fr; }
+  .hash-row button { width: 100%; }
+  .cmd { padding: 12px; overflow-x: visible; }
+  .cmd code { display: block; white-space: pre-wrap; word-break: break-all; font-size: 10px; }
+  .cmd .copy-mini { position: static; width: 100%; margin-top: 10px; }
+}
+
 /* ============================================================
    INSTALACIÓN · REQUISITOS · HISTORIAL
    ============================================================ */
