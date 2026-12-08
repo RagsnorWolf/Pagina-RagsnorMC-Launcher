@@ -5,3 +5,6 @@ README.txt
 # Dependencias y herramientas locales de verificación
 node_modules/
 tools/
+
+# Fuente 3D (se versiona, no se publica)
+assets-3d/

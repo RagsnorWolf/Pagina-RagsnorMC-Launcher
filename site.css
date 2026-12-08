@@ -20,6 +20,7 @@
   --glass-strong: rgba(17, 24, 39, 0.72);
   --nav-bg: rgba(11, 15, 20, 0.74);
   --accent: #E85D4C;
+  --accent-rgb: 232, 93, 76;
   --accent-display: #E85D4C;
   --accent-ink: #F07B6C;
   --accent-cta: #C9432F;
@@ -50,6 +51,7 @@
   --glass: rgba(255, 255, 255, 0.72);
   --glass-strong: rgba(255, 255, 255, 0.92);
   --nav-bg: rgba(247, 248, 250, 0.84);
+  --accent-rgb: 201, 67, 47;
   --accent-display: #C9432F;
   --accent-ink: #C9432F;
   --green-ink: #15803D;
@@ -757,6 +759,8 @@ body.menu-open .site-header {
   filter: saturate(0.78) contrast(1.06);
 }
 [data-theme="light"] .hero-media video { opacity: 0.09; }
+
+
 
 .hero-grid-lines {
   position: absolute;
@@ -2687,4 +2691,94 @@ html.js body:not(.loaded) .hero-anim {
   .log-item { grid-template-columns: 1fr; gap: 14px; }
   .log-body li { grid-template-columns: 1fr; gap: 4px; }
   .log-tag { width: fit-content; padding: 2px 7px; }
+}
+
+/* ============================================================
+   CAPA DE MOVIMIENTO · motion.js
+   ============================================================ */
+
+/* Brillo que sigue al cursor sobre las tarjetas inclinadas. */
+.card-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .32s ease;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--accent-rgb), .13),
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+}
+[data-theme="light"] .card-sheen {
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--accent-rgb), .10),
+    transparent 62%
+  );
+  mix-blend-mode: multiply;
+}
+.card-sheen ~ * { position: relative; z-index: 1; }
+
+/* Barra de progreso de lectura. */
+.read-bar {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 90;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), .25), rgb(var(--accent-rgb)));
+  pointer-events: none;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .read-bar { display: none; }
+  .card-sheen { display: none; }
+}
+
+/* ---------- Diorama 3D del hero (capa atmosférica) ---------- */
+.hero-diorama {
+  position: absolute;
+  inset: -12% -18% -26% -12%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .55;
+  filter: blur(16px) saturate(1.3) brightness(1);
+  transform: scale(1.06);
+  -webkit-mask-image: radial-gradient(50% 66% at 78% 46%, #000 0%, rgba(0,0,0,.7) 48%, transparent 84%);
+  mask-image: radial-gradient(50% 66% at 78% 46%, #000 0%, rgba(0,0,0,.7) 48%, transparent 84%);
+  will-change: transform, opacity;
+}
+.hero-diorama video,
+.hero-diorama img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 44%;
+  transform-origin: 50% 55%;
+  animation: diorama-in 1.4s ease both;
+}
+@keyframes diorama-in { from { opacity: 0 } to { opacity: 1 } }
+
+[data-theme="light"] .hero-diorama { opacity: .32; filter: blur(26px) saturate(1.1) brightness(1.06); }
+
+@media (max-width: 1100px) {
+  .hero-diorama { inset: -10% -22% -22% -14%; opacity: .42; filter: blur(24px) saturate(1.2); }
+}
+@media (max-width: 820px) {
+  .hero-diorama { inset: -8% -26% -18% -18%; opacity: .34; filter: blur(26px) saturate(1.15); }
+}
+@media (max-width: 560px) {
+  .hero-diorama { inset: -6% -30% -14% -22%; opacity: .26; filter: blur(30px) saturate(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-diorama { filter: blur(24px) saturate(1.15); }
+  .hero-diorama video { animation: none; }
 }
