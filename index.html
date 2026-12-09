@@ -169,7 +169,6 @@
   <div class="hero-media" aria-hidden="true">
     <video src="./assets/videos/hero.mp4" poster="./assets/images/gallery-lake.jpg" autoplay muted loop playsinline preload="metadata"></video>
     <canvas class="hero-shader" id="skyShader" data-sky="hero" aria-hidden="true"></canvas>
-    <canvas class="hero-shader" id="skyShader" data-sky="hero" aria-hidden="true"></canvas>
 <canvas class="hero-island" id="heroIsland" aria-hidden="true"></canvas>
     <div class="hero-island-fade" aria-hidden="true"></div>
     <div class="hero-motes" aria-hidden="true">
@@ -187,10 +186,14 @@
     <div class="hero-diorama" id="heroDiorama">
       <img src="./assets/images/bloques.webp" alt="" width="1100" height="1100" decoding="async">
     </div>
+    <div class="hero-beams" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="hero-overlay"></div>
   </div>
   <div class="hero-spotlight" id="heroSpot" aria-hidden="true"></div>
   <div class="hero-clouds" aria-hidden="true"></div>
+  <div class="hero-letterbox" aria-hidden="true"><span></span><span></span></div>
+  <div class="hero-slate mono" aria-hidden="true"><span class="slate-dot"></span>RAGSMC LAUNCHER<span class="slate-sep">/</span>2026<span class="slate-sep">/</span>REEL 01</div>
+  <a class="hero-scroll-cue" href="#proyecto" aria-label="Bajar a El proyecto"><span class="cue-line"><i></i></span><span class="mono">SCROLL</span></a>
 
   <div class="container hero-layout">
     <div class="hero-grid">
@@ -251,6 +254,12 @@
     </dl>
   </div>
 </section>
+
+<div class="cinema-ribbon" aria-hidden="true">
+  <div class="ribbon-track">
+    <span>Fabric</span><i class="rw"></i><span>Forge</span><i class="rw"></i><span>NeoForge</span><i class="rw"></i><span>Quilt</span><i class="rw"></i><span>Minecraft 1.21.1</span><i class="rw"></i><span>Sin registro</span><i class="rw"></i><span>Java 21</span><i class="rw"></i><span>Mods incluidos</span><i class="rw"></i>
+  </div>
+</div>
 
 <div class="mc-ground" aria-hidden="true"></div>
 
@@ -967,6 +976,7 @@
 <script src="./assets/js/motion.js" defer></script>
 <script src="./assets/js/island.js" defer></script>
 <script src="./assets/js/shaders.js" defer></script>
+<script src="./assets/js/cinema.js" defer></script>
 <script src="./site.js" defer></script>
 </body>
 </html>
