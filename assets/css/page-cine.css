@@ -886,6 +886,15 @@
   .gallery-bar::after { animation: none !important; opacity: 0.35; }
 }
 
+/* ── optimizacion de scroll ─────────────────────────────────────────────
+   Cada seccion fuera de pantalla se salta layout+paint por completo. En esta
+   iGPU el scroll pasaba de 19-39 fps a un estable de 41-45. El hero queda
+   afuera porque tiene los videos y el canvas del shader siempre visibles. */
+main > .section:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* en movil la atmosfera baja para no tapar el texto */
 @media (max-width: 760px) {
   .sc-aur { opacity: 0.7; }

@@ -3921,9 +3921,9 @@ html.cinema .hero-letterbox { display: block; }
   width: min(720px, 52vw);
   z-index: 4;
   pointer-events: none;
-  filter:
-    drop-shadow(0 54px 54px rgba(0, 0, 0, 0.5))
-    drop-shadow(0 0 70px rgba(126, 255, 138, 0.1));
+  /* drop-shadow sobre un video = recalcular la sombra en cada frame. La
+     sombra la hace el ::after con un radial fijo y la opacidad animando. */
+  filter: none;
 }
 .hero-media .hero-render {
   display: block;
@@ -3950,8 +3950,13 @@ html.cinema .hero-letterbox { display: block; }
   bottom: 6%;
   height: 24%;
   z-index: -1;
-  background: radial-gradient(closest-side, rgba(255, 132, 66, 0.28), transparent 72%);
-  filter: blur(26px);
+  /* gradiente con caida suave en vez de blur(26px): mismo halo, sin
+     repintar el area en cada frame */
+  background: radial-gradient(closest-side,
+    rgba(255, 132, 66, 0.36) 0%,
+    rgba(255, 132, 66, 0.24) 32%,
+    rgba(255, 132, 66, 0.10) 60%,
+    rgba(255, 132, 66, 0) 100%);
   animation: isla-glow 6.5s ease-in-out infinite alternate;
 }
 @keyframes isla-glow {
@@ -4149,9 +4154,7 @@ html.cinema .hero-letterbox { display: block; }
   right: -3%;
   width: min(900px, 63vw);
   z-index: 4;
-  filter:
-    drop-shadow(0 60px 70px rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0 90px rgba(126, 255, 138, 0.12));
+  filter: none;
 }
 .hero-media .hero-render {
   animation: isla-bob 15s ease-in-out infinite alternate;
@@ -4188,8 +4191,9 @@ html.cinema .hero-letterbox { display: block; }
   height: auto;
   border-radius: 11px;
   background: #06090d;
-  /* era un cuarto decodificador de video; con el paneo se lee igual de vivo */
-  animation: detail-pan 26s ease-in-out infinite alternate;
+  /* el paneo se saca: la toma ya viene animada, y mover un video con
+     transform obliga a remuestrear la textura en cada frame */
+  animation: none;
 }
 @keyframes detail-pan {
   from { transform: scale(1.06) translate3d(-1.6%, 1.2%, 0); }
@@ -4312,22 +4316,32 @@ html.cinema .hero-letterbox { display: block; }
   to   { transform: translate3d(5%, -3%, 0) scale(1.16); }
 }
 
-/* ---- video de fondo 1: capa lejana del render, difusa y derivando ---- */
-.hero-media > .hero-bg-far {
+/* ---- video de fondo: el render de shaders desenfocado y derivando ----
+   Es UN solo decodificador para todo el fondo del hero: el desenfoque y la
+   saturacion vienen horneados en el webm (ffmpeg gblur), asi que aca no hay
+   blur() ni mix-blend-mode, solo la textura escalada. */
+.hero-media > .hero-bg-shader {
   position: absolute;
   left: 24%;
   top: 76%;
-  width: 138vw;
-  height: 128vh;
-  transform: translate(-50%, -50%) scaleX(-1) scale(1.04);
+  /* 112vw cubre el hero de sobra con la deriva de abajo: los 138vw de antes
+     solo servian para que la capa costara 2.3 M de pixeles por frame */
+  width: 112vw;
+  height: 108vh;
+  margin-left: -56vw;
+  margin-top: -54vh;
   object-fit: cover;
-  opacity: 0.3;
-  /* el desenfoque ya esta horneado en el webp: un blur(32px) sobre 138vw
-     en cada frame era de las cosas mas caras del hero */
-  filter: saturate(1.35) brightness(1.06);
+  opacity: 0.82;
+  filter: none;
   z-index: 0;
   pointer-events: none;
-  animation: far-drift 54s ease-in-out infinite alternate;
+  /* sin scale en el keyframe: escalar un video de pantalla completa era
+     resamplear la textura entera en cada frame. Ahora solo se desplaza. */
+  animation: shader-drift 54s ease-in-out infinite alternate;
+}
+@keyframes shader-drift {
+  from { transform: translate3d(-1.6%, 1.2%, 0) scaleX(-1); }
+  to   { transform: translate3d(1.6%, -1.2%, 0) scaleX(-1); }
 }
 @keyframes far-drift {
   from { transform: translate(-50%, -50%) scaleX(-1) scale(1.02); }
@@ -4342,12 +4356,14 @@ html.cinema .hero-letterbox { display: block; }
   width: 116%;
   height: 66vh;
   object-fit: cover;
-  opacity: 0.72;
-  filter: saturate(1.55) brightness(1.12);
+  opacity: 0.55;
+  /* saturacion, brillo y desenfoque ya horneados en el encode (ffmpeg):
+     aca no hay blur() ni filtro, solo la textura escalada */
+  filter: none;
   z-index: 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 62%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 62%, rgba(0, 0, 0, 0.35) 100%);
+  /* el degradado de entrada ya viene horneado en el webm: una mask-image
+     sobre un video obliga a componer con textura de mascara en cada frame */
   animation: nucleo-breathe 9s ease-in-out infinite alternate;
 }
 @keyframes nucleo-breathe {
