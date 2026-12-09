@@ -122,6 +122,11 @@
     float hz = exp(-pow((t - 0.34) * 4.6, 2.0));
     col += mix(vec3(0.070, 0.120, 0.195), vec3(0.340, 0.310, 0.220), uTheme) * hz;
 
+    // crepusculo: una banda violeta muy baja, lo que separa un cielo plano de uno
+    // con hora del dia
+    float dusk = exp(-pow((t - 0.17) * 5.6, 2.0));
+    col += vec3(0.150, 0.055, 0.180) * dusk * (1.0 - uTheme) * 0.55;
+
     // ------------------------------------------------------- sol / luna bloque
     vec2 orb = vec2(0.752 + uMouse.x * 0.010, 0.845 + uMouse.y * 0.008 - uScroll * 0.02);
     vec2 d = vec2((uv.x - orb.x) * aspect, uv.y - orb.y);
@@ -132,7 +137,7 @@
     float core = step(box, 0.014);
     float rim  = step(box, 0.036) - disc;
     float halo = exp(-r * 7.0) * 0.60 + exp(-r * 1.9) * 0.20;
-    float glow = exp(-r * 2.6) * 0.42 + exp(-r * 1.15) * 0.20;   // solo pesa de dia
+    float glow = exp(-r * 2.6) * 0.42 + exp(-r * 1.15) * 0.20;   // resplandor diurno
 
     vec3 moonCol = vec3(0.840, 0.910, 1.000);
     vec3 sunCol  = vec3(1.000, 0.945, 0.760);
@@ -149,12 +154,19 @@
     // ----------------------------------------------------------- estrellas
     float nightK = 1.0 - smoothstep(0.35, 0.70, uTheme);
     if (nightK > 0.01) {
+      float smask = smoothstep(0.26, 0.66, t) * (1.0 - smoothstep(0.84, 0.97, t));
+
+      // polvo fino
       vec2 sp = floor(p * 240.0);
       float s = hash21(sp);
       float tw = 0.55 + 0.45 * sin(uTime * 1.3 + s * 62.0);
-      float star = step(0.9980, s) * tw;
-      float smask = smoothstep(0.28, 0.68, t) * (1.0 - smoothstep(0.86, 0.98, t));
-      col += vec3(0.880, 0.940, 1.000) * star * smask * nightK * 0.9;
+      col += vec3(0.880, 0.940, 1.000) * step(0.9980, s) * tw * smask * nightK * 0.85;
+
+      // estrellas grandes: bloques de 2x2 un poco mas calidos
+      vec2 bp = floor(p * 118.0);
+      float b = hash21(bp + 17.3);
+      float btw = 0.70 + 0.30 * sin(uTime * 0.9 + b * 41.0);
+      col += vec3(1.000, 0.965, 0.900) * step(0.99925, b) * btw * smask * nightK * 1.25;
     }
 
     // ---------------------------------------------------------------- nubes

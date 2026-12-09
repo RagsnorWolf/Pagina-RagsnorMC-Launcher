@@ -3276,6 +3276,28 @@ html.js body:not(.loaded) .hero-anim {
 [data-theme="light"] .error404-isla img {
   filter: drop-shadow(0 22px 42px rgba(40, 55, 25, .26));
 }
+/* ---------- 15. Hero con vida ---------- */
+/* las tarjetas flotan fuera de fase y el glow respira: el hero deja de ser una
+   captura y pasa a ser una escena */
+.float-card-a { animation: mc-bob 7s ease-in-out infinite; }
+.float-card-b { animation: mc-bob 9s ease-in-out infinite reverse; }
+.hero-visual-glow { animation: mc-breathe 9s ease-in-out infinite; }
+
+@keyframes mc-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -7px, 0); }
+}
+@keyframes mc-breathe {
+  0%, 100% { opacity: .78; }
+  50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-card-a,
+  .float-card-b,
+  .hero-visual-glow { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-clouds::before,
   .hero-clouds::after { animation: none; }

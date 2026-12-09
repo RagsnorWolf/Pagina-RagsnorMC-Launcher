@@ -4,7 +4,7 @@
   const I18N = {
     es: {
       "meta.title": "RagsMc Launcher — Minecraft sin fricción",
-      "meta.desc": "RagsMc Launcher es un launcher independiente de Minecraft: rápido, simple y con identidad propia. Gestor de mods, múltiples versiones y servidor comunitario. Gratis para Windows 10/11.",
+      "meta.desc": "RagsMc Launcher es un launcher independiente de Minecraft: rápido, simple y con identidad propia. Gestor de mods, múltiples versiones, instalación en un clic y acceso al servidor de la comunidad. Gratis para Windows 10/11.",
       "loader.text": "Generando mundo",
 
       "nav.project": "Proyecto",
@@ -27,9 +27,10 @@
       "hero.meta3": "Windows 10/11 · v1.0.4",
       "hero.stat1": "Versión recomendada",
       "hero.stat2": "Loaders compatibles",
-      "hero.stat3": "Servidor comunitario",
+      "hero.stat3": "Gestor de mods",
+      "hero.stat3v": "Incluido",
       "hero.stat4": "Instalador",
-      "hero.floatServer": "Servidor online",
+      "hero.floatServer": "Última versión",
 
       "about.eyebrow": "El proyecto",
       "about.title1": "No es otro launcher.",
@@ -270,7 +271,7 @@
 
     en: {
       "meta.title": "RagsMc Launcher — Minecraft without the friction",
-      "meta.desc": "RagsMc Launcher is an independent Minecraft launcher: fast, simple, and with an identity of its own. Mod manager, multiple versions, and a community server. Free for Windows 10/11.",
+      "meta.desc": "RagsMc Launcher is an independent Minecraft launcher: fast, simple, and with an identity of its own. Mod manager, multiple versions, one-click install, and access to the community server. Free for Windows 10/11.",
       "loader.text": "Generating world",
 
       "nav.project": "Project",
@@ -293,9 +294,10 @@
       "hero.meta3": "Windows 10/11 · v1.0.4",
       "hero.stat1": "Recommended version",
       "hero.stat2": "Supported loaders",
-      "hero.stat3": "Community server",
+      "hero.stat3": "Mod manager",
+      "hero.stat3v": "Included",
       "hero.stat4": "Installer",
-      "hero.floatServer": "Server online",
+      "hero.floatServer": "Latest version",
 
       "about.eyebrow": "The project",
       "about.title1": "Not another launcher.",
