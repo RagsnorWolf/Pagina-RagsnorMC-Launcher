@@ -68,10 +68,17 @@
     filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .55)) saturate(1.05) contrast(1.03);
     animation: isla-float 7.5s ease-in-out infinite;
     will-change: transform;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 88%, rgba(0,0,0,.45) 96%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0%, #000 88%, rgba(0,0,0,.45) 96%, transparent 100%);
+    /* el webp trae un lavado blanco horneado: la mascara radial lo disuelve en
+       el borde asi el chunk no queda recortado en un cuadrado sobre el cielo */
+    -webkit-mask-image: radial-gradient(closest-side at 50% 48%, #000 86%, rgba(0, 0, 0, .45) 97%, transparent 100%);
+    mask-image: radial-gradient(closest-side at 50% 48%, #000 86%, rgba(0, 0, 0, .45) 97%, transparent 100%);
   }
-  [data-theme="light"] .error404-isla img { filter: drop-shadow(0 24px 44px rgba(24, 30, 40, .22)); }
+  /* sobre papel el lavado blanco del webp se ve como un recuadro: multiply lo
+     vuelve invisible (blanco x fondo = fondo) y el chunk queda tintado al papel */
+  [data-theme="light"] .error404-isla img {
+    filter: drop-shadow(0 24px 44px rgba(24, 30, 40, .22));
+    mix-blend-mode: multiply;
+  }
   @keyframes isla-float {
     0%, 100% { transform: translateY(0) rotate(-.4deg); }
     50% { transform: translateY(-13px) rotate(.5deg); }
@@ -87,6 +94,7 @@
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
 <div class="page-bg" aria-hidden="true">
+  <canvas class="sky404" data-sky="404"></canvas>
   <div class="page-glow page-glow-a"></div>
   <div class="page-glow page-glow-b"></div>
   <div class="page-noise"></div>
@@ -149,6 +157,7 @@
   <span id="toastText">Copiado</span>
 </div>
 
+<script src="/assets/js/shaders.js" defer></script>
 <script src="/doc.js"></script>
 </body>
 </html>

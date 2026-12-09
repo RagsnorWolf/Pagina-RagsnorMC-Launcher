@@ -3304,3 +3304,16 @@ html.js body:not(.loaded) .hero-anim {
   .error404-isla img { animation: none; }
   .mc-ground::before { animation: none; }
 }
+
+/* ---------- 16. Cielo procedural de la 404 ---------- */
+/* El mismo shader del hero (assets/js/shaders.js) montado como fondo fijo de
+   la 404: astro grande con rayos y una franja de nubes de bloque al pie. */
+.sky404 {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}

@@ -55,7 +55,7 @@ ARCHIVOS:
 - tools/                → scripts locales de render y verificación (ignorados
                           por git y por .vercelignore)
 
-SHADER DEL CIELO (hero):
+SHADER DEL CIELO (hero y 404):
 - assets/js/shaders.js dibuja el cielo del hero en la GPU: degradado por tema,
   sol/luna cuadrados con halo y rayos, tres capas de nubes de bloque con
   parallax propio, estrellas titilantes de noche, sombra proyectada de día,
@@ -70,7 +70,13 @@ SHADER DEL CIELO (hero):
   anterior intacto: el shader es una mejora, nunca un requisito.
 - Se pausa solo cuando el hero sale de pantalla o la pestaña queda en segundo
   plano. El tema se interpola en función del tiempo real, no de los FPS.
-- Para mostrar el estado en consola: window.__sky (frames, tema, tamaño).
+- La 404 monta el mismo motor con la variante 404: luna de bloque mas grande,
+  cráteres, rayos de luz y una franja de nubes al pie. En tema claro baja a
+  aguada sobre el papel.
+- Alcanza con poner data-sky="hero" o data-sky="404" en un canvas para que
+  assets/js/shaders.js lo levante; sin canvas, el script no hace nada.
+- Para mostrar el estado en consola: window.__sky (hero) y window.__skies
+  (todas las instancias: frames, tema, tamaño, variante).
 
 PIEZAS 3D Y TEXTURAS:
 - tools/voxel.py        → rasteriza el chunk isométrico sin Blender: proyección
