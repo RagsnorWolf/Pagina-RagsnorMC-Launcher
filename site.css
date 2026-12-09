@@ -3200,7 +3200,7 @@ html.js body:not(.loaded) .hero-anim {
   inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
+  display: none;
   z-index: 1;
   pointer-events: none;
   image-rendering: pixelated;
@@ -3222,12 +3222,12 @@ html.js body:not(.loaded) .hero-anim {
 .has-shader .hero-overlay {
   background:
     linear-gradient(180deg,
-      rgba(var(--bg-rgb), 0.10) 0%,
-      rgba(var(--bg-rgb), 0.16) 26%,
-      rgba(var(--bg-rgb), 0.52) 58%,
-      rgba(var(--bg-rgb), 0.9) 88%,
+      rgba(var(--bg-rgb), 0.04) 0%,
+      rgba(var(--bg-rgb), 0.10) 26%,
+      rgba(var(--bg-rgb), 0.34) 58%,
+      rgba(var(--bg-rgb), 0.74) 88%,
       rgb(var(--bg-rgb)) 100%),
-    radial-gradient(90% 70% at 30% 78%, rgba(var(--bg-rgb), 0.55) 0%, transparent 72%);
+    radial-gradient(90% 70% at 30% 78%, rgba(var(--bg-rgb), 0.42) 0%, transparent 72%);
 }
 .has-shader .hero-spotlight { display: none; }
 
@@ -4316,32 +4316,33 @@ html.cinema .hero-letterbox { display: block; }
   to   { transform: translate3d(5%, -3%, 0) scale(1.16); }
 }
 
-/* ---- video de fondo: el render de shaders desenfocado y derivando ----
-   Es UN solo decodificador para todo el fondo del hero: el desenfoque y la
-   saturacion vienen horneados en el webm (ffmpeg gblur), asi que aca no hay
-   blur() ni mix-blend-mode, solo la textura escalada. */
-.hero-media > .hero-bg-shader {
+/* ---- video de fondo: archipielago "distant horizons" renderizado ----
+   Es UN solo decodificador para todo el fondo del hero. El render ya trae
+   horizonte, niebla volumetrica y godrays, asi que aca no hay blur() ni
+   filtros: solo la textura escalada y una deriva lenta. */
+.hero-media > .hero-bg-dh {
   position: absolute;
-  left: 24%;
-  top: 76%;
-  /* 112vw cubre el hero de sobra con la deriva de abajo: los 138vw de antes
-     solo servian para que la capa costara 2.3 M de pixeles por frame */
-  width: 112vw;
-  height: 108vh;
-  margin-left: -56vw;
-  margin-top: -54vh;
+  left: 50%;
+  top: 50%;
+  /* tiene que cubrir el hero entero: con left 24% + margen quedaba corrido a
+     la izquierda y solo tapaba un triangulo del fondo */
+  width: 116vw;
+  height: 116vh;
+  max-width: none;
+  margin-left: -58vw;
+  margin-top: -58vh;
   object-fit: cover;
-  opacity: 0.82;
+  opacity: 1;
   filter: none;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
-  /* sin scale en el keyframe: escalar un video de pantalla completa era
-     resamplear la textura entera en cada frame. Ahora solo se desplaza. */
-  animation: shader-drift 54s ease-in-out infinite alternate;
+  /* el video ya trae su propio movimiento: animar transform aca obligaba a
+     recomponer una capa de 1670x1044 en cada frame y se comia ~5 fps */
+  animation: none;
 }
 @keyframes shader-drift {
-  from { transform: translate3d(-1.6%, 1.2%, 0) scaleX(-1); }
-  to   { transform: translate3d(1.6%, -1.2%, 0) scaleX(-1); }
+  from { transform: translate3d(-1.2%, 1.0%, 0); }
+  to   { transform: translate3d(1.2%, -1.0%, 0); }
 }
 @keyframes far-drift {
   from { transform: translate(-50%, -50%) scaleX(-1) scale(1.02); }
@@ -4501,6 +4502,10 @@ html.cinema .hero-letterbox { display: block; }
   opacity: 1;
   filter: saturate(1.14) contrast(1.1) brightness(1.02);
 }
+/* el fondo DH tiene su propia opacidad: sin esto la regla generica de tema
+   claro (opacity .09) lo apagaba casi por completo */
+[data-theme="light"] .hero-media > .hero-bg-dh { opacity: 0.5; }
+[data-theme="light"] .hero-media > .hero-bg-nucleo { opacity: 0.34; }
 [data-theme="light"] .hero-render-wrap::before {
   background: radial-gradient(50% 50% at 50% 50%, rgba(255, 122, 44, 0.28), rgba(255, 88, 26, 0.08) 54%, transparent 76%);
 }
