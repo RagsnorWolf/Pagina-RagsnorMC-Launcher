@@ -3308,7 +3308,8 @@ html.js body:not(.loaded) .hero-anim {
 /* ---------- 16. Cielo procedural de la 404 ---------- */
 /* El mismo shader del hero (assets/js/shaders.js) montado como fondo fijo de
    la 404: astro grande con rayos y una franja de nubes de bloque al pie. */
-.sky404 {
+.sky404,
+.sky-doc {
   position: absolute;
   inset: 0;
   display: block;

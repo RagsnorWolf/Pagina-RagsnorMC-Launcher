@@ -87,7 +87,11 @@
     float aspect = uRes.x / max(1.0, uRes.y);
     vec2 p = vec2(uv.x * aspect, uv.y);
     float t = uv.y;                       // 0 = abajo, 1 = arriba
-    float isE = uVariant;
+    float isE = step(0.5, uVariant) * (1.0 - step(1.5, uVariant));   // 404
+    float isD = step(1.5, uVariant);                                  // paginas de lectura
+    // en las paginas de lectura no hay astro ni nubes: solo el degradado, unas
+    // estrellas sueltas y el dither. Es fondo, no escena.
+    float scene = 1.0 - isD;
 
     // el cielo se disuelve en el fondo antes de tocar el borde: en el hero solo
     // por abajo, en la 404 por los dos lados porque ocupa toda la pagina
@@ -142,10 +146,10 @@
     // el borde mantiene el tinte del astro y el nucleo va a blanco: asi el sol
     // no se lava contra el cielo claro ni la luna contra el oscuro
     vec3 face = mix(orbCol * mix(1.05, 0.92, uTheme), vec3(1.0), core);
-    col += orbCol * halo * (0.60 + 0.70 * uTheme);
-    col += mix(vec3(0.0), vec3(1.0, 0.90, 0.72), uTheme) * glow * 1.35;
-    col = mix(col, face, disc * mix(0.94, 0.62, uTheme));
-    col += orbCol * rim * 0.12;
+    col += orbCol * halo * (0.60 + 0.70 * uTheme) * scene;
+    col += mix(vec3(0.0), vec3(1.0, 0.90, 0.72), uTheme) * glow * 1.35 * scene;
+    col = mix(col, face, disc * mix(0.94, 0.62, uTheme) * scene);
+    col += orbCol * rim * 0.12 * scene;
 
     // crateres: la luna de la 404 es un bloque grande, y sin manchas se lee como
     // un rectangulo de interfaz. Tres o cuatro celdas oscuras la vuelven luna.
@@ -165,7 +169,7 @@
                  * (0.5 + 0.5 * sin(ang * 21.0 - 1.25 + uTime * 0.045));
     float rays = pow(spokes, 2.6) * exp(-r * mix(2.2, 1.5, isE));
     float rayMask = smoothstep(sz, sz * 2.4, r);
-    col += orbCol * rays * rayMask * mix(0.13, 0.20, isE) * (0.55 + 0.45 * (1.0 - uTheme));
+    col += orbCol * rays * rayMask * mix(0.13, 0.20, isE) * (0.55 + 0.45 * (1.0 - uTheme)) * scene;
 
     // ----------------------------------------------------------- estrellas
     float nightK = 1.0 - smoothstep(0.35, 0.70, uTheme);
@@ -196,7 +200,7 @@
 
     // en la 404 de dia la franja se apaga: sobre papel las nubes se leen como
     // manchas, y ahi el fondo tiene que quedar limpio
-    band *= mix(1.0, mix(1.0, 0.18, uTheme), isE);
+    band *= mix(1.0, mix(1.0, 0.18, uTheme), isE) * scene;
 
     // claros de cielo abierto: cortan la capa en bancos, no en una muralla
     float gaps = mix(0.56, 1.0, smoothstep(0.22, 0.72, vnoise(p * vec2(2.1, 1.3) + vec2(uTime * 0.008, 3.7))));
@@ -251,8 +255,9 @@
     // de dia el hero es una capa de cielo, no un cuadro: alpha bajo para que el
     // papel del sitio mande y las nubes se lean como aguada. La 404 va opaca
     // porque el cielo ES el fondo de la pagina.
-    float alpha = mix(skyMask * mix(0.96, 0.42, uTheme),
-                      skyMask * mix(0.96, 0.34, uTheme), isE);
+    float alpha = mix(mix(skyMask * mix(0.96, 0.42, uTheme),
+                          skyMask * mix(0.96, 0.34, uTheme), isE),
+                      skyMask * mix(0.52, 0.16, uTheme), isD);
     fragColor = vec4(clamp(col, 0.0, 1.0), alpha);
   }`;
 
@@ -324,7 +329,7 @@
 
     // se dibuja a menos resolucion y se escala: pixel mas grande y menos fragmentos
     const SCALE = 0.62;
-    const MAXW = variant === 1 ? 1100 : 1180;
+    const MAXW = variant === 1 ? 1100 : variant === 2 ? 900 : 1180;
 
     function resize() {
       const r = canvas.getBoundingClientRect();
@@ -428,7 +433,8 @@
   // ------------------------------------------------------------------ enganches
   const skies = [];
   document.querySelectorAll("canvas[data-sky]").forEach((canvas) => {
-    const st = createSky(canvas, canvas.dataset.sky === "404" ? 1 : 0);
+    const kind = canvas.dataset.sky;
+    const st = createSky(canvas, kind === "404" ? 1 : kind === "doc" ? 2 : 0);
     if (!st) return;
     skies.push(st);
     if (canvas.dataset.sky === "hero") {

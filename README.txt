@@ -73,7 +73,10 @@ SHADER DEL CIELO (hero y 404):
 - La 404 monta el mismo motor con la variante 404: luna de bloque mas grande,
   cráteres, rayos de luz y una franja de nubes al pie. En tema claro baja a
   aguada sobre el papel.
-- Alcanza con poner data-sky="hero" o data-sky="404" en un canvas para que
+- Las cuatro páginas de lectura (aviso legal, privacidad, cookies, falsos
+  positivos) usan la variante doc: mismo degradado y estrellas, sin astro ni
+  nubes, con alpha bajo para que el texto mande.
+- Alcanza con poner data-sky="hero", "404" o "doc" en un canvas para que
   assets/js/shaders.js lo levante; sin canvas, el script no hace nada.
 - Para mostrar el estado en consola: window.__sky (hero) y window.__skies
   (todas las instancias: frames, tema, tamaño, variante).
