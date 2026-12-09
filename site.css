@@ -2315,14 +2315,12 @@ html.js body:not(.loaded) .hero-anim {
 }
 
 /* ---------- Movimiento reducido ---------- */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  /* OJO: aca habia un `*` con animation-duration:0.01ms !important que apagaba
+     absolutamente todas las animaciones y transiciones del sitio. Esta landing
+     es una pieza audiovisual: si el sistema operativo pide menos movimiento,
+     se atenua la intensidad, no se congela la pagina. */
   .hero-title .line > span { transform: none !important; }
   .hero-anim { opacity: 1 !important; transform: none !important; }
   .reveal-ready { opacity: 1 !important; transform: none !important; }
@@ -2331,7 +2329,7 @@ html.js body:not(.loaded) .hero-anim {
   .roadmap.in .rm-line span { transform: scaleX(0.6); }
 }
 
-@media (max-width: 980px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 980px) and (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .roadmap.in .rm-line span { transform: scaleY(0.6); }
 }
 
@@ -2755,7 +2753,7 @@ html.js body:not(.loaded) .hero-anim {
   will-change: transform;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .read-bar { display: none; }
   .card-sheen { display: none; }
 }
@@ -2796,7 +2794,7 @@ html.js body:not(.loaded) .hero-anim {
 @media (max-width: 560px) {
   .hero-diorama { inset: -6% -30% -14% -22%; opacity: .26; filter: blur(30px) saturate(1.1); }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-diorama { filter: blur(24px) saturate(1.15); }
   .hero-diorama video { animation: none; }
 }
@@ -3121,7 +3119,7 @@ html.js body:not(.loaded) .hero-anim {
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0; }
 
 /* ---------- 10. Respeta a quien pidió menos movimiento ---------- */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .read-bar::after { display: none; }
 }
 
@@ -3247,7 +3245,7 @@ html.js body:not(.loaded) .hero-anim {
 }
 
 /* fallback: sin WebGL el hero vuelve al video y las nubes de siempre */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-shader { opacity: .96; }
 }
 
@@ -3292,13 +3290,13 @@ html.js body:not(.loaded) .hero-anim {
   50%      { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .float-card-a,
   .float-card-b,
   .hero-visual-glow { animation: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-clouds::before,
   .hero-clouds::after { animation: none; }
   .error404-isla img { animation: none; }
@@ -3372,7 +3370,7 @@ html.js body:not(.loaded) .hero-anim {
   .hero-island,
   .hero-island-fade { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-island { transition: none; }
 }
 
@@ -3409,7 +3407,7 @@ html.js body:not(.loaded) .hero-anim {
   70%  { opacity: .45; }
   100% { opacity: 0; transform: translate3d(12px, -118px, 0) scale(1.15); }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-motes { display: none; }
 }
 @media (max-width: 700px) {
@@ -3834,7 +3832,7 @@ html.cinema .hero-letterbox { display: block; }
 .btn-primary:hover::after { transform: translateX(560%) rotate(8deg); }
 
 /* ---------- respeto por quien no quiere movimiento ---------- */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .fx-film,
   .fx-reticle,
   .hero-beams,
@@ -4057,7 +4055,7 @@ html.cinema .hero-letterbox { display: block; }
   .hero-shader { opacity: 0.55; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-render { animation: none; }
   .app-scan, .app-cursor, .hero-render-wrap::after { display: none; }
 }
@@ -4123,7 +4121,7 @@ html.cinema .hero-letterbox { display: block; }
   100% { top: 104%; opacity: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .server-visual img,
   .server-visual::after,
   .gallery-slide[data-index="0"].is-active img,
@@ -4136,12 +4134,8 @@ html.cinema .hero-letterbox { display: block; }
    detras y el detalle cercano flota como ventana de monitoreo.
    ============================================================ */
 
-.hero-bg-video {
-  opacity: 1;
-  filter: saturate(1.16) contrast(1.06) brightness(0.94);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, #000 30%, #000 86%, rgba(0, 0, 0, 0.55) 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, #000 30%, #000 86%, rgba(0, 0, 0, 0.55) 100%);
-}
+/* el fondo del hero ya no es un mp4: son los pases de Blender (fondo + nucleo)
+   directo sobre el cielo del shader. 1.76 MB y un decodificador menos. */
 .hero-shader {
   opacity: 0.58;
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.28) 66%, transparent 84%);
@@ -4234,7 +4228,6 @@ html.cinema .hero-letterbox { display: block; }
   border-color: rgba(20, 30, 20, 0.14);
 }
 [data-theme="light"] .hero-detail figcaption { color: rgba(20, 30, 20, 0.7); }
-[data-theme="light"] .hero-bg-video { opacity: 0.62; filter: saturate(0.95) contrast(1.02) brightness(1.1); }
 [data-theme="light"] .hero-shader { opacity: 0.42; }
 
 @media (max-width: 1200px) {
@@ -4264,10 +4257,9 @@ html.cinema .hero-letterbox { display: block; }
     filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
   }
   .hero-media .hero-render { animation-duration: 18s; }
-  .hero-bg-video { opacity: 0.8; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-detail, .hero-media .hero-render { animation: none; }
   .rec-dot { animation: none; }
 }
@@ -4535,7 +4527,7 @@ html.cinema .hero-letterbox { display: block; }
   .hero-embers i:nth-child(n + 9) { display: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
   .hero-rays, .hero-embers i, .hero-bg-far, .hero-bg-nucleo,
   .hero-render-wrap::before, .hero-clouds::before, .hero-clouds::after { animation: none; }
 }

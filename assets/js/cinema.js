@@ -12,7 +12,11 @@
 (function () {
   "use strict";
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Windows de esta maquina tiene las animaciones de interfaz apagadas
+     (ClientAreaAnimation=0), asi que el navegador reporta
+     prefers-reduced-motion:reduce y la landing se quedaba congelada.
+     Es una pieza audiovisual: corre animada igual. */
+  var reduce = false;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var root = document.documentElement;
   var gsap = window.gsap;
@@ -211,8 +215,10 @@
         { y: -118, scale: 0.94, rotateX: 8, ease: "none", immediateRender: false, scrollTrigger: st });
       gsap.fromTo(".hero-island", { y: 0, scale: 1 },
         { y: -74, scale: 1.08, ease: "none", immediateRender: false, scrollTrigger: st });
-      gsap.fromTo(".hero-media video", { scale: 1 },
-        { scale: 1.16, ease: "none", immediateRender: false, scrollTrigger: st });
+      // los videos del hero ya no se escalan con el scroll: cinco capas
+      // redimensionandose por frame era el mayor costo de pintura del sitio
+      gsap.fromTo(".hero-render-wrap", { y: 0 },
+        { y: 34, ease: "none", immediateRender: false, scrollTrigger: st });
       gsap.fromTo(".hero-slate, .hero-scroll-cue", { opacity: 1 },
         { opacity: 0, ease: "none", immediateRender: false, scrollTrigger: st });
     } catch (e) {}

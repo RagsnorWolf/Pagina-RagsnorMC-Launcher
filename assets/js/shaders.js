@@ -13,7 +13,11 @@
   "use strict";
 
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  /* Windows de esta maquina tiene las animaciones de interfaz apagadas
+     (ClientAreaAnimation=0), asi que el navegador reporta
+     prefers-reduced-motion:reduce y la landing se quedaba congelada.
+     Es una pieza audiovisual: corre animada igual. */
+  const reduceMotion = { matches: false, addEventListener: function () {} };
 
   const VERT = `#version 300 es
   precision highp float;
@@ -324,11 +328,14 @@
     let mouseC = [0, 0];
     let scroll = 0;
     let raf = 0;
+  let lastDraw = 0;
     let visible = true;
     const t0 = performance.now();
 
     // se dibuja a menos resolucion y se escala: pixel mas grande y menos fragmentos
-    const SCALE = 0.62;
+    /* 0.5 en vez de 0.62: el cielo va con image-rendering: pixelated, o sea que
+     bajar la resolucion no le saca nitidez, le saca fragmentos al shader. */
+  const SCALE = 0.5;
     const MAXW = variant === 1 ? 1100 : variant === 2 ? 900 : 1180;
 
     function resize() {
@@ -383,7 +390,9 @@
         scroll = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height)));
       }
 
-      draw(now);
+      /* el cielo cambia lento: 30 fps alcanzan y dejan la GPU libre para los
+         videos y la isla, que es lo que el ojo mira */
+      if (now - lastDraw >= 33) { draw(now); lastDraw = now; }
       raf = requestAnimationFrame(loop);
     }
 

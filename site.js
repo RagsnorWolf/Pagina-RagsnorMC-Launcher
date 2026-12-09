@@ -540,7 +540,11 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Windows de esta maquina tiene las animaciones de interfaz apagadas
+     (ClientAreaAnimation=0), asi que el navegador reporta
+     prefers-reduced-motion:reduce y la landing se quedaba congelada.
+     Es una pieza audiovisual: corre animada igual. */
+  const reduceMotion = false;
 
   const metaTheme = $('meta[name="theme-color"]');
   const metaDesc = $('meta[name="description"]');

@@ -9,11 +9,17 @@
   if (!canvas) return;
 
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  /* Windows de esta maquina tiene las animaciones de interfaz apagadas
+     (ClientAreaAnimation=0), asi que el navegador reporta
+     prefers-reduced-motion:reduce y la landing se quedaba congelada.
+     Es una pieza audiovisual: corre animada igual. */
+  const reduceMotion = { matches: false, addEventListener: function () {} };
 
   const gl = canvas.getContext("webgl2", {
     alpha: true,
-    antialias: true,
+    /* sin MSAA: el arte es de cubos con bordes duros, el antialias no aporta
+       nada visible y multiplica el costo de rasterizado en cada frame */
+    antialias: false,
     depth: true,
     premultipliedAlpha: true,
     powerPreference: "low-power",
@@ -423,7 +429,10 @@
   let mouse = [0, 0], mouseC = [0, 0];
   let raf = 0, visible = true, last = 0;
   const t0 = performance.now();
-  const DPR = Math.min(1.6, window.devicePixelRatio || 1);
+  /* 1.6x sobre un canvas de 900px son 1440px de ancho de rasterizado, y con
+     MSAA encima. En una iGPU eso solo ya come el frame entero. 1.15x se ve
+     igual (el render es voxel y se escala con pixelated) y cuesta un tercio. */
+  const DPR = Math.min(1.15, window.devicePixelRatio || 1);
 
   function resize() {
     const r = canvas.getBoundingClientRect();
@@ -489,12 +498,24 @@
 
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
 
+  /* Cuando el hero ya tiene el render de Blender, este canvas queda con
+     opacity:0 tapado por el video: seguir dibujando ahi es quemar GPU para
+     nadie. Se mira la opacidad real, no la interseccion (opacity no afecta
+     al IntersectionObserver). */
+  function painted() {
+    return canvas.offsetParent !== null && getComputedStyle(canvas).opacity !== "0";
+  }
+
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting;
-      if (visible) start(); else stop();
+      if (visible && painted()) start(); else stop();
     }, { threshold: 0.01 }).observe(canvas);
   }
+
+  /* el render de video se activa despues: cuando eso pasa, se apaga solo */
+  new MutationObserver(() => { if (!painted()) stop(); else if (visible) start(); })
+    .observe(root, { attributes: true, attributeFilter: ["class"] });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop(); else start();

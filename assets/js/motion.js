@@ -8,7 +8,11 @@
 (function () {
   "use strict";
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Windows de esta maquina tiene las animaciones de interfaz apagadas
+     (ClientAreaAnimation=0), asi que el navegador reporta
+     prefers-reduced-motion:reduce y la landing se quedaba congelada.
+     Es una pieza audiovisual: corre animada igual. */
+  var reduce = false;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- 1. Parallax del hero ---------- */

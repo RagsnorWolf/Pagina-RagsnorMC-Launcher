@@ -30,8 +30,9 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="./assets/images/gallery-lake.jpg">
+<link rel="preload" as="image" href="./assets/images/gallery-lake.webp">
 <link rel="stylesheet" href="./site.css">
+<link rel="stylesheet" href="./assets/css/page-cine.css">
 <script>
 /* ===== BOOT: tema y loader antes del primer paint ===== */
 (function () {
@@ -167,7 +168,6 @@
 <!-- ===== HERO ===== -->
 <section class="hero" id="top">
   <div class="hero-media" aria-hidden="true">
-    <video class="hero-bg-video" id="heroBg" src="./assets/videos/hero.mp4" poster="./assets/images/gallery-lake.jpg" autoplay muted loop playsinline preload="metadata"></video>
     <video class="hero-bg-far" src="./assets/videos/isla-fondo.webm" poster="./assets/images/isla-fondo-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <video class="hero-bg-nucleo" src="./assets/videos/isla-nucleo.webm" poster="./assets/images/isla-nucleo-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <canvas class="hero-shader" id="skyShader" data-sky="hero" aria-hidden="true"></canvas>
@@ -291,6 +291,7 @@
 
 <!-- ===== PROYECTO ===== -->
 <section class="section" id="proyecto">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <div class="about-grid">
       <div class="about-copy">
@@ -334,6 +335,8 @@
 
 <!-- ===== CARACTERÍSTICAS ===== -->
 <section class="section section-alt" id="caracteristicas">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <video class="sec-video sc-video-top" data-cine-src="./assets/videos/isla-fondo.webm" poster="./assets/images/isla-fondo-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="container">
     <header class="sec-head">
       <div>
@@ -436,6 +439,7 @@
 
 <!-- ===== SERVIDOR ===== -->
 <section class="section" id="servidor">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <header class="sec-head">
       <div>
@@ -477,7 +481,10 @@
       </div>
 
       <div class="server-visual">
-        <img src="./assets/images/gallery-sunset.jpg" width="728" height="410" alt="Atardecer en el servidor comunitario de RagsMc" loading="lazy" decoding="async">
+        <span class="srv-fog" aria-hidden="true"></span>
+        <span class="srv-beams" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="srv-embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <img src="./assets/images/gallery-sunset.webp" width="728" height="410" alt="Atardecer en el servidor comunitario de RagsMc" loading="lazy" decoding="async">
         <span class="srv-scan" aria-hidden="true"></span>
         <div class="server-visual-shade"></div>
         <div class="server-visual-card">
@@ -491,6 +498,7 @@
 
 <!-- ===== GALERÍA ===== -->
 <section class="section section-alt" id="galeria">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <header class="sec-head sec-head-gallery">
       <div>
@@ -513,13 +521,13 @@
             <img src="./assets/images/launcher-v104.webp" width="1121" height="704" alt="Pantalla principal de RagsMc Launcher v1.0.4" loading="eager" decoding="async">
           </figure>
           <figure class="gallery-slide" data-index="1">
-            <img src="./assets/images/gallery-camp.jpg" width="1920" height="1080" alt="Campamento de la comunidad en el servidor RagsMc" loading="lazy" decoding="async">
+            <img src="./assets/images/gallery-camp.webp" width="1920" height="1080" alt="Campamento de la comunidad en el servidor RagsMc" loading="lazy" decoding="async">
           </figure>
           <figure class="gallery-slide" data-index="2">
-            <img src="./assets/images/gallery-cherry.jpg" width="1275" height="788" alt="Bosque de cerezos en el servidor de RagsMc" loading="lazy" decoding="async">
+            <img src="./assets/images/gallery-cherry.webp" width="1275" height="788" alt="Bosque de cerezos en el servidor de RagsMc" loading="lazy" decoding="async">
           </figure>
           <figure class="gallery-slide" data-index="3">
-            <img src="./assets/images/gallery-sunset.jpg" width="728" height="410" alt="Atardecer sobre el mundo del servidor RagsMc" loading="lazy" decoding="async">
+            <img src="./assets/images/gallery-sunset.webp" width="728" height="410" alt="Atardecer sobre el mundo del servidor RagsMc" loading="lazy" decoding="async">
           </figure>
 
           <button class="gallery-arrow gallery-prev" type="button" aria-label="Captura anterior" data-gallery-prev>
@@ -551,6 +559,7 @@
 
 <!-- ===== ROADMAP ===== -->
 <section class="section" id="roadmap">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <header class="sec-head">
       <div>
@@ -606,6 +615,8 @@
 
 <!-- ===== DESCARGA ===== -->
 <section class="section section-download" id="descarga">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+  <video class="sec-video sc-video-bottom" data-cine-src="./assets/videos/isla-nucleo.webm" poster="./assets/images/isla-nucleo-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="download-glow" aria-hidden="true"></div>
   <div class="container">
     <header class="sec-head sec-head-center">
@@ -683,6 +694,7 @@
 
 <!-- ===== INSTALACIÓN ===== -->
 <section class="section" id="instalacion">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <header class="sec-head">
       <div>
@@ -773,6 +785,7 @@
 
 <!-- ===== HISTORIAL ===== -->
 <section class="section section-alt" id="historial">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <header class="sec-head">
       <div>
@@ -831,6 +844,7 @@
 
 <!-- ===== COMUNIDAD ===== -->
 <section class="section" id="comunidad">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <header class="sec-head">
       <div>
@@ -886,6 +900,7 @@
 
 <!-- ===== FAQ ===== -->
 <section class="section section-alt" id="faq">
+  <div class="sec-cine" aria-hidden="true"><span class="sc-aur"></span><span class="sc-beam"></span><span class="sc-dust"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
   <div class="container">
     <div class="faq-layout">
       <div class="faq-intro">
@@ -936,6 +951,7 @@
 
 <!-- ===== FOOTER ===== -->
 <footer class="site-footer">
+  <div class="footer-cine" aria-hidden="true"></div>
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -1004,6 +1020,7 @@
 <script src="./assets/js/island.js" defer></script>
 <script src="./assets/js/shaders.js" defer></script>
 <script src="./assets/js/cinema.js" defer></script>
+<script src="./assets/js/pagecine.js" defer></script>
 <script src="./site.js" defer></script>
 </body>
 </html>
