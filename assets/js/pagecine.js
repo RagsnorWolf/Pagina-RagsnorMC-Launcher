@@ -69,38 +69,64 @@
     heroIO.observe(hero);
   }
 
-  /* ---------- 3b. PARALLAX — la pagina se siente que baja ----------
+  /* ---------- 3b. PARALLAX - la pagina se siente que baja ----------
      Se mueve `translate`, que es una propiedad aparte de `transform`: asi el
-     parallax convive con las animaciones CSS sin pisarlas y sin invalidar
-     estilos de toda la seccion. Solo toca lo que esta cerca del viewport. */
+     parallax convive con las animaciones CSS sin pisarlas.
+     Importante: las posiciones se cachean al inicio y en cada resize. Leer
+     getBoundingClientRect() de 40 capas en cada frame obligaba a un layout
+     sincronico por frame (596 layouts en 6 s de scroll). Con la posicion
+     guardada, el frame solo escribe translate cuando el valor cambia. */
   var layers = Array.prototype.slice.call(
     document.querySelectorAll(".sc-aur, .sc-video, .srv-fog, .footer-cine")
   ).map(function (el) {
-    return { el: el, depth: el.classList.contains("sc-video") ? -46 : 26 };
+    return { el: el, depth: el.classList.contains("sc-video") ? -46 : 26, top: 0, h: 0, last: 1e9 };
   });
 
   if (layers.length) {
-    var ticking = false;
-    var apply = function () {
-      ticking = false;
-      var vh = window.innerHeight || 800;
+    var on = true;
+    var measure = function () {
       for (var i = 0; i < layers.length; i++) {
         var o = layers[i];
         var r = o.el.getBoundingClientRect();
-        if (r.bottom < -240 || r.top > vh + 240) continue;
-        /* -1 arriba, 0 al centro, 1 abajo */
-        var p = (r.top + r.height / 2 - vh / 2) / vh;
-        if (p > 1) p = 1; else if (p < -1) p = -1;
-        o.el.style.translate = "0 " + (p * o.depth).toFixed(2) + "px";
+        o.top = r.top + (window.scrollY || window.pageYOffset || 0);
+        o.h = r.height;
+        o.last = 1e9;
       }
     };
-    window.addEventListener("scroll", function () {
+
+    var ticking = false;
+    var apply = function () {
+      ticking = false;
+      if (!on) return;
+      var vh = window.innerHeight || 800;
+      var cy = (window.scrollY || window.pageYOffset || 0) + vh / 2;
+      for (var i = 0; i < layers.length; i++) {
+        var o = layers[i];
+        var c0 = o.top + o.h / 2;
+        if (c0 < cy - vh * 1.4 || c0 > cy + vh * 1.4) continue;
+        var p = (c0 - cy) / vh;
+        if (p > 1) p = 1; else if (p < -1) p = -1;
+        var y = Math.round(p * o.depth);
+        if (y === o.last) continue;
+        o.last = y;
+        o.el.style.translate = "0 " + y + "px";
+      }
+    };
+    var schedule = function () {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(apply);
-    }, { passive: true });
-    window.addEventListener("resize", apply, { passive: true });
+    };
+
+    measure();
     apply();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", function () { measure(); schedule(); }, { passive: true });
+    /* fuentes e imagenes mueven la pagina despues de cargar */
+    window.addEventListener("load", function () { measure(); apply(); });
+    window.setTimeout(function () { measure(); apply(); }, 1800);
+
+    window.__pagecine_parallax = function (v) { on = v !== false; if (on) apply(); };
   }
 
   /* ---------- 4. pestana oculta: todo quieto ---------- */

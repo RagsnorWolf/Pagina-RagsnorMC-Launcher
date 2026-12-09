@@ -720,6 +720,128 @@
   100% { transform: translate3d(100%, 0, 0); opacity: 0; }
 }
 
+/* la tarjeta de descarga tiene la lava de fondo, pero el bloque de texto se
+   veia plano: una luz baja por la tarjeta y el enlace del ZIP respira */
+.section.cine-live .download-card { position: relative; }
+.section.cine-live .download-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 240px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(180deg,
+    rgba(124, 203, 63, 0) 0%,
+    rgba(150, 230, 100, 0.07) 45%,
+    rgba(210, 255, 170, 0.16) 95%,
+    rgba(124, 203, 63, 0) 100%);
+  transform: translate3d(0, -110%, 0);
+  animation: dl-scan 8.6s ease-in-out infinite;
+}
+@keyframes dl-scan {
+  0%       { transform: translate3d(0, -110%, 0); opacity: 0; }
+  12%      { opacity: 1; }
+  74%      { transform: translate3d(0, 190%, 0); opacity: 0.85; }
+  100%     { transform: translate3d(0, 190%, 0); opacity: 0; }
+}
+.section.cine-live .download-card .dl-alt .text-link svg {
+  animation: dl-arrow 3.4s ease-in-out infinite;
+}
+@keyframes dl-arrow {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(3px); }
+}
+
+/* redes: un brillo cruza el borde de cada tarjeta en orden */
+.section.cine-live .social-card { position: relative; overflow: hidden; }
+.section.cine-live .social-card::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 46%;
+  pointer-events: none;
+  background: linear-gradient(100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0) 100%);
+  transform: translate3d(-120%, 0, 0);
+  animation: soc-sheen 6.4s ease-in-out infinite;
+}
+.social-card:nth-child(2)::after { animation-delay: 0.6s; }
+.social-card:nth-child(3)::after { animation-delay: 1.2s; }
+.social-card:nth-child(4)::after { animation-delay: 1.8s; }
+@keyframes soc-sheen {
+  0%       { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  10%      { opacity: 1; }
+  52%      { transform: translate3d(320%, 0, 0); opacity: 0; }
+  100%     { transform: translate3d(320%, 0, 0); opacity: 0; }
+}
+
+/* ==========================================================================
+   13c. INSTALACION — la linea de pasos se recorre sola
+   ========================================================================== */
+/* los tres pasos cuelgan de una linea vertical: por ahi sube un reflejo
+   verde, y los puntos laten en orden. Es area diminuta (2px de ancho), asi
+   que el costo es practicamente cero y la seccion deja de verse quieta. */
+.section.cine-live .install-steps { position: relative; }
+.section.cine-live .install-steps::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(124, 203, 63, 0) 0%,
+    rgba(176, 248, 132, 0.9) 42%,
+    rgba(124, 203, 63, 0) 100%);
+  animation: ist-run 7.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes ist-run {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  68%  { transform: translateY(100%); opacity: 0; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+.section.cine-live .install-steps li::before {
+  animation: ist-dot 3.2s ease-in-out infinite;
+}
+.install-steps li:nth-child(2)::before { animation-delay: 0.42s; }
+.install-steps li:nth-child(3)::before { animation-delay: 0.84s; }
+@keyframes ist-dot {
+  0%, 100% { transform: scale(1);    opacity: 0.7; }
+  46%      { transform: scale(1.65); opacity: 1; }
+}
+
+/* la tarjeta de requisitos escanea de arriba abajo */
+.section.cine-live .install-card { position: relative; overflow: hidden; }
+.section.cine-live .install-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 34%;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(124, 203, 63, 0) 0%,
+    rgba(140, 220, 90, 0.1) 55%,
+    rgba(200, 255, 170, 0.22) 96%,
+    rgba(124, 203, 63, 0) 100%);
+  animation: icl-scan 9s linear infinite;
+}
+@keyframes icl-scan {
+  0%   { transform: translateY(-105%); opacity: 0; }
+  8%   { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translateY(300%); opacity: 0; }
+}
+
 /* ==========================================================================
    14. FOOTER — cierre con movimiento
    ========================================================================== */

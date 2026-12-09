@@ -4188,6 +4188,12 @@ html.cinema .hero-letterbox { display: block; }
   height: auto;
   border-radius: 11px;
   background: #06090d;
+  /* era un cuarto decodificador de video; con el paneo se lee igual de vivo */
+  animation: detail-pan 26s ease-in-out infinite alternate;
+}
+@keyframes detail-pan {
+  from { transform: scale(1.06) translate3d(-1.6%, 1.2%, 0); }
+  to   { transform: scale(1.14) translate3d(1.8%, -1.6%, 0); }
 }
 .hero-detail figcaption {
   display: flex;
@@ -4315,9 +4321,10 @@ html.cinema .hero-letterbox { display: block; }
   height: 128vh;
   transform: translate(-50%, -50%) scaleX(-1) scale(1.04);
   object-fit: cover;
-  opacity: 0.14;
-  filter: blur(32px) saturate(1.4) brightness(1.1) contrast(1.05);
-  mix-blend-mode: screen;
+  opacity: 0.3;
+  /* el desenfoque ya esta horneado en el webp: un blur(32px) sobre 138vw
+     en cada frame era de las cosas mas caras del hero */
+  filter: saturate(1.35) brightness(1.06);
   z-index: 0;
   pointer-events: none;
   animation: far-drift 54s ease-in-out infinite alternate;
@@ -4335,9 +4342,8 @@ html.cinema .hero-letterbox { display: block; }
   width: 116%;
   height: 66vh;
   object-fit: cover;
-  opacity: 0.22;
-  filter: blur(1.5px) saturate(1.45) brightness(1.05) contrast(1.06);
-  mix-blend-mode: screen;
+  opacity: 0.72;
+  filter: saturate(1.55) brightness(1.12);
   z-index: 0;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 62%, rgba(0, 0, 0, 0.35) 100%);
@@ -4345,8 +4351,8 @@ html.cinema .hero-letterbox { display: block; }
   animation: nucleo-breathe 9s ease-in-out infinite alternate;
 }
 @keyframes nucleo-breathe {
-  from { opacity: 0.34; transform: scale(1.02) translate3d(0, 8px, 0); }
-  to   { opacity: 0.58; transform: scale(1.08) translate3d(0, -10px, 0); }
+  from { opacity: 0.52; transform: scale(1.02) translate3d(0, 8px, 0); }
+  to   { opacity: 0.88; transform: scale(1.08) translate3d(0, -10px, 0); }
 }
 
 /* ---- rayos de luz que barren el cielo ---- */
