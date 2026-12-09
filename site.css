@@ -2993,8 +2993,22 @@ html.js body:not(.loaded) .hero-anim {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55));
+  /* el degradado de sombra va segundo: el primero es el brillo que barre el
+     pasto como una racha de viento */
+  background:
+    linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.10) 50%, transparent 62%) -260px 0 / 260px 100% no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.55));
   pointer-events: none;
+  animation: mc-grass-sheen 11s linear infinite;
+}
+[data-theme="light"] .mc-ground::before {
+  background:
+    linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.45) 50%, transparent 62%) -260px 0 / 260px 100% no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.34));
+}
+@keyframes mc-grass-sheen {
+  from { background-position: -260px 0, 0 0; }
+  to   { background-position: calc(100% + 260px) 0, 0 0; }
 }
 .mc-ground::after {
   content: "";
@@ -3266,4 +3280,5 @@ html.js body:not(.loaded) .hero-anim {
   .hero-clouds::before,
   .hero-clouds::after { animation: none; }
   .error404-isla img { animation: none; }
+  .mc-ground::before { animation: none; }
 }
