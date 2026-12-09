@@ -31,6 +31,9 @@ ARCHIVOS:
 - assets/js/motion.js   → capa de movimiento opcional: parallax del hero,
                           inclinación 3D de tarjetas con brillo que sigue al
                           cursor, botones magnéticos y barra de progreso
+- assets/js/shaders.js  → cielo procedural del hero en WebGL2: un triángulo de
+                          pantalla completa y un fragment shader, sin texturas
+                          ni dependencias. Ver "SHADER DEL CIELO" más abajo
 - doc.js                → comportamiento compartido de las páginas de lectura
 - aviso-legal.html      → aviso legal
 - privacidad.html       → política de privacidad
@@ -51,6 +54,23 @@ ARCHIVOS:
                           (se versiona, no se publica: figura en .vercelignore)
 - tools/                → scripts locales de render y verificación (ignorados
                           por git y por .vercelignore)
+
+SHADER DEL CIELO (hero):
+- assets/js/shaders.js dibuja el cielo del hero en la GPU: degradado por tema,
+  sol/luna cuadrados con halo y rayos, tres capas de nubes de bloque con
+  parallax propio, estrellas titilantes de noche, sombra proyectada de día,
+  viñeta y dither ordenado para matar el banding.
+- Es un solo draw call: un triángulo de pantalla completa con un fragment
+  shader, sin texturas, sin librerías, sin Blender.
+- El canvas se renderiza al 62% de la resolución real (máx. 1180 px de ancho) y
+  se escala con image-rendering: pixelated: menos fragmentos y rejilla de pixel
+  del juego.
+- Con WebGL2 activo se apagan el video, el chunk desenfocado y las nubes CSS
+  (html.has-shader). Sin WebGL2, o con prefers-reduced-motion, queda el hero
+  anterior intacto: el shader es una mejora, nunca un requisito.
+- Se pausa solo cuando el hero sale de pantalla o la pestaña queda en segundo
+  plano. El tema se interpola en función del tiempo real, no de los FPS.
+- Para mostrar el estado en consola: window.__sky (frames, tema, tamaño).
 
 PIEZAS 3D Y TEXTURAS:
 - tools/voxel.py        → rasteriza el chunk isométrico sin Blender: proyección

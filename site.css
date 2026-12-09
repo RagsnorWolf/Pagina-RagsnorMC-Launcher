@@ -3182,6 +3182,61 @@ html.js body:not(.loaded) .hero-anim {
   background-image: linear-gradient(180deg, rgba(255, 253, 247, 0.9), rgba(232, 224, 210, 0.9));
 }
 
+/* ---------- 14. Shader del cielo (WebGL2) ---------- */
+.hero-shader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: 1;
+  transition: opacity .6s ease;
+}
+.hero-grid-lines { z-index: 2; }
+.hero-diorama { z-index: 2; }
+.hero-overlay { z-index: 3; }
+
+/* Con shader activo el cielo ya no necesita el video, el chunk ni las nubes CSS:
+   se apagan para no competir con la capa de GPU. */
+.has-shader .hero-media video,
+.has-shader .hero-diorama,
+.has-shader .hero-clouds { display: none; }
+
+/* el velo del overlay se abre arriba para dejar ver el cielo, y se cierra
+   abajo donde vive el texto */
+.has-shader .hero-overlay {
+  background:
+    linear-gradient(180deg,
+      rgba(var(--bg-rgb), 0.10) 0%,
+      rgba(var(--bg-rgb), 0.16) 26%,
+      rgba(var(--bg-rgb), 0.52) 58%,
+      rgba(var(--bg-rgb), 0.9) 88%,
+      rgb(var(--bg-rgb)) 100%),
+    radial-gradient(90% 70% at 30% 78%, rgba(var(--bg-rgb), 0.55) 0%, transparent 72%);
+}
+.has-shader .hero-spotlight { display: none; }
+
+/* de dia el papel manda: el velo se refuerza para que la nav y el texto
+   sigan leyendose sobre el cielo */
+[data-theme="light"] .has-shader .hero-overlay {
+  background:
+    linear-gradient(180deg,
+      rgba(var(--bg-rgb), 0.08) 0%,
+      rgba(var(--bg-rgb), 0.16) 30%,
+      rgba(var(--bg-rgb), 0.60) 62%,
+      rgba(var(--bg-rgb), 0.93) 90%,
+      rgb(var(--bg-rgb)) 100%),
+    radial-gradient(90% 70% at 30% 78%, rgba(var(--bg-rgb), 0.6) 0%, transparent 72%);
+}
+
+/* fallback: sin WebGL el hero vuelve al video y las nubes de siempre */
+@media (prefers-reduced-motion: reduce) {
+  .hero-shader { opacity: .96; }
+}
+
 /* ---------- 12. Particulas de bloque roto ---------- */
 .mc-bit {
   position: fixed;
