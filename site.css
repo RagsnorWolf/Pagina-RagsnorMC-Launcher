@@ -4033,7 +4033,7 @@ html.cinema .hero-letterbox { display: block; }
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
     mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
   }
-  [data-theme="light"] .hero-stats::before {
+  [data-theme="light"] .hero-layout::before {
     background: linear-gradient(90deg, rgba(var(--bg-rgb), 0.9) 0%, rgba(var(--bg-rgb), 0.74) 58%, rgba(var(--bg-rgb), 0.32) 86%, rgba(var(--bg-rgb), 0) 100%);
   }
 }
@@ -4128,4 +4128,414 @@ html.cinema .hero-letterbox { display: block; }
   .server-visual::after,
   .gallery-slide[data-index="0"].is-active img,
   .server-visual .srv-scan { animation: none !important; }
+}
+
+/* ============================================================
+   22. Hero grande: la isla manda y el fondo respira
+   El render de Blender ocupa casi toda la altura, el lago se ve
+   detras y el detalle cercano flota como ventana de monitoreo.
+   ============================================================ */
+
+.hero-bg-video {
+  opacity: 1;
+  filter: saturate(1.16) contrast(1.06) brightness(0.94);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, #000 30%, #000 86%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, #000 30%, #000 86%, rgba(0, 0, 0, 0.55) 100%);
+}
+.hero-shader {
+  opacity: 0.58;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.28) 66%, transparent 84%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 42%, rgba(0, 0, 0, 0.28) 66%, transparent 84%);
+}
+
+/* la isla: grande, centrada a la derecha, con aire arriba */
+.hero-render-wrap {
+  top: 50%;
+  translate: 0 -50%;
+  right: -3%;
+  width: min(900px, 63vw);
+  z-index: 4;
+  filter:
+    drop-shadow(0 60px 70px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 90px rgba(126, 255, 138, 0.12));
+}
+.hero-media .hero-render {
+  animation: isla-bob 15s ease-in-out infinite alternate;
+  filter: saturate(1.1) contrast(1.06);
+}
+
+/* ventana de detalle: un segundo render, vivo */
+.hero-detail {
+  position: absolute;
+  right: clamp(18px, 2.4vw, 40px);
+  bottom: clamp(22px, 3.4vh, 44px);
+  width: clamp(180px, 15vw, 226px);
+  margin: 0;
+  z-index: 6;
+  padding: 6px;
+  border-radius: 16px;
+  background: rgba(8, 12, 17, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 26px 50px -20px rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  backdrop-filter: blur(8px) saturate(1.1);
+  transform: rotate(2.2deg);
+  animation: detail-float 11s ease-in-out infinite alternate;
+}
+@keyframes detail-float {
+  from { transform: rotate(2.2deg) translate3d(0, -7px, 0); }
+  to   { transform: rotate(1deg) translate3d(0, 8px, 0); }
+}
+.hero-detail-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+  background: #06090d;
+}
+.hero-detail figcaption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 6px 3px;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240, 245, 238, 0.72);
+}
+.rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5a3c;
+  box-shadow: 0 0 10px rgba(255, 90, 60, 0.9);
+  animation: rec-blink 1.9s steps(1, end) infinite;
+}
+@keyframes rec-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.15; }
+}
+.hd-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(126, 255, 138, 0.65);
+  pointer-events: none;
+}
+.hd-corner.tl { top: -4px; left: -4px; border-right: 0; border-bottom: 0; border-radius: 4px 0 0 0; }
+.hd-corner.tr { top: -4px; right: -4px; border-left: 0; border-bottom: 0; border-radius: 0 4px 0 0; }
+.hd-corner.bl { bottom: -4px; left: -4px; border-right: 0; border-top: 0; border-radius: 0 0 0 4px; }
+.hd-corner.br { bottom: -4px; right: -4px; border-left: 0; border-top: 0; border-radius: 0 0 4px 0; }
+
+[data-theme="light"] .hero-detail {
+  background: rgba(252, 250, 244, 0.74);
+  border-color: rgba(20, 30, 20, 0.14);
+}
+[data-theme="light"] .hero-detail figcaption { color: rgba(20, 30, 20, 0.7); }
+[data-theme="light"] .hero-bg-video { opacity: 0.62; filter: saturate(0.95) contrast(1.02) brightness(1.1); }
+[data-theme="light"] .hero-shader { opacity: 0.42; }
+
+@media (max-width: 1200px) {
+  .hero-render-wrap { width: min(760px, 66vw); right: -10%; }
+  .hero-detail { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .hero-render-wrap {
+    top: 40%;
+    right: -16%;
+    width: min(560px, 70vw);
+    opacity: 0.62;
+  }
+}
+
+/* en movil la isla es banda superior, no estorba el texto */
+@media (max-width: 700px) {
+  .hero-render-wrap {
+    display: block;
+    top: 72px;
+    translate: none;
+    right: -34%;
+    width: 138vw;
+    opacity: 0.34;
+    z-index: 0;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.5));
+  }
+  .hero-media .hero-render { animation-duration: 18s; }
+  .hero-bg-video { opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-detail, .hero-media .hero-render { animation: none; }
+  .rec-dot { animation: none; }
+}
+
+/* ============================================================
+   23. Hero cine: isla enorme, tres videos de fondo, detalles
+   El render manda; detras respira el lago, una capa lejana del
+   mismo render y el nucleo de lava. Nada quieto, nada plano.
+   ============================================================ */
+
+/* nubes: fuera la textura rota, entra niebla real */
+.has-shader .hero-clouds,
+.hero-clouds {
+  display: block;
+  opacity: 0.55;
+  height: min(58vh, 470px);
+}
+.hero-clouds::before,
+.hero-clouds::after {
+  top: 0;
+  height: 100%;
+  left: -10%;
+  right: -10%;
+  background-image:
+    radial-gradient(46% 60% at 18% 46%, rgba(126, 168, 220, 0.22), transparent 72%),
+    radial-gradient(40% 54% at 52% 32%, rgba(160, 196, 235, 0.16), transparent 74%),
+    radial-gradient(44% 58% at 82% 58%, rgba(92, 134, 196, 0.20), transparent 76%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  image-rendering: auto;
+  filter: blur(26px) saturate(1.15);
+  animation: fog-drift 74s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 92%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 44%, transparent 92%);
+}
+.hero-clouds::after {
+  opacity: 0.55;
+  animation-duration: 108s;
+  animation-direction: alternate-reverse;
+  filter: blur(38px) saturate(1.05);
+}
+@keyframes fog-drift {
+  from { transform: translate3d(-4%, 0, 0) scale(1.06); }
+  to   { transform: translate3d(5%, -3%, 0) scale(1.16); }
+}
+
+/* ---- video de fondo 1: capa lejana del render, difusa y derivando ---- */
+.hero-media > .hero-bg-far {
+  position: absolute;
+  left: 24%;
+  top: 76%;
+  width: 138vw;
+  height: 128vh;
+  transform: translate(-50%, -50%) scaleX(-1) scale(1.04);
+  object-fit: cover;
+  opacity: 0.14;
+  filter: blur(32px) saturate(1.4) brightness(1.1) contrast(1.05);
+  mix-blend-mode: screen;
+  z-index: 0;
+  pointer-events: none;
+  animation: far-drift 54s ease-in-out infinite alternate;
+}
+@keyframes far-drift {
+  from { transform: translate(-50%, -50%) scaleX(-1) scale(1.02); }
+  to   { transform: translate(-50.5%, -48%) scaleX(-1) scale(1.2); }
+}
+
+/* ---- video de fondo 2: el nucleo, banda de lava abajo ---- */
+.hero-media > .hero-bg-nucleo {
+  position: absolute;
+  left: -8%;
+  bottom: -8%;
+  width: 116%;
+  height: 66vh;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: blur(1.5px) saturate(1.45) brightness(1.05) contrast(1.06);
+  mix-blend-mode: screen;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 62%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 26%, #000 62%, rgba(0, 0, 0, 0.35) 100%);
+  animation: nucleo-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes nucleo-breathe {
+  from { opacity: 0.34; transform: scale(1.02) translate3d(0, 8px, 0); }
+  to   { opacity: 0.58; transform: scale(1.08) translate3d(0, -10px, 0); }
+}
+
+/* ---- rayos de luz que barren el cielo ---- */
+.hero-rays {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 120%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  background:
+    conic-gradient(from 96deg at 72% -8%,
+      transparent 0deg,
+      rgba(190, 226, 255, 0.20) 5deg,
+      transparent 10deg,
+      transparent 17deg,
+      rgba(255, 236, 200, 0.16) 22deg,
+      transparent 28deg,
+      transparent 36deg,
+      rgba(180, 220, 255, 0.14) 41deg,
+      transparent 47deg,
+      transparent 58deg,
+      rgba(255, 210, 170, 0.12) 63deg,
+      transparent 69deg);
+  filter: blur(14px);
+  -webkit-mask-image: radial-gradient(70% 90% at 72% 0%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(70% 90% at 72% 0%, #000 0%, transparent 78%);
+  animation: rays-sway 22s ease-in-out infinite alternate;
+}
+@keyframes rays-sway {
+  from { transform: translate3d(-2%, 0, 0) rotate(-1.6deg); opacity: 0.3; }
+  to   { transform: translate3d(3%, 1%, 0) rotate(2.2deg); opacity: 0.52; }
+}
+
+/* ---- brasas que suben del nucleo ---- */
+.hero-embers {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 62%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-embers i {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x, 50%);
+  width: var(--s, 3px);
+  height: var(--s, 3px);
+  border-radius: 50%;
+  background: rgb(255, 176, 96);
+  box-shadow: 0 0 10px 2px rgba(255, 126, 46, 0.55);
+  opacity: 0;
+  animation: ember-rise var(--dur, 14s) linear var(--del, 0s) infinite;
+}
+@keyframes ember-rise {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  12%  { opacity: 0.9; }
+  72%  { opacity: 0.55; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 18px), -58vh, 0) scale(1.15); }
+}
+
+/* ---- la isla: mas grande, con halo de lava debajo ---- */
+.hero-render-wrap {
+  top: 52%;
+  translate: 0 -50%;
+  right: -14%;
+  width: min(1130px, 79vw);
+  z-index: 4;
+  filter:
+    drop-shadow(0 70px 80px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 110px rgba(126, 255, 138, 0.1));
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 91%, rgba(0, 0, 0, 0.5) 97%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 91%, rgba(0, 0, 0, 0.5) 97%, transparent 100%);
+}
+.hero-render-wrap::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 4%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 122, 44, 0.20), rgba(255, 88, 26, 0.06) 54%, transparent 74%);
+  filter: blur(30px);
+  z-index: -1;
+  animation: core-glow 7.5s ease-in-out infinite alternate;
+}
+@keyframes core-glow {
+  from { opacity: 0.55; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1.06); }
+}
+.hero-media .hero-render { animation: isla-bob 15s ease-in-out infinite alternate; filter: saturate(1.06) contrast(1.04) brightness(0.95); }
+
+/* las stats no pisan el detalle: se recogen a la izquierda */
+.hero-stats {
+  max-width: min(100%, 1010px);
+  position: relative;
+  background: none;
+}
+.hero-stats::before {
+  display: none !important;
+}
+.hero-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(150px, 22vh, 230px);
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(6, 10, 8, 0) 0%,
+    rgba(6, 10, 8, 0.56) 24%,
+    rgba(6, 10, 8, 0.62) 76%,
+    rgba(6, 10, 8, 0) 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+[data-theme="light"] .hero-band {
+  background: linear-gradient(180deg,
+    rgba(252, 250, 244, 0) 0%,
+    rgba(252, 250, 244, 0.58) 20%,
+    rgba(252, 250, 244, 0.66) 80%,
+    rgba(252, 250, 244, 0) 100%);
+}
+/* la isla en tema claro: contraste propio, no lavada */
+[data-theme="light"] .hero-media .hero-render {
+  opacity: 1;
+  filter: saturate(1.14) contrast(1.1) brightness(1.02);
+}
+[data-theme="light"] .hero-render-wrap::before {
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 122, 44, 0.28), rgba(255, 88, 26, 0.08) 54%, transparent 76%);
+}
+
+/* el shader: menos nubes grises, mas cielo */
+.hero-shader { opacity: 0.34; }
+
+/* el detalle, abajo a la derecha, fuera de la fila de stats */
+.hero-detail {
+  right: clamp(10px, 1.6vw, 26px);
+  bottom: clamp(10px, 2vh, 24px);
+  width: clamp(184px, 15vw, 238px);
+  z-index: 7;
+}
+
+@media (max-width: 1440px) {
+  .hero-render-wrap { width: min(1080px, 82vw); right: -15%; }
+  .hero-stats { max-width: min(100%, 880px); }
+}
+
+@media (max-width: 1200px) {
+  .hero-render-wrap { width: min(880px, 78vw); right: -18%; top: 46%; }
+  .hero-stats { max-width: 100%; }
+  .hero-detail { display: none; }
+  .hero-media > .hero-bg-nucleo { opacity: 0.4; }
+}
+
+@media (max-width: 1024px) {
+  .hero-render-wrap { top: 40%; right: -20%; width: min(620px, 76vw); opacity: 0.68; }
+  .hero-media > .hero-bg-far { opacity: 0.2; }
+  .hero-rays { opacity: 0.28; }
+}
+
+@media (max-width: 700px) {
+  .hero-render-wrap {
+    display: block;
+    top: 236px;
+    translate: none;
+    right: -42%;
+    width: 152vw;
+    opacity: 0.26;
+    z-index: 0;
+  }
+  .hero-bg-far, .hero-rays { display: none; }
+  .hero-media > .hero-bg-nucleo { height: 42vh; opacity: 0.34; }
+  .hero-embers i:nth-child(n + 9) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rays, .hero-embers i, .hero-bg-far, .hero-bg-nucleo,
+  .hero-render-wrap::before, .hero-clouds::before, .hero-clouds::after { animation: none; }
 }
