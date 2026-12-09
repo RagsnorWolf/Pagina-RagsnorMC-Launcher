@@ -3318,3 +3318,60 @@ html.js body:not(.loaded) .hero-anim {
   image-rendering: pixelated;
   pointer-events: none;
 }
+
+/* ---------- 17. Isla de vóxeles viva (WebGL2) ---------- */
+/* El hero deja de ser una foto: una isla flotante real gira, respira y ondula
+   detrás del launcher. Un solo draw call, malla horneada en CPU. */
+.hero-island {
+  position: absolute;
+  right: 0.5%;
+  left: auto;
+  top: 58px;
+  bottom: auto;
+  width: min(680px, 46%);
+  height: min(300px, 32%);
+  transform: none;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+  opacity: .96;
+  filter: saturate(1.05) contrast(1.02);
+  transition: opacity .8s ease;
+}
+[data-theme="light"] .hero-island {
+  opacity: .92;
+  filter: saturate(1.08) brightness(1.04) contrast(1.01);
+}
+.hero-island-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(var(--bg-rgb), 0) 0%,
+    rgba(var(--bg-rgb), 0.32) 40%,
+    rgba(var(--bg-rgb), 0.84) 74%,
+    rgb(var(--bg-rgb)) 100%);
+}
+.hero-layout { position: relative; z-index: 5; }
+
+@media (max-width: 980px) {
+  .hero-island {
+    top: 26px;
+    right: -14%;
+    width: 86%;
+    height: min(260px, 30vh);
+    opacity: .58;
+  }
+  [data-theme="light"] .hero-island { opacity: .48; }
+}
+/* en pantallas chicas la isla se come el titulo: se apaga y el cielo queda solo */
+@media (max-width: 700px) {
+  .hero-island,
+  .hero-island-fade { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-island { transition: none; }
+}
