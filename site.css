@@ -3860,3 +3860,272 @@ html.cinema .hero-letterbox { display: block; }
   .sec-head[data-num]::before { font-size: clamp(78px, 26vw, 120px); top: -0.4em; }
   .btn-primary::after { display: none; }
 }
+
+/* ============================================================
+   20. Hero de render: la isla de Blender manda
+   El fondo deja de ser una foto: video en movimiento con el
+   cielo de pixeles arriba. La isla entra como pieza 3D real
+   (secuencia de Blender con alfa, 74 frames en loop).
+   ============================================================ */
+
+/* ---------- el fondo se mueve ---------- */
+.hero-media > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  filter: saturate(1.08) contrast(1.04) brightness(0.88);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 6%, #000 44%, #000 82%, rgba(0, 0, 0, 0.5) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 6%, #000 44%, #000 82%, rgba(0, 0, 0, 0.5) 100%);
+}
+.has-shader .hero-media > video { display: block; }
+/* el render vive dentro del hero-media y el apagado del shader tambien lo alcanza */
+.has-shader .hero-media .hero-render { display: block; }
+
+.hero-shader {
+  opacity: 0.72;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.3) 60%, transparent 76%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0, 0, 0, 0.3) 60%, transparent 76%);
+}
+.hero-overlay,
+.has-shader .hero-overlay {
+  background:
+    linear-gradient(90deg,
+      rgba(var(--bg-rgb), 0.96) 0%,
+      rgba(var(--bg-rgb), 0.76) 30%,
+      rgba(var(--bg-rgb), 0.2) 62%,
+      rgba(var(--bg-rgb), 0.03) 100%),
+    linear-gradient(180deg,
+      rgba(var(--bg-rgb), 0.92) 0%,
+      rgba(var(--bg-rgb), 0.12) 18%,
+      rgba(var(--bg-rgb), 0) 52%,
+      rgba(var(--bg-rgb), 0.74) 88%,
+      rgb(var(--bg-rgb)) 100%);
+}
+.has-shader .hero-clouds { display: block; opacity: 0.55; }
+
+[data-theme="light"] .hero-media > video { opacity: 0.52; filter: saturate(0.92) contrast(1.02) brightness(1.1); }
+[data-theme="light"] .hero-shader { opacity: 0.5; }
+[data-theme="light"] .hero-overlay,
+[data-theme="light"] .has-shader .hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(var(--bg-rgb), 0.97) 0%, rgba(var(--bg-rgb), 0.84) 32%, rgba(var(--bg-rgb), 0.32) 66%, rgba(var(--bg-rgb), 0.12) 100%),
+    linear-gradient(180deg, rgba(var(--bg-rgb), 0.9) 0%, rgba(var(--bg-rgb), 0.26) 24%, rgba(var(--bg-rgb), 0.06) 58%, rgba(var(--bg-rgb), 0.86) 94%, rgb(var(--bg-rgb)) 100%);
+}
+
+/* ---------- la isla renderizada ---------- */
+.hero-render-wrap {
+  position: absolute;
+  right: clamp(-30px, 1vw, 24px);
+  top: clamp(44px, 7vh, 96px);
+  width: min(720px, 52vw);
+  z-index: 4;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 54px 54px rgba(0, 0, 0, 0.5))
+    drop-shadow(0 0 70px rgba(126, 255, 138, 0.1));
+}
+.hero-media .hero-render {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  filter: saturate(1.06) contrast(1.05);
+  animation: isla-bob 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes isla-bob {
+  from { transform: translate3d(0, -14px, 0) rotate(-0.8deg); }
+  to   { transform: translate3d(0, 16px, 0) rotate(0.8deg); }
+}
+.has-hero-render .hero-island,
+.has-hero-render .hero-island-fade { opacity: 0; }
+
+/* la isla respira luz propia bajo la cascada */
+.hero-render-wrap::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 6%;
+  height: 24%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 132, 66, 0.28), transparent 72%);
+  filter: blur(26px);
+  animation: isla-glow 6.5s ease-in-out infinite alternate;
+}
+@keyframes isla-glow {
+  from { opacity: 0.5; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1.06); }
+}
+[data-theme="light"] .hero-render-wrap {
+  filter: drop-shadow(0 34px 40px rgba(60, 70, 40, 0.26));
+}
+
+/* ---------- la ventana del launcher: pantalla que respira ---------- */
+.app-window { isolation: isolate; }
+.app-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 26%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(126, 255, 138, 0) 0%, rgba(126, 255, 138, 0.1) 55%, rgba(126, 255, 138, 0) 100%);
+  animation: app-scan 7.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes app-scan {
+  0%   { top: -30%; opacity: 0; }
+  12%  { opacity: 1; }
+  72%  { opacity: 0.7; }
+  100% { top: 108%; opacity: 0; }
+}
+.app-cursor {
+  position: absolute;
+  left: 62%;
+  top: 58%;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
+  animation: app-cursor 9s cubic-bezier(0.5, 0, 0.4, 1) infinite;
+}
+@keyframes app-cursor {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  8%   { opacity: 1; }
+  34%  { transform: translate3d(-26%, 22%, 0) scale(0.94); }
+  42%  { transform: translate3d(-26%, 22%, 0) scale(0.86); }
+  50%  { transform: translate3d(-26%, 22%, 0) scale(0.94); }
+  76%  { transform: translate3d(12%, -30%, 0) scale(0.94); }
+  92%  { transform: translate3d(12%, -30%, 0) scale(0.88); }
+  100% { transform: translate3d(12%, -30%, 0); opacity: 0; }
+}
+
+/* ---------- composicion de escritorio ---------- */
+@media (min-width: 1025px) {
+  .hero-grid { display: block; }
+  .hero-copy { max-width: 620px; position: relative; z-index: 2; }
+  /* la captura sale del hero: la isla ocupa ese lugar */
+  .hero .hero-visual { display: none; }
+  .hero-render-wrap {
+    top: 53%;
+    translate: 0 -50%;
+    right: -3%;
+    width: min(690px, 48vw);
+  }
+  .hero-layout { position: relative; padding-bottom: 104px; z-index: 5; }
+  /* la isla pasa por detras de los datos, no los tapa */
+  .hero-stats { position: relative; z-index: 6; }
+  .hero-stats::before {
+    content: "";
+    position: absolute;
+    top: -26px;
+    bottom: -46px;
+    left: -100vw;
+    right: -40px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(var(--bg-rgb), 0) 0%, rgba(var(--bg-rgb), 0.72) 38%, rgba(var(--bg-rgb), 0.9) 100%);
+    -webkit-backdrop-filter: blur(7px) saturate(1.04);
+    backdrop-filter: blur(7px) saturate(1.04);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 100%);
+  }
+  [data-theme="light"] .hero-stats::before {
+    background: linear-gradient(90deg, rgba(var(--bg-rgb), 0.9) 0%, rgba(var(--bg-rgb), 0.74) 58%, rgba(var(--bg-rgb), 0.32) 86%, rgba(var(--bg-rgb), 0) 100%);
+  }
+}
+
+/* pantallas medianas: la isla baja y el texto manda */
+@media (max-width: 1024px) {
+  .hero-render-wrap {
+    right: -8%;
+    top: 74px;
+    width: min(430px, 54vw);
+    opacity: 0.5;
+  }
+  .hero-shader { opacity: 0.35; }
+  .hero-media > video { opacity: 0.72; }
+}
+
+/* movil: la isla estorba, vuelve la captura */
+@media (max-width: 700px) {
+  .hero-render-wrap { display: none; }
+  .hero-media > video { opacity: 0.62; }
+  .hero-shader { opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-render { animation: none; }
+  .app-scan, .app-cursor, .hero-render-wrap::after { display: none; }
+}
+
+/* ============================================================
+   21. Nada quieto: las tomas del sitio se mueven
+   El hero ya es render 3D animado. Las tomas de seccion
+   acompanan con deriva lenta y barrido, sin quedar duras.
+   ============================================================ */
+
+/* la toma del servidor respira: paneo + acercamiento lentos */
+.server-visual img {
+  animation: srv-drift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes srv-drift {
+  0%   { transform: scale(1.06) translate3d(-1.6%, 1.2%, 0); }
+  50%  { transform: scale(1.12) translate3d(1.4%, -0.8%, 0); }
+  100% { transform: scale(1.07) translate3d(2.2%, 1.6%, 0); }
+}
+
+/* el brillo del sol se mueve sobre el agua */
+.server-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(42% 38% at 72% 34%, rgba(255, 176, 92, 0.22), transparent 70%);
+  mix-blend-mode: screen;
+  animation: srv-glow 9s ease-in-out infinite alternate;
+}
+@keyframes srv-glow {
+  from { opacity: 0.45; transform: translate3d(-1%, 0, 0); }
+  to   { opacity: 0.95; transform: translate3d(1.5%, -1%, 0); }
+}
+[data-theme="light"] .server-visual::after { opacity: 0.35; mix-blend-mode: multiply; }
+
+/* la captura del launcher tambien respira cuando entra en cuadro */
+.gallery-slide[data-index="0"].is-active img {
+  animation: shot-drift 16s ease-in-out infinite alternate;
+}
+@keyframes shot-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.025) translate3d(0.8%, -0.9%, 0); }
+}
+
+/* linea de escaneo sobre la toma del servidor */
+.server-visual .srv-scan {
+  position: absolute;
+  left: 0; right: 0;
+  top: -18%;
+  height: 14%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(126, 255, 138, 0) 0%, rgba(126, 255, 138, 0.09) 50%, rgba(126, 255, 138, 0) 100%);
+  animation: srv-scan 11s linear infinite;
+}
+@keyframes srv-scan {
+  0%   { top: -18%; opacity: 0; }
+  8%   { opacity: 1; }
+  86%  { opacity: 0.65; }
+  100% { top: 104%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .server-visual img,
+  .server-visual::after,
+  .gallery-slide[data-index="0"].is-active img,
+  .server-visual .srv-scan { animation: none !important; }
+}

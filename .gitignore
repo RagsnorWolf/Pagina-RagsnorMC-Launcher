@@ -37,3 +37,7 @@ Thumbs.db
 
 # Local tooling (capturas, scripts de verificación)
 /tools/
+
+# Tooling local de renders (no forma parte del sitio estatico)
+/package.json
+/package-lock.json

@@ -74,6 +74,20 @@
     });
   }
 
+  /* ---------------------------------------------------------- 2b. el render de Blender manda */
+  function heroRender() {
+    var v = document.getElementById("heroRender");
+    if (!v) return;
+    function on() { root.classList.add("has-hero-render"); }
+    function off() { root.classList.remove("has-hero-render"); }
+    if (v.readyState >= 2) on();
+    v.addEventListener("playing", on);
+    v.addEventListener("loadeddata", on);
+    v.addEventListener("error", off);
+    // si el navegador no decodifica el webm con alfa, queda la isla WebGL
+    window.setTimeout(function () { if (v.readyState < 2) off(); }, 4000);
+  }
+
   /* ---------------------------------------------------------- 3. números fantasma de sección */
   function ghosts() {
     $$(".sec-head").forEach(function (head) {
@@ -330,6 +344,7 @@
     if (!reduce && gsap) root.classList.add("cinema");
     film();
     reticle();
+    heroRender();
     ghosts();
     ribbon();
     heroPointer();
