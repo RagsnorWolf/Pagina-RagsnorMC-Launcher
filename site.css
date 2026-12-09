@@ -3375,3 +3375,43 @@ html.js body:not(.loaded) .hero-anim {
 @media (prefers-reduced-motion: reduce) {
   .hero-island { transition: none; }
 }
+
+/* motas de polvo de bloque flotando alrededor de la isla: vida barata, CSS puro */
+.hero-motes {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: min(780px, 54%);
+  height: min(360px, 38%);
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero-motes i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  background: #e6f7c4;
+  box-shadow: 0 0 10px rgba(186, 255, 132, 0.85);
+  opacity: 0;
+  animation: mc-mote var(--dur) linear var(--del) infinite;
+  will-change: transform, opacity;
+}
+[data-theme="light"] .hero-motes i {
+  background: #5c8a33;
+  box-shadow: 0 0 8px rgba(90, 140, 50, 0.45);
+}
+@keyframes mc-mote {
+  0%   { opacity: 0; transform: translate3d(0, 14px, 0) scale(.7); }
+  14%  { opacity: .85; }
+  70%  { opacity: .45; }
+  100% { opacity: 0; transform: translate3d(12px, -118px, 0) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-motes { display: none; }
+}
+@media (max-width: 700px) {
+  .hero-motes { display: none; }
+}

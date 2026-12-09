@@ -33,6 +33,7 @@
     flower: [0.867, 0.310, 0.302],
     gold:   [0.949, 0.741, 0.243],
     rock:   [0.427, 0.443, 0.478],
+    lava:   [0.925, 0.361, 0.141],
   };
 
   // luz desde arriba y la derecha; cada cara trae su lambert horneado
@@ -143,6 +144,29 @@
   rock(-9, 5, 5, 1.6, 11);
   rock(10, -2, -4, 1.2, 23);
 
+  // ------------------------------------------------------------- cascada
+  // sale del borde de la laguna y cae al vacio: dos columnas que se angostan
+  const wf = [[3, 1], [4, 1], [4, 2]];
+  for (let i = 0; i < wf.length; i++) {
+    const [wx, wz] = wf[i];
+    const top = tops.get(wx + "," + wz);
+    if (top === undefined) continue;
+    for (let k = 0; k < 9 + i; k++) {
+      const y = top - 1 - k;
+      if (!vox.has(key(wx, y, wz))) vox.set(key(wx, y, wz), "waterfall");
+    }
+  }
+
+  // --------------------------------------------------------- nucleo de lava
+  // la isla cuelga de una roca caliente: se ve por la punta de la panza
+  for (const [x, z] of [[0, 0], [1, 0], [0, 1], [-1, 0], [0, -1]]) {
+    const bottom = tops.get(x + "," + z);
+    if (bottom === undefined) continue;
+    let y = bottom;
+    while (vox.has(key(x, y, z)) && y > -14) y--;
+    if (y > -12) vox.set(key(x, y, z), "lava");
+  }
+
   // ------------------------------------------------------------------- malla
   const VERTS = [];
   const NEIGH = [
@@ -166,7 +190,12 @@
     const k = base[0] * s * wob * ao;
     const g = base[1] * s * wob * ao;
     const b = base[2] * s * wob * ao;
-    const kind = tipo === "water" ? 1 : tipo === "leaf" ? 2 : tipo === "rock" ? 3 : 0;
+    const kind = tipo === "water" ? 1
+      : tipo === "leaf" ? 2
+      : tipo === "rock" ? 3
+      : tipo === "lava" ? 4
+      : tipo === "waterfall" ? 5
+      : 0;
     const q = face.quad;
     for (const i of ORDER) {
       VERTS.push(
@@ -225,6 +254,10 @@
       p.x += f * 0.050;
       p.z += f * 0.032;
     }
+    // cascada: se estira hacia abajo con un pulso rapido
+    if (aKind > 4.5) {
+      p.y += sin(uTime * 3.2 + p.x * 1.6 + p.z * 1.1) * 0.030;
+    }
     // rocas satélite: flotan libres, desfasadas por su origen
     if (aKind > 2.5) {
       p.y += sin(uTime * 0.62 + aOrigin.x * 0.5 + aOrigin.z * 0.35) * 0.42;
@@ -255,6 +288,19 @@
       c = mix(c * 0.84, min(vec3(1.0), c * 1.30), k);
       float glint = pow(max(0.0, sin(uTime * 0.9 + vDepth * 5.0)), 18.0);
       c += vec3(0.55, 0.72, 0.85) * glint * 0.35;
+    }
+
+    // cascada: vetas verticales que bajan
+    if (vKind > 4.5) {
+      float f = 0.5 + 0.5 * sin(uTime * 4.0 - vDepth * 7.0);
+      c = mix(c * 0.80, min(vec3(1.0), c * 1.34), f);
+      c += vec3(0.30, 0.45, 0.55) * pow(f, 6.0);
+    }
+
+    // lava: respira entre naranja y amarillo
+    if (vKind > 3.5 && vKind < 4.5) {
+      float k = 0.5 + 0.5 * sin(uTime * 1.7 + vDepth * 2.2);
+      c = mix(vec3(0.95, 0.30, 0.07), vec3(1.0, 0.78, 0.32), k);
     }
 
     // hojas: micro variación para que el follaje no quede plano
