@@ -36,8 +36,15 @@ Thumbs.db
 *.swo
 
 # Local tooling (capturas, scripts de verificación)
-/tools/
+/tools/*
+!/tools/src/
+
+# tools/src/ son las fuentes legibles del sitio: tools/build.js las minifica
+# hacia la raiz. Sin esta excepcion, un clon nuevo se queda solo con la salida.
 
 # Tooling local de renders (no forma parte del sitio estatico)
 /package.json
 /package-lock.json
+
+# Fuentes legibles del sitio: tools/build.js las minifica hacia la raiz.
+# Sin esto, un clon nuevo se queda con el CSS y el JS minificados y sin originales.
