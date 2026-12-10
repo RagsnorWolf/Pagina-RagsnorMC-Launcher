@@ -19,7 +19,10 @@
     .filter(Boolean);
   if (srcs.length < 2) return;
 
-  var HOLD = 6400;      /* ms por clip (el clip dura 6 s: un solo pase) */
+  /* el clip dura 6 s: el cruce arranca a los 5 s para que el saliente siga
+     en movimiento mientras se disuelve. Con HOLD 6400 el clip terminaba y se
+     congelaba 400 ms a la vista antes de empezar el fade. */
+  var HOLD = 5000;      /* ms por clip */
   var FADE = 1000;      /* ms del cruce */
   var i = 0;
   var front = a;
