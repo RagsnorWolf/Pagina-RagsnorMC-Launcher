@@ -1,25 +1,4 @@
-// language: JavaScript, file: assets/js/shaders.js, target: navegador con WebGL2
-// Cielo procedural dibujado en GPU: un triangulo de pantalla completa y un
-// fragment shader. Sin texturas, sin dependencias, un draw call por canvas.
-//
-// Dos variantes con el mismo programa:
-//   data-sky="hero"  -> cielo del hero (sol/luna pequeño, banco de nubes arriba)
-//   data-sky="404"   -> cielo de la 404 (astro grande con rayos, nubes al pie)
-//
-// *El canvas se renderiza por debajo de la densidad real de pantalla (factor 0.62)
-//  y se escala con image-rendering: pixelated: el costo de fragmentos baja ~60%
-//  y el resultado queda con la rejilla de pixel del juego.*
-(() => {
-  "use strict";
-
-  const root = document.documentElement;
-  /* Windows de esta maquina tiene las animaciones de interfaz apagadas
-     (ClientAreaAnimation=0), asi que el navegador reporta
-     prefers-reduced-motion:reduce y la landing se quedaba congelada.
-     Es una pieza audiovisual: corre animada igual. */
-  const reduceMotion = { matches: false, addEventListener: function () {} };
-
-  const VERT = `#version 300 es
+(()=>{"use strict";const f=document.documentElement,p={matches:!1,addEventListener:function(){}},L=`#version 300 es
   precision highp float;
   out vec2 vUv;
   void main() {
@@ -27,9 +6,7 @@
     vec2 p = vec2(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0);
     vUv = p * 0.5 + 0.5;
     gl_Position = vec4(p, 0.0, 1.0);
-  }`;
-
-  const FRAG = `#version 300 es
+  }`,j=`#version 300 es
   precision highp float;
 
   in  vec2 vUv;
@@ -164,7 +141,7 @@
     }
 
     // --------------------------------------------------- rayos volumetricos
-    // cuñas de luz que salen del astro: dos senos sobre el angulo en vez de
+    // cu\xF1as de luz que salen del astro: dos senos sobre el angulo en vez de
     // ruido, asi quedan geometricas y baratas. El radial las corta lejos y el
     // smoothstep las saca de encima del disco para no lavar el nucleo. Las
     // nubes se dibujan despues, asi que las tapan y quedan por detras.
@@ -263,194 +240,4 @@
                           skyMask * mix(0.96, 0.34, uTheme), isE),
                       skyMask * mix(0.52, 0.16, uTheme), isD);
     fragColor = vec4(clamp(col, 0.0, 1.0), alpha);
-  }`;
-
-  // puntero compartido por todas las instancias
-  const ptr = { x: 0, y: 0 };
-  let hasPointer = false;
-  window.addEventListener("pointermove", (e) => {
-    ptr.x = (e.clientX / window.innerWidth) * 2 - 1;
-    ptr.y = -((e.clientY / window.innerHeight) * 2 - 1);
-    hasPointer = true;
-  }, { passive: true });
-
-  function compile(gl, type, src) {
-    const sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.warn("[sky] " + gl.getShaderInfoLog(sh));
-      return null;
-    }
-    return sh;
-  }
-
-  function createSky(canvas, variant) {
-    if (canvas.dataset.skyReady === "1") return null;
-
-    const gl = canvas.getContext("webgl2", {
-      alpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      premultipliedAlpha: false,
-      powerPreference: "low-power",
-      preserveDrawingBuffer: false,
-    });
-    if (!gl) return null;
-
-    const vs = compile(gl, gl.VERTEX_SHADER, VERT);
-    const fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return null;
-
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-      console.warn("[sky] link: " + gl.getProgramInfoLog(prog));
-      return null;
-    }
-    gl.useProgram(prog);
-    canvas.dataset.skyReady = "1";
-
-    const U = {
-      res: gl.getUniformLocation(prog, "uRes"),
-      time: gl.getUniformLocation(prog, "uTime"),
-      mouse: gl.getUniformLocation(prog, "uMouse"),
-      theme: gl.getUniformLocation(prog, "uTheme"),
-      scroll: gl.getUniformLocation(prog, "uScroll"),
-      variant: gl.getUniformLocation(prog, "uVariant"),
-    };
-
-    const state = { frames: 0, ok: true, w: 0, h: 0, theme: 0, last: 0, variant };
-    let themeCur = root.dataset.theme === "light" ? 1 : 0;
-    let mouseC = [0, 0];
-    let scroll = 0;
-    let raf = 0;
-  let lastDraw = 0;
-    let visible = true;
-    const t0 = performance.now();
-
-    // se dibuja a menos resolucion y se escala: pixel mas grande y menos fragmentos
-    /* 0.5 en vez de 0.62: el cielo va con image-rendering: pixelated, o sea que
-     bajar la resolucion no le saca nitidez, le saca fragmentos al shader. */
-  const SCALE = 0.5;
-    const MAXW = variant === 1 ? 1100 : variant === 2 ? 900 : 1180;
-
-    function resize() {
-      const r = canvas.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const w = Math.min(MAXW, Math.max(320, Math.round(r.width * SCALE)));
-      const h = Math.max(180, Math.round((w / r.width) * r.height));
-      if (w === state.w && h === state.h) return;
-      state.w = w;
-      state.h = h;
-      canvas.width = w;
-      canvas.height = h;
-      gl.viewport(0, 0, w, h);
-      if (reduceMotion.matches) draw(performance.now());
-    }
-
-    function draw(now) {
-      gl.uniform2f(U.res, state.w, state.h);
-      gl.uniform1f(U.time, (now - t0) / 1000);
-      gl.uniform2f(U.mouse, mouseC[0], mouseC[1]);
-      gl.uniform1f(U.theme, themeCur);
-      gl.uniform1f(U.scroll, scroll);
-      gl.uniform1f(U.variant, variant);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      state.frames++;
-      state.theme = themeCur;
-    }
-
-    // Suavizado en funcion del tiempo real, no del numero de frames: en un equipo
-    // lento el tema y el parallax llegan igual de rapido en vez de arrastrarse.
-    function ease(dt, speed) {
-      return 1 - Math.exp(-dt * speed);
-    }
-
-    function loop(now) {
-      raf = 0;
-      if (!visible || document.hidden) return;
-
-      const dt = Math.min(0.1, Math.max(0.008, (now - (state.last || now - 16)) / 1000));
-      state.last = now;
-
-      const km = ease(dt, 7.5);
-      mouseC[0] += (ptr.x - mouseC[0]) * km;
-      mouseC[1] += (ptr.y - mouseC[1]) * km;
-
-      const want = root.dataset.theme === "light" ? 1 : 0;
-      themeCur += (want - themeCur) * ease(dt, 5.5);
-      if (Math.abs(want - themeCur) < 0.002) themeCur = want;
-
-      if (variant === 0) {
-        const box = canvas.getBoundingClientRect();
-        scroll = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height)));
-      }
-
-      /* el cielo cambia lento: 30 fps alcanzan y dejan la GPU libre para los
-         videos y la isla, que es lo que el ojo mira */
-      if (now - lastDraw >= 33) { draw(now); lastDraw = now; }
-      raf = requestAnimationFrame(loop);
-    }
-
-    function start() {
-      if (raf) return;
-      if (reduceMotion.matches) {
-        draw(performance.now());
-        return;
-      }
-      raf = requestAnimationFrame(loop);
-    }
-
-    function stop() {
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-    }
-
-    window.addEventListener("resize", resize, { passive: true });
-    if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
-
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        visible = entries[0].isIntersecting;
-        if (visible) start(); else stop();
-      }, { threshold: 0.01 }).observe(canvas);
-    }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) stop(); else start();
-    });
-
-    new MutationObserver(() => {
-      if (reduceMotion.matches) draw(performance.now());
-    }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-
-    reduceMotion.addEventListener("change", () => {
-      stop();
-      start();
-    });
-
-    resize();
-    start();
-
-    return state;
-  }
-
-  // ------------------------------------------------------------------ enganches
-  const skies = [];
-  document.querySelectorAll("canvas[data-sky]").forEach((canvas) => {
-    const kind = canvas.dataset.sky;
-    const st = createSky(canvas, kind === "404" ? 1 : kind === "doc" ? 2 : 0);
-    if (!st) return;
-    skies.push(st);
-    if (canvas.dataset.sky === "hero") {
-      root.classList.add("has-shader");
-      window.__sky = st;                 // punto de control de las pruebas
-    }
-  });
-
-  window.__skies = skies;
-})();
+  }`,h={x:0,y:0};let R=!1;window.addEventListener("pointermove",o=>{h.x=o.clientX/window.innerWidth*2-1,h.y=-(o.clientY/window.innerHeight*2-1),R=!0},{passive:!0});function T(o,l,e){const c=o.createShader(l);return o.shaderSource(c,e),o.compileShader(c),o.getShaderParameter(c,o.COMPILE_STATUS)?c:(console.warn("[sky] "+o.getShaderInfoLog(c)),null)}function A(o,l){if(o.dataset.skyReady==="1")return null;const e=o.getContext("webgl2",{alpha:!0,antialias:!1,depth:!1,stencil:!1,premultipliedAlpha:!1,powerPreference:"low-power",preserveDrawingBuffer:!1});if(!e)return null;const c=T(e,e.VERTEX_SHADER,L),q=T(e,e.FRAGMENT_SHADER,j);if(!c||!q)return null;const t=e.createProgram();if(e.attachShader(t,c),e.attachShader(t,q),e.linkProgram(t),!e.getProgramParameter(t,e.LINK_STATUS))return console.warn("[sky] link: "+e.getProgramInfoLog(t)),null;e.useProgram(t),o.dataset.skyReady="1";const d={res:e.getUniformLocation(t,"uRes"),time:e.getUniformLocation(t,"uTime"),mouse:e.getUniformLocation(t,"uMouse"),theme:e.getUniformLocation(t,"uTheme"),scroll:e.getUniformLocation(t,"uScroll"),variant:e.getUniformLocation(t,"uVariant")},s={frames:0,ok:!0,w:0,h:0,theme:0,last:0,variant:l};let u=f.dataset.theme==="light"?1:0,m=[0,0],k=0,r=0,C=0,x=!0;const D=performance.now(),F=.5,U=l===1?1100:l===2?900:1180;function g(){const a=o.getBoundingClientRect();if(!a.width||!a.height)return;const i=Math.min(U,Math.max(320,Math.round(a.width*F))),n=Math.max(180,Math.round(i/a.width*a.height));i===s.w&&n===s.h||(s.w=i,s.h=n,o.width=i,o.height=n,e.viewport(0,0,i,n),p.matches&&v(performance.now()))}function v(a){e.uniform2f(d.res,s.w,s.h),e.uniform1f(d.time,(a-D)/1e3),e.uniform2f(d.mouse,m[0],m[1]),e.uniform1f(d.theme,u),e.uniform1f(d.scroll,k),e.uniform1f(d.variant,l),e.drawArrays(e.TRIANGLES,0,3),s.frames++,s.theme=u}function M(a,i){return 1-Math.exp(-a*i)}function S(a){if(r=0,!x||document.hidden)return;const i=Math.min(.1,Math.max(.008,(a-(s.last||a-16))/1e3));s.last=a;const n=M(i,7.5);m[0]+=(h.x-m[0])*n,m[1]+=(h.y-m[1])*n;const w=f.dataset.theme==="light"?1:0;if(u+=(w-u)*M(i,5.5),Math.abs(w-u)<.002&&(u=w),l===0){const z=o.getBoundingClientRect();k=Math.min(1,Math.max(0,-z.top/Math.max(1,z.height)))}a-C>=33&&(v(a),C=a),r=requestAnimationFrame(S)}function b(){if(!r){if(p.matches){v(performance.now());return}r=requestAnimationFrame(S)}}function y(){r&&cancelAnimationFrame(r),r=0}return window.addEventListener("resize",g,{passive:!0}),"ResizeObserver"in window&&new ResizeObserver(g).observe(o),"IntersectionObserver"in window&&new IntersectionObserver(a=>{x=a[0].isIntersecting,x?b():y()},{threshold:.01}).observe(o),document.addEventListener("visibilitychange",()=>{document.hidden?y():b()}),new MutationObserver(()=>{p.matches&&v(performance.now())}).observe(f,{attributes:!0,attributeFilter:["data-theme"]}),p.addEventListener("change",()=>{y(),b()}),g(),b(),s}const E=[];document.querySelectorAll("canvas[data-sky]").forEach(o=>{const l=o.dataset.sky,e=A(o,l==="404"?1:l==="doc"?2:0);e&&(E.push(e),o.dataset.sky==="hero"&&(f.classList.add("has-shader"),window.__sky=e))}),window.__skies=E})();
