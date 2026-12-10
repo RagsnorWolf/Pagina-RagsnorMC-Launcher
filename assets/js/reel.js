@@ -139,26 +139,47 @@
     try { a.pause(); b.pause(); } catch (e) {}
   }
 
+  /* El reel arranca recien cuando la pagina termino de cargar y se asento.
+     Mientras tanto se ve la foto .hero-still, asi que no se nota. Arrancar
+     antes solo competia por CPU contra el LCP y, para Lighthouse, dejaba el
+     primer frame cambiando desde el segundo cero: el Speed Index no cierra
+     nunca si el fondo se mueve desde el arranque. */
+  var onScreen = false;
+  var canRun = false;
+
+  function arm() {
+    canRun = true;
+    if (onScreen) { stopped = false; start(); }
+  }
+
+  function ready() {
+    window.setTimeout(arm, 1200);
+  }
+
+  if (document.readyState === "complete") ready();
+  else window.addEventListener("load", ready, { once: true });
+
   /* solo corre mientras el hero esta en pantalla */
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) {
+      onScreen = entries[0].isIntersecting;
+      if (onScreen && canRun) {
         stopped = false;
         start();
-      } else {
+      } else if (!onScreen) {
         stop();
       }
     }, { threshold: 0.05 });
     io.observe(host);
   } else {
-    start();
+    onScreen = true;
   }
 
   /* pestana oculta: se frena; al volver, sigue */
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       stop();
-    } else {
+    } else if (onScreen && canRun) {
       stopped = false;
       start();
     }
