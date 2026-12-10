@@ -79,26 +79,38 @@
     var vFrame = function () {
       vTick = false;
       var vh = window.innerHeight || 800;
-      for (var i = 0; i < secVideos.length; i++) {
+      var n = secVideos.length;
+      var ops = new Array(n);
+
+      /* Dos pasadas: primero se leen TODOS los rects y despues se escribe.
+         Leer y escribir alternado obliga al navegador a recalcular layout en
+         cada vuelta (el forced reflow que marcaba Lighthouse). */
+      for (var i = 0; i < n; i++) {
         var it = secVideos[i];
         var r = it.sec.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) { vPause(it); continue; }
+        if (r.bottom < -200 || r.top > vh + 200) { ops[i] = -1; continue; }
         /* entra por abajo: 0 al asomar, 1 al llegar al 40% de la pantalla */
         var enter = (vh * 0.96 - r.top) / (vh * 0.56);
         /* se apaga cuando la seccion termina de salir por arriba */
         var leave = (r.bottom - vh * 0.06) / (vh * 0.42);
         var p = Math.min(enter, leave);
         if (p < 0) p = 0; else if (p > 1) p = 1;
-        var op = Math.round(p * 20) / 20;   /* pasos de 5%: menos escrituras */
-        if (op !== it.op) {
-          it.op = op;
-          it.sec.style.setProperty("--cine-op", op);
+        ops[i] = Math.round(p * 20) / 20;   /* pasos de 5%: menos escrituras */
+      }
+
+      for (var j = 0; j < n; j++) {
+        var item = secVideos[j];
+        var op = ops[j];
+        if (op < 0) { vPause(item); continue; }
+        if (op !== item.op) {
+          item.op = op;
+          item.sec.style.setProperty("--cine-op", op);
         }
         if (op > 0.04) {
-          vWake(it);
-          if (it.v.readyState >= 2) vPlay(it);
+          vWake(item);
+          if (item.v.readyState >= 2) vPlay(item);
         } else {
-          vPause(it);
+          vPause(item);
         }
       }
     };

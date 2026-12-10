@@ -1055,11 +1055,10 @@
     if (!gsap || !ScrollTrigger) return;
     try {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.to(".hero-media video", {
-        yPercent: 7,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
-      });
+      /* El video del hero NO lleva parallax. Mover una capa de video en scroll
+         obliga a re-rasterizar la textura en cada frame: medido en este equipo,
+         37 fps con el parallax contra 75 sin el. El velo ya se encarga del
+         movimiento; el fondo se queda quieto. */
       gsap.to(".float-card-a", {
         y: -16,
         ease: "none",
