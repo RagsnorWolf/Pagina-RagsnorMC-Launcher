@@ -54,9 +54,12 @@
 
   /* ---------- 3. el hero no decodifica video cuando ya no se ve ---------- */
   var hero = document.querySelector(".hero");
+  /* las dos capas del reel quedan fuera: las maneja reel.js, que solo deja
+     un decodificador vivo por vez. Si entran aca, pagecine les da play a las
+     dos y el hero paga dos decodificaciones de 960x540 al mismo tiempo. */
   var heroVideos = Array.prototype.slice.call(
     document.querySelectorAll(".hero video")
-  );
+  ).filter(function (v) { return !v.closest(".hero-reel"); });
 
   if (hero && heroVideos.length && "IntersectionObserver" in window) {
     var heroIO = new IntersectionObserver(function (entries) {

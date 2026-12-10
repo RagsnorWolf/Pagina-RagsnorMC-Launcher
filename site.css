@@ -895,8 +895,11 @@ html.no-js .hero-title .line > span { transform: none; }
   align-items: center;
   gap: 10px;
   font-size: 11px;
-  color: var(--text-3);
+  /* sobre el video el gris tenue desaparecia: un escalon mas de contraste */
+  color: var(--text-2);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
+[data-theme="light"] .hero-meta { text-shadow: none; }
 .hero-meta i {
   width: 3px; height: 3px;
   border-radius: 50%;
@@ -3212,8 +3215,9 @@ html.js body:not(.loaded) .hero-anim {
 .hero-overlay { z-index: 3; }
 
 /* Con shader activo el cielo ya no necesita el video, el chunk ni las nubes CSS:
-   se apagan para no competir con la capa de GPU. */
-.has-shader .hero-media video,
+   se apagan para no competir con la capa de GPU. El reel del fondo queda
+   exceptuado: es la unica capa de video que el hero conserva. */
+.has-shader .hero-media video:not(.hero-bg-dh),
 .has-shader .hero-diorama,
 .has-shader .hero-clouds { display: none; }
 
@@ -3889,17 +3893,23 @@ html.cinema .hero-letterbox { display: block; }
 }
 .hero-overlay,
 .has-shader .hero-overlay {
+  /* scrim radial: una elipse sobre la columna de texto que se disuelve sin
+     bordes rectos. La version anterior era un linear al 90deg y en pantallas
+     grandes dejaba una costura vertical visible sobre el video. */
   background:
-    linear-gradient(90deg,
-      rgba(var(--bg-rgb), 0.96) 0%,
-      rgba(var(--bg-rgb), 0.76) 30%,
-      rgba(var(--bg-rgb), 0.2) 62%,
-      rgba(var(--bg-rgb), 0.03) 100%),
+    radial-gradient(62% 82% at 10% 52%,
+      rgba(var(--bg-rgb), 0.95) 0%,
+      rgba(var(--bg-rgb), 0.82) 30%,
+      rgba(var(--bg-rgb), 0.48) 54%,
+      rgba(var(--bg-rgb), 0.16) 74%,
+      rgba(var(--bg-rgb), 0) 90%),
     linear-gradient(180deg,
-      rgba(var(--bg-rgb), 0.92) 0%,
-      rgba(var(--bg-rgb), 0.12) 18%,
-      rgba(var(--bg-rgb), 0) 52%,
-      rgba(var(--bg-rgb), 0.74) 88%,
+      rgba(var(--bg-rgb), 0.74) 0%,
+      rgba(var(--bg-rgb), 0.34) 7%,
+      rgba(var(--bg-rgb), 0.06) 15%,
+      rgba(var(--bg-rgb), 0) 34%,
+      rgba(var(--bg-rgb), 0.3) 82%,
+      rgba(var(--bg-rgb), 0.86) 96%,
       rgb(var(--bg-rgb)) 100%);
 }
 .has-shader .hero-clouds { display: block; opacity: 0.55; }
@@ -3909,8 +3919,18 @@ html.cinema .hero-letterbox { display: block; }
 [data-theme="light"] .hero-overlay,
 [data-theme="light"] .has-shader .hero-overlay {
   background:
-    linear-gradient(90deg, rgba(var(--bg-rgb), 0.97) 0%, rgba(var(--bg-rgb), 0.84) 32%, rgba(var(--bg-rgb), 0.32) 66%, rgba(var(--bg-rgb), 0.12) 100%),
-    linear-gradient(180deg, rgba(var(--bg-rgb), 0.9) 0%, rgba(var(--bg-rgb), 0.26) 24%, rgba(var(--bg-rgb), 0.06) 58%, rgba(var(--bg-rgb), 0.86) 94%, rgb(var(--bg-rgb)) 100%);
+    radial-gradient(62% 82% at 10% 52%,
+      rgba(var(--bg-rgb), 0.97) 0%,
+      rgba(var(--bg-rgb), 0.86) 32%,
+      rgba(var(--bg-rgb), 0.5) 56%,
+      rgba(var(--bg-rgb), 0.18) 76%,
+      rgba(var(--bg-rgb), 0.02) 92%),
+    linear-gradient(180deg,
+      rgba(var(--bg-rgb), 0.7) 0%,
+      rgba(var(--bg-rgb), 0.16) 12%,
+      rgba(var(--bg-rgb), 0.02) 44%,
+      rgba(var(--bg-rgb), 0.4) 84%,
+      rgb(var(--bg-rgb)) 100%);
 }
 
 /* ---------- la isla renderizada ---------- */
@@ -4320,10 +4340,19 @@ html.cinema .hero-letterbox { display: block; }
    Es UN solo decodificador para todo el fondo del hero. El render ya trae
    horizonte, niebla volumetrica y godrays, asi que aca no hay blur() ni
    filtros: solo la textura escalada y una deriva lenta. */
-.hero-media > .hero-bg-dh {
+.hero-media > .hero-reel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #0b0d12;
+}
+
+.hero-media > .hero-reel > .hero-bg-dh {
   position: absolute;
   left: 50%;
   top: 50%;
+  display: block;
   /* tiene que cubrir el hero entero: con left 24% + margen quedaba corrido a
      la izquierda y solo tapaba un triangulo del fondo */
   width: 116vw;
@@ -4332,14 +4361,20 @@ html.cinema .hero-letterbox { display: block; }
   margin-left: -58vw;
   margin-top: -58vh;
   object-fit: cover;
-  opacity: 1;
+  opacity: var(--dh-op, 1);
   filter: none;
   z-index: 1;
   pointer-events: none;
   /* el video ya trae su propio movimiento: animar transform aca obligaba a
      recomponer una capa de 1670x1044 en cada frame y se comia ~5 fps */
   animation: none;
+  /* dos capas alternan con crossfade: se cruzan por opacity, que compone en
+     GPU, y la que sale se pausa apenas termina el cruce */
+  transition: opacity 1.1s ease;
+  will-change: opacity;
 }
+
+.hero-media > .hero-reel > .hero-bg-dh.reel-out { --dh-op: 0; }
 @keyframes shader-drift {
   from { transform: translate3d(-1.2%, 1.0%, 0); }
   to   { transform: translate3d(1.2%, -1.0%, 0); }
@@ -4484,8 +4519,8 @@ html.cinema .hero-letterbox { display: block; }
   pointer-events: none;
   background: linear-gradient(180deg,
     rgba(6, 10, 8, 0) 0%,
-    rgba(6, 10, 8, 0.56) 24%,
-    rgba(6, 10, 8, 0.62) 76%,
+    rgba(6, 10, 8, 0.26) 26%,
+    rgba(6, 10, 8, 0.34) 78%,
     rgba(6, 10, 8, 0) 100%);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -4503,8 +4538,9 @@ html.cinema .hero-letterbox { display: block; }
   filter: saturate(1.14) contrast(1.1) brightness(1.02);
 }
 /* el fondo DH tiene su propia opacidad: sin esto la regla generica de tema
-   claro (opacity .09) lo apagaba casi por completo */
-[data-theme="light"] .hero-media > .hero-bg-dh { opacity: 0.5; }
+   claro (opacity .09) lo apagaba casi por completo. 0.72 deja ver el paisaje
+   sin que el texto oscuro pierda contraste sobre el scrim claro. */
+[data-theme="light"] .hero-media > .hero-reel > .hero-bg-dh { --dh-op: 0.72; }
 [data-theme="light"] .hero-media > .hero-bg-nucleo { opacity: 0.34; }
 [data-theme="light"] .hero-render-wrap::before {
   background: radial-gradient(50% 50% at 50% 50%, rgba(255, 122, 44, 0.28), rgba(255, 88, 26, 0.08) 54%, transparent 76%);
