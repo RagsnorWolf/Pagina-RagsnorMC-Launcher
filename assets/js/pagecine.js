@@ -7,6 +7,11 @@
 (function () {
   "use strict";
 
+  function play(v) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
   var blocks = Array.prototype.slice.call(
     document.querySelectorAll(".hero, .section, .site-footer")
   );
@@ -23,33 +28,90 @@
     blocks.forEach(function (el) { blockIO.observe(el); });
   }
 
-  /* ---------- 2. videos de seccion: cargan y corren solo cerca ---------- */
-  var lazyVideos = Array.prototype.slice.call(
+  /* ---------- 2. videos de seccion: aparecen con el scroll ----------
+     No se encienden por interseccion: se dibujan segun cuanto entro la
+     seccion, asi el paisaje aparece de a poco mientras se baja. El source se
+     pide recien cuando la seccion esta a media pantalla, y se pausa apenas
+     sale, para no tener dos decodificadores vivos nunca. */
+  var secVideos = Array.prototype.slice.call(
     document.querySelectorAll("video[data-cine-src]")
-  );
+  ).map(function (v) {    return {
+      v: v,
+      sec: v.closest("section") || v.parentNode,
+      loaded: false,
+      playing: false,
+      op: -1
+    };
+  });
 
-  function wake(v) {
-    if (v.dataset.cineLoaded === "1") return;
-    v.dataset.cineLoaded = "1";
-    v.src = v.getAttribute("data-cine-src");
-    try { v.load(); } catch (e) {}
-  }
-  function play(v) {
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
-  }
+  /* en calidad lite no se cargan los videos de seccion: el CSS ya los oculta
+     y bajar 4 clips para no mostrarlos es peso tirado */
+  var secOn = document.documentElement.getAttribute("data-quality") !== "lite";
 
-  if (lazyVideos.length && "IntersectionObserver" in window) {
-    var videoIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { wake(v); play(v); }
-        else if (!v.paused) { v.pause(); }
-      });
-    }, { rootMargin: "320px 0px 320px 0px", threshold: 0 });
-    lazyVideos.forEach(function (v) { videoIO.observe(v); });
-  } else {
-    lazyVideos.forEach(function (v) { wake(v); play(v); });
+  if (secVideos.length && secOn) {
+    var vWake = function (it) {
+      if (it.loaded) return;
+      it.loaded = true;
+      var src = it.v.getAttribute("data-cine-src");
+      it.v.src = src;
+      /* el poster se pide recien aca: en el HTML solo costaba 163 KB en
+         celular para un video que la media query esconde */
+      if (!it.v.poster) it.v.poster = src.replace("/videos/", "/images/").replace(/\.webm$/, "-poster.webp");
+      /* play() antes de tener datos rebota: se reintenta cuando hay cuadro */
+      it.v.addEventListener("canplay", function () {
+        if (it.op > 0.04) vPlay(it);
+      }, { once: true });
+      try { it.v.load(); } catch (e) {}
+    };
+    var vPlay = function (it) {
+      if (it.playing) return;
+      it.playing = true;
+      var pr = it.v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    };
+    var vPause = function (it) {
+      if (!it.playing) return;
+      it.playing = false;
+      try { it.v.pause(); } catch (e) {}
+    };
+
+    var vTick = false;
+    var vFrame = function () {
+      vTick = false;
+      var vh = window.innerHeight || 800;
+      for (var i = 0; i < secVideos.length; i++) {
+        var it = secVideos[i];
+        var r = it.sec.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) { vPause(it); continue; }
+        /* entra por abajo: 0 al asomar, 1 al llegar al 40% de la pantalla */
+        var enter = (vh * 0.96 - r.top) / (vh * 0.56);
+        /* se apaga cuando la seccion termina de salir por arriba */
+        var leave = (r.bottom - vh * 0.06) / (vh * 0.42);
+        var p = Math.min(enter, leave);
+        if (p < 0) p = 0; else if (p > 1) p = 1;
+        var op = Math.round(p * 20) / 20;   /* pasos de 5%: menos escrituras */
+        if (op !== it.op) {
+          it.op = op;
+          it.sec.style.setProperty("--cine-op", op);
+        }
+        if (op > 0.04) {
+          vWake(it);
+          if (it.v.readyState >= 2) vPlay(it);
+        } else {
+          vPause(it);
+        }
+      }
+    };
+    var vSchedule = function () {
+      if (vTick) return;
+      vTick = true;
+      requestAnimationFrame(vFrame);
+    };
+
+    vFrame();
+    window.addEventListener("scroll", vSchedule, { passive: true });
+    window.addEventListener("resize", vSchedule, { passive: true });
+    window.addEventListener("load", vSchedule);
   }
 
   /* ---------- 3. el hero no decodifica video cuando ya no se ve ---------- */
@@ -80,7 +142,7 @@
      sincronico por frame (596 layouts en 6 s de scroll). Con la posicion
      guardada, el frame solo escribe translate cuando el valor cambia. */
   var layers = Array.prototype.slice.call(
-    document.querySelectorAll(".sc-aur, .sc-video, .srv-fog, .footer-cine")
+    document.querySelectorAll(".sc-aur, .srv-fog, .footer-cine")
   ).map(function (el) {
     return { el: el, depth: el.classList.contains("sc-video") ? -46 : 26, top: 0, h: 0, last: 1e9 };
   });
@@ -137,14 +199,12 @@
     var all = Array.prototype.slice.call(document.querySelectorAll("video"));
     if (document.hidden) {
       all.forEach(function (v) { if (!v.paused) v.pause(); });
+      secVideos.forEach(function (it) { it.playing = false; });
     } else {
       heroVideos.forEach(play);
-      lazyVideos.forEach(function (v) {
-        var r = v.getBoundingClientRect();
-        if (r.bottom > -320 && r.top < window.innerHeight + 320) play(v);
-      });
+      if (vSchedule) vSchedule();
     }
   }, { passive: true });
 
-  window.__pagecine = { blocks: blocks.length, lazyVideos: lazyVideos.length };
+  window.__pagecine = { blocks: blocks.length, secVideos: secVideos.length };
 })();

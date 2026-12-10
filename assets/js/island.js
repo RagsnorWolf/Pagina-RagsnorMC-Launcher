@@ -8,7 +8,18 @@
   const canvas = document.getElementById("heroIsland");
   if (!canvas) return;
 
+  /* En movil, en equipos flojos o con menos movimiento pedido no se crea ni
+     el contexto WebGL: la isla es adorno y un contexto GL vivo cuesta RAM y
+     GPU aunque no se dibuje. */
   const root = document.documentElement;
+  const quality = root.getAttribute("data-quality");
+  if (quality === "lite" || quality === "mid" ||
+      root.getAttribute("data-motion") === "off" ||
+      (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    canvas.style.display = "none";
+    return;
+  }
+
   /* Windows de esta maquina tiene las animaciones de interfaz apagadas
      (ClientAreaAnimation=0), asi que el navegador reporta
      prefers-reduced-motion:reduce y la landing se quedaba congelada.
@@ -427,7 +438,7 @@
 
   const state = { frames: 0, tris: Math.round(VERTS.length / (FLOATS * 3)), w: 0, h: 0 };
   let mouse = [0, 0], mouseC = [0, 0];
-  let raf = 0, visible = true, last = 0;
+  let raf = 0, visible = true, last = 0, lastDraw = 0;
   const t0 = performance.now();
   /* 1.6x sobre un canvas de 900px son 1440px de ancho de rasterizado, y con
      MSAA encima. En una iGPU eso solo ya come el frame entero. 1.15x se ve
@@ -470,6 +481,13 @@
   function loop(now) {
     raf = 0;
     if (!visible || document.hidden) return;
+    /* 30 fps: la isla gira a 0.22 rad/s, a 60 no se nota diferencia y se
+       lleva la mitad de los frames de GPU que necesita el video de fondo. */
+    if (now - lastDraw < 33) {
+      raf = requestAnimationFrame(loop);
+      return;
+    }
+    lastDraw = now;
     const dt = Math.min(0.1, Math.max(0.008, (now - (last || now - 16)) / 1000));
     last = now;
     const k = 1 - Math.exp(-dt * 4.5);

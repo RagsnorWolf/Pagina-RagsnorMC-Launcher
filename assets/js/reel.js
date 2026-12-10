@@ -19,6 +19,19 @@
     .filter(Boolean);
   if (srcs.length < 2) return;
 
+  var root = document.documentElement;
+  var lite = false;
+
+  /* variante liviana: 960 px. Se usa en celular, en pantallas angostas y si
+     el gobernador baja la calidad en caliente. El archivo pesa la mitad. */
+  function pick(src) {
+    if (!lite && !(window.matchMedia && matchMedia("(max-width: 900px)").matches)) return src;
+    return src.replace(/-(\d)\.webm$/, "-$1-sm.webm");
+  }
+
+  if (root.getAttribute("data-quality") !== "full") lite = true;
+  window.addEventListener("perf:lite", function () { lite = true; }, { passive: true });
+
   /* el clip dura 6 s: el cruce arranca a los 5 s para que el saliente siga
      en movimiento mientras se disuelve. Con HOLD 6400 el clip terminaba y se
      congelaba 400 ms a la vista antes de empezar el fade. */
@@ -35,14 +48,30 @@
     if (p && p.catch) p.catch(function () {});
   }
 
+  function posterFor(url) {
+    return url.replace("/videos/", "/images/").replace(/\.webm$/, "-poster.webp");
+  }
+
   function preload(v, src) {
-    if (v.getAttribute("src") === src) return;
-    v.setAttribute("src", src);
+    var url = pick(src);
+    if (!v.poster) v.poster = posterFor(url);
+    if (v.getAttribute("src") === url) return;
+    v.setAttribute("src", url);
     try { v.load(); } catch (e) {}
   }
 
-  /* el segundo video arranca con el primer frame ya pegado */
+  /* las dos capas arrancan sin src: la ruta la decide pick() (grande o
+     liviana). La foto .hero-still cubre el primer frame mientras baja. */
+  preload(a, srcs[0]);
   preload(back, srcs[1]);
+
+  /* cuando el primer clip tiene frame, la foto de abajo deja de hacer falta */
+  var media = document.querySelector(".hero-media");
+  var live = function () {
+    if (media) media.classList.add("reel-live");
+  };
+  if (a.readyState >= 3) live();
+  else a.addEventListener("playing", live, { once: true });
 
   function advance() {
     if (stopped) return;

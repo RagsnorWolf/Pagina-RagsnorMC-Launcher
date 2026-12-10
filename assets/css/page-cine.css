@@ -194,46 +194,51 @@
 }
 
 /* ==========================================================================
-   3. VIDEOS DE SECCION — los mismos pases de Blender, lejos y quietos
+   3. VIDEOS DE SECCION — clips reales que aparecen con el scroll
    ========================================================================== */
 
 #caracteristicas { overflow: hidden; }
+
 .sec-video {
   position: absolute;
-  left: 0;
+  inset: 0;
   z-index: 0;
   width: 100%;
-  opacity: 0;
-  pointer-events: none;
+  height: 100%;
   object-fit: cover;
-  transition: opacity 1.4s ease;
-  transform: scale(1.06);
+  pointer-events: none;
+  /* la opacidad la escribe pagecine.js en cada frame de scroll: --cine-op va
+     de 0 a 1 segun cuanto entro la seccion en pantalla. Sin transform ni
+     animacion: mover un video obliga a remuestrear la textura en cada frame. */
+  opacity: calc(var(--cine-op, 0) * 0.62);
+  will-change: opacity;
 }
-.sc-video-top {
-  top: 0;
-  height: 58%;
-  object-position: 50% 26%;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 92%);
-  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.72) 42%, transparent 92%);
+
+/* velo para que el texto siga legible: se apoya en el fondo de la pagina en
+   los bordes, oscurece la columna de texto y deja el paisaje a la vista a la
+   derecha */
+.sec-cine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      rgba(var(--bg-rgb), 0.78) 0%,
+      rgba(var(--bg-rgb), 0.42) 40%,
+      rgba(var(--bg-rgb), 0) 72%),
+    linear-gradient(180deg,
+      rgb(var(--bg-rgb)) 0%,
+      rgba(var(--bg-rgb), 0.22) 12%,
+      rgba(var(--bg-rgb), 0.06) 34%,
+      rgba(var(--bg-rgb), 0.26) 72%,
+      rgba(var(--bg-rgb), 0.82) 94%,
+      rgb(var(--bg-rgb)) 100%);
+  opacity: var(--cine-op, 0);
 }
-.sc-video-bottom {
-  bottom: 0;
-  height: 54%;
-  object-position: 50% 98%;
-  filter: saturate(1.45) contrast(1.06) brightness(0.95);
-  -webkit-mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.62) 38%, transparent 96%);
-  mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.62) 38%, transparent 96%);
-}
-.section.cine-live .sc-video-top { opacity: 0.34; animation: sc-video-drift 30s ease-in-out infinite alternate; }
-.section.cine-live .sc-video-bottom { opacity: 0.74; animation: sc-video-drift-rev 26s ease-in-out infinite alternate; }
-@keyframes sc-video-drift {
-  from { transform: scale(1.06) translate3d(-1.4%, 0, 0); }
-  to   { transform: scale(1.12) translate3d(1.6%, -1.2%, 0); }
-}
-@keyframes sc-video-drift-rev {
-  from { transform: scale(1.1) translate3d(1.4%, 0, 0); }
-  to   { transform: scale(1.04) translate3d(-1.2%, 1%, 0); }
-}
+
+[data-theme="light"] .sec-video { opacity: calc(var(--cine-op, 0) * 0.44); }
 
 /* ==========================================================================
    4. PROYECTO — la ficha tecnica cobra vida
@@ -903,3 +908,116 @@ main > .section:not(.hero) {
   .sc-dust i:nth-child(n+4) { display: none; }
   .section.cine-live .srv-embers i:nth-child(n+5) { display: none; }
 }
+
+/* ==========================================================================
+   9. GOBERNOR DE CALIDAD
+   data-quality lo escribe el boot del <head> (y perf.js si mide caidas).
+   Todo lo que no sea imprescindible para leer la pagina se apaga aca.
+   ========================================================================== */
+
+/* --- mid: movil normal, tablet, notebook floja --- */
+[data-quality="mid"] .sec-video,
+[data-quality="mid"] .sc-beam,
+[data-quality="mid"] .sc-dust,
+[data-quality="mid"] .hero-motes,
+[data-quality="mid"] .hero-beams,
+[data-quality="mid"] .hero-grid-lines,
+[data-quality="mid"] .hero-clouds,
+[data-quality="mid"] .srv-embers,
+[data-quality="mid"] #heroIsland,
+[data-quality="mid"] .hero-detail {
+  display: none !important;
+}
+[data-quality="mid"] .sc-aur,
+[data-quality="mid"] .srv-fog,
+[data-quality="mid"] .footer-cine {
+  animation: none !important;
+}
+[data-quality="mid"] .hero-embers i:nth-child(n+4) { display: none; }
+
+/* El grano de pelicula es un SVG con filtro de turbulencia del tamano de la
+   ventana: el compositor lo vuelve a rasterizar en cada scroll. Medido en
+   movil con CPU 4x: 574 ms de hilo principal. Es el primer adorno que se va. */
+[data-quality="mid"] .page-noise,
+[data-quality="lite"] .page-noise { display: none !important; }
+
+/* Nada de .sec-cine en movil: sin videos de seccion, la aurora y las vigas
+   son solo gradientes caros de componer */
+[data-quality="mid"] .sec-cine { display: none !important; }
+
+/* --- lite: ahorro de datos, equipo de 2 nucleos o menos --- */
+[data-quality="lite"] .hero-motes,
+[data-quality="lite"] .hero-embers,
+[data-quality="lite"] .hero-beams,
+[data-quality="lite"] .hero-clouds,
+[data-quality="lite"] .hero-grid-lines,
+[data-quality="lite"] .hero-spotlight,
+[data-quality="lite"] .hero-detail,
+[data-quality="lite"] #heroIsland,
+[data-quality="lite"] .sec-cine,
+[data-quality="lite"] .sc-aur,
+[data-quality="lite"] .srv-fog,
+[data-quality="lite"] .srv-embers,
+[data-quality="lite"] .footer-cine,
+[data-quality="lite"] .gallery-bar,
+[data-quality="lite"] .sc-dust {
+  display: none !important;
+}
+[data-quality="lite"] .hero-bg-dh { display: block !important; }
+
+/* --- movimiento reducido: sin animaciones infinitas --- */
+[data-motion="off"] .hero-motes,
+[data-motion="off"] .hero-embers,
+[data-motion="off"] .hero-beams,
+[data-motion="off"] .hero-clouds,
+[data-motion="off"] .sc-dust,
+[data-motion="off"] .srv-embers {
+  display: none !important;
+}
+[data-motion="off"] .sc-aur,
+[data-motion="off"] .srv-fog,
+[data-motion="off"] .footer-cine {
+  animation: none !important;
+}
+
+/* ==========================================================================
+   10. LA FOTO BASE DEL HERO
+   En escritorio el reel la tapa apenas tiene frame. En celular el reel ni se
+   monta: el fondo es esta imagen con una deriva de transform, que el
+   compositor resuelve sin tocar el hilo principal ni decodificar video.
+   ========================================================================== */
+
+/* <picture> no necesita caja propia: el img es el que se posiciona */
+.hero-media > picture { display: contents; }
+
+.hero-media .hero-still {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+  pointer-events: none;
+  transform-origin: 52% 46%;
+  animation: still-drift 54s ease-in-out infinite alternate;
+}
+
+@keyframes still-drift {
+  from { transform: scale(1.03) translate3d(-0.5%, 0.3%, 0); }
+  to   { transform: scale(1.1) translate3d(0.7%, -0.5%, 0); }
+}
+
+/* cuando el reel ya tiene frame propio, la foto sobra: se apaga y deja de
+   animarse para no componer una capa de 1600x900 de gratis */
+.hero-media.reel-live .hero-still {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.9s ease;
+}
+
+/* sin reel montado, el fondo es la foto */
+[data-quality="mid"] .hero-media > .hero-reel,
+[data-quality="lite"] .hero-media > .hero-reel { display: none !important; }
+
+[data-motion="off"] .hero-media .hero-still { animation: none !important; }
