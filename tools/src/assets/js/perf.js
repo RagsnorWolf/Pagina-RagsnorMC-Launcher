@@ -31,12 +31,23 @@
     last = now;
     if (!start) start = now;
 
+    /* Pestana en segundo plano: rAF se frena a 1 fps y el promedio se hunde.
+       No es que el equipo no de: se reinicia la ventana y se vuelve a medir. */
+    if (document.hidden) {
+      start = now;
+      frames.length = 0;
+      requestAnimationFrame(tick);
+      return;
+    }
+
     if (now - start > window_ms) {
       frames.push(d);
       var med = median(frames);
       var fps = med > 0 ? 1000 / med : 60;
-      if (med > 24 && frames.length > 40) {
-        /* medio segundo a menos de 42 fps: el equipo no da para el modo alto */
+      /* 30 ms de mediana son 33 fps: por debajo de eso el equipo realmente no
+         da. Antes el umbral era 24 ms (42 fps) y un bajon puntual de un
+         portatil con la pantalla a 60 Hz apagaba el hero para siempre. */
+      if (med > 30 && frames.length > 40) {
         done = true;
         root.setAttribute("data-quality", "lite");
         window.__perf = { quality: "lite", fps: Math.round(fps), reason: "governor" };

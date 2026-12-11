@@ -822,7 +822,10 @@
 
     if (langToggle) {
       langToggle.textContent = lang === "es" ? "EN" : "ES";
-      langToggle.setAttribute("aria-label", dict["lang.switch"]);
+      /* El nombre accesible tiene que CONTENER el texto visible ("EN"/"ES"):
+     si no, Lighthouse marca label-content-name-mismatch y un lector de
+     pantalla anuncia algo distinto de lo que se ve en el boton. */
+  langToggle.setAttribute("aria-label", langToggle.textContent + " — " + dict["lang.switch"]);
       langToggle.setAttribute("title", dict["lang.switch"]);
     }
     if (themeToggle) {
