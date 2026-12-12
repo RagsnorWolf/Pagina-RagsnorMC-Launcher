@@ -223,7 +223,7 @@ code { font-family: var(--font-mono); }
   display: grid;
   place-items: center;
   background: var(--bg);
-  animation: loader-failsafe 0.7s ease 3.6s forwards;
+  animation: loader-failsafe 0.42s ease 1.15s forwards;
 }
 .loader.is-done {
   opacity: 0;
