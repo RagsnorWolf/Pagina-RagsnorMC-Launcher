@@ -22,11 +22,11 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 ## Descarga
 
 - Archivo: RagsMC_Launcher_Setup_v3.2.0.exe
-- Tamano: 27.3 MB, 64-bit
+- Tamano: 22.0 MB, 64-bit
 - Publicado: 12 de diciembre de 2026
-- SHA-256: F62CD2AE704EE220D2BDAB2C796A14C428DF1075E396F555D5996B0E4182FF57
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.0.zip (32.8 MB)
-- SHA-256 del ZIP: BAF69CD96BD3947FDC9A7E9B10AF8DFDB0041D916C63091FD00A41ECE3AA4C7B
+- SHA-256: 625E990EA54621464244B57E63034BFC191402EF7B889879E7F7DF5285868F91
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.0.zip (25.6 MB)
+- SHA-256 del ZIP: F08F066FE537BF557DBD9A1F368F3B0C22210FCD27C8A52091C7105DC1DF39A1
 - Plataforma: Windows 10 y Windows 11
 - Precio: gratis
 
@@ -36,20 +36,20 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 | --- | --- | --- |
 | Sistema operativo | Windows 10 de 64 bits | Windows 11 de 64 bits |
 | Java | No obligatorio: lo descarga el launcher | Java 21 LTS incluido por el launcher |
-| Memoria RAM | 4 GB | 6 GB o mas con mods |
-| Disco | 300 MB | 1 GB para mundos y mods |
-| Graficos | OpenGL 3.2 | OpenGL 4.6 o GPU dedicada |
+| Memoria RAM | 2 GB | 4 GB (6 GB con mods) |
+| Disco | 250 MB | 1 GB para mundos y mods |
+| Graficos | D3D11 (o WARP por software) | GPU dedicada |
 | Minecraft | 1.21.1 | 1.21.1 con Forge |
 
 ## Instalacion en tres pasos
 
-1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 27.3 MB y no hace falta registrarse.
+1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 22.0 MB y no hace falta registrarse.
 2. Ejecutalo y espera. Se instala por usuario en tu carpeta local, sin pedir permisos de administrador, y crea los accesos directos.
 3. Elige version y juega. El launcher descarga el Java que necesita, arma la instancia y te deja jugar desde el mismo panel.
 
 ## Historial de versiones
 
-- v3.2.0: multijugador con skins, cuentas premium y no premium en el mismo perfil, Java automatico con verificacion SHA-256, los nueve loaders y mods de CurseForge y Modrinth.
+- v3.2.0: rendimiento adaptativo con deteccion de nucleos y RAM reales y cuatro perfiles; arranque 2x mas rapido y ventana que se ajusta a 1024x768; multijugador con skins, cuentas premium y no premium en el mismo perfil, Java automatico con verificacion SHA-256, los nueve loaders y mods de CurseForge y Modrinth.
 - v1.0.4: estabilidad y soporte para Minecraft 1.21.1.
 - v1.0.0: primera version publica.
 - v3.3 (en desarrollo): Mods 2.0.
@@ -89,6 +89,10 @@ Podés entrar con una cuenta de Microsoft (device code) o jugar con una cuenta n
 ### Windows lo marca como virus. ¿Es normal?
 
 Es un falso positivo habitual en instaladores indie sin firma comercial. Verificá el SHA-256 publicado en la página antes de ejecutarlo.
+
+### ¿Funciona en equipos de gama baja?
+
+Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y queda en 0,16 % de CPU en reposo. El límite real es el runtime: Windows 10/11 de 64 bits con D3D11.
 
 ### ¿Va a estar para Linux o macOS?
 

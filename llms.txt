@@ -8,13 +8,14 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 
 - Version actual: 3.2.0
 - Fecha de publicacion: 12 de diciembre de 2026
-- Instalador: RagsMC_Launcher_Setup_v3.2.0.exe (27.3 MB, 64-bit)
-- SHA-256 del instalador: F62CD2AE704EE220D2BDAB2C796A14C428DF1075E396F555D5996B0E4182FF57
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.0.zip (32.8 MB)
-- SHA-256 del ZIP: BAF69CD96BD3947FDC9A7E9B10AF8DFDB0041D916C63091FD00A41ECE3AA4C7B
+- Instalador: RagsMC_Launcher_Setup_v3.2.0.exe (22.0 MB, 64-bit)
+- SHA-256 del instalador: 625E990EA54621464244B57E63034BFC191402EF7B889879E7F7DF5285868F91
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.0.zip (25.6 MB)
+- SHA-256 del ZIP: F08F066FE537BF557DBD9A1F368F3B0C22210FCD27C8A52091C7105DC1DF39A1
 - Precio: 0 USD (sin suscripciones ni funciones de pago)
 - Sistemas operativos: Windows 10 y Windows 11 de 64 bits
-- Requisitos minimos: 4 GB de RAM (6 GB con mods), 300 MB de disco, OpenGL 3.2
+- Requisitos minimos: Windows 10/11 x64, 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco, GPU con D3D11
+- Rendimiento adaptativo: cuatro perfiles (minimal, low, medium, high) segun nucleos y RAM reales; en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video
 - Java: no es obligatorio. El launcher descarga el runtime de cada version (Java 8 para 1.16.5 o anteriores, 17 o 21 para las modernas) y verifica el SHA-256.
 - Version de Minecraft recomendada: 1.21.1
 - Loaders soportados: Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot y Bukkit (nueve)
@@ -26,6 +27,7 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 
 - Mods de CurseForge y Modrinth desde el launcher, sin abrir carpetas
 - Nueve loaders en la misma instalacion
+- Rendimiento adaptativo por hardware: deteccion de nucleos y RAM reales, con UI plana y sin animaciones en gama baja
 - Multijugador con skins propias: authlib-injector 1.2.8 y servidor de skins local
 - Todas las versiones de Minecraft ordenadas en un solo lugar
 - Descarga de Java con reintentos, reanudacion por bytes y verificacion SHA-256
@@ -61,6 +63,10 @@ Podés entrar con una cuenta de Microsoft (device code) o jugar con una cuenta n
 ### Windows lo marca como virus. ¿Es normal?
 
 Es un falso positivo habitual en instaladores indie sin firma comercial. Verificá el SHA-256 publicado en la página antes de ejecutarlo.
+
+### ¿Funciona en equipos de gama baja?
+
+Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y queda en 0,16 % de CPU en reposo. El límite real es el runtime: Windows 10/11 de 64 bits con D3D11.
 
 ### ¿Va a estar para Linux o macOS?
 

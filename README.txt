@@ -67,7 +67,7 @@ assets/
   audio/                   musica y sfx (se descargan del mismo dominio)
 
 downloads/
-  RagsMC_Launcher_Setup_v3.2.0.exe   instalador publicado (27.3 MB)
+  RagsMC_Launcher_Setup_v3.2.0.exe   instalador publicado (22.0 MB)
   RagsMC_Launcher_Setup_v3.2.0.zip   misma version en zip
 
 tools/
@@ -80,8 +80,8 @@ assets-3d/, tools/blender, tools/seq, tools/img-orig
 
 DESCARGAS REALES
 ----------------
-- downloads/RagsMC_Launcher_Setup_v3.2.0.exe (27.3 MB)
-- downloads/RagsMC_Launcher_Setup_v3.2.0.zip (32.8 MB)
+- downloads/RagsMC_Launcher_Setup_v3.2.0.exe (22.0 MB)
+- downloads/RagsMC_Launcher_Setup_v3.2.0.zip (25.6 MB)
 Los SHA-256 publicados en falsos-positivos.html corresponden a estos dos
 archivos. Si se reemplazan los binarios hay que actualizar la tabla de hashes.
 
