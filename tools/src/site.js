@@ -1118,7 +1118,7 @@
     try { sessionStorage.setItem("ragsmc-loader", "1"); } catch (e) {}
     if (loader) {
       loader.classList.add("is-done");
-      window.setTimeout(() => { if (loader.parentNode) loader.parentNode.removeChild(loader); }, immediate ? 0 : 760);
+      window.setTimeout(() => { if (loader.parentNode) loader.parentNode.removeChild(loader); }, immediate ? 0 : 420);
     }
     window.setTimeout(initScrollFX, immediate ? 0 : 280);
   }
@@ -1128,7 +1128,10 @@
       finishLoader(true);
       return;
     }
-    const duration = 1150;
+    /* 640 ms: el loader es identidad, no una espera. Con 1150 ms el overlay
+       tapaba la pagina hasta ~2 s en escritorio y el Speed Index lo pagaba
+       (2.0 s con todo lo demas en verde). La barra igual se lee completa. */
+    const duration = 560;
     let start = null;
     const step = (now) => {
       if (!start) start = now;

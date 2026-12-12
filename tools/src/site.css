@@ -231,7 +231,7 @@ code { font-family: var(--font-mono); }
   transform: scale(1.02);
   filter: blur(10px);
   pointer-events: none;
-  transition: opacity 0.65s var(--ease-out), visibility 0.65s, transform 0.65s var(--ease-out), filter 0.65s;
+  transition: opacity 0.4s var(--ease-out), visibility 0.4s, transform 0.4s var(--ease-out), filter 0.4s;
 }
 .loader-skip .loader, .no-js .loader { display: none; }
 
