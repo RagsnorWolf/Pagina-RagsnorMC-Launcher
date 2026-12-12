@@ -21,12 +21,12 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Descarga
 
-- Archivo: RagsMC_Launcher_Setup_v3.2.0.exe
-- Tamano: 22.0 MB, 64-bit
+- Archivo: RagsMC_Launcher_Setup_v3.2.1.exe
+- Tamano: 22.1 MB, 64-bit
 - Publicado: 12 de diciembre de 2026
-- SHA-256: 625E990EA54621464244B57E63034BFC191402EF7B889879E7F7DF5285868F91
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.0.zip (25.6 MB)
-- SHA-256 del ZIP: F08F066FE537BF557DBD9A1F368F3B0C22210FCD27C8A52091C7105DC1DF39A1
+- SHA-256: 0669B3E759048E48F9155EEF39E8B43487F50308752FFB6CDE0A577D6EF6DED0
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (25.6 MB)
+- SHA-256 del ZIP: 16E3BF4EA7D2F9541E771FBD540821A67418D6776BE91719E44B5EF40845AC85
 - Plataforma: Windows 10 y Windows 11
 - Precio: gratis
 
@@ -43,12 +43,13 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Instalacion en tres pasos
 
-1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 22.0 MB y no hace falta registrarse.
+1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 22.1 MB y no hace falta registrarse.
 2. Ejecutalo y espera. Se instala por usuario en tu carpeta local, sin pedir permisos de administrador, y crea los accesos directos.
 3. Elige version y juega. El launcher descarga el Java que necesita, arma la instancia y te deja jugar desde el mismo panel.
 
 ## Historial de versiones
 
+- v3.2.1: splash epico de 2,6 s, ventana maximizada, centro de mods con los dos catalogos, editor de skin sobre GPU, multicuenta, resource packs y shaders con miniatura, gestor de Java (8/11/17/21/25), edicion de instancias con RAM y version, ventana de diagnostico de errores y ajustes completos (apariencia, disco, servidores, acerca de).
 - v3.2.0: rendimiento adaptativo con deteccion de nucleos y RAM reales y cuatro perfiles; arranque 2x mas rapido y ventana que se ajusta a 1024x768; multijugador con skins, cuentas premium y no premium en el mismo perfil, Java automatico con verificacion SHA-256, los nueve loaders y mods de CurseForge y Modrinth.
 - v1.0.4: estabilidad y soporte para Minecraft 1.21.1.
 - v1.0.0: primera version publica.
