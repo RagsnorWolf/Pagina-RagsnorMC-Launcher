@@ -329,16 +329,20 @@
   90%           { opacity: 0.45; }
 }
 
-/* barra de progreso del arranque: late como una carga real */
+/* barra de progreso del arranque: late como una carga real.
+   scaleX sobre una barra llena en vez de width: el ancho obligaba a
+   recalcular layout en cada frame; la escala la compone la GPU. */
 .section.cine-live .mini-progress span {
+  width: 100%;
+  transform-origin: left center;
   animation: mini-load 4.8s cubic-bezier(0.45, 0, 0.35, 1) infinite;
 }
 @keyframes mini-load {
-  0%   { width: 12%; }
-  45%  { width: 72%; }
-  62%  { width: 64%; }
-  88%  { width: 96%; }
-  100% { width: 12%; }
+  0%   { transform: scaleX(0.12); }
+  45%  { transform: scaleX(0.72); }
+  62%  { transform: scaleX(0.64); }
+  88%  { transform: scaleX(0.96); }
+  100% { transform: scaleX(0.12); }
 }
 
 /* muestras de tema: respiran en orden */
@@ -360,24 +364,7 @@
   0%, 74%, 100% { transform: translateY(0); }
   80%           { transform: translateY(3px); }
   86%           { transform: translateY(0); }
-}/* ==========================================================================
-   6. SERVIDOR — la toma respira, ahora con niebla{ isolation: isolate; }
-@keyframes srv-fog-move {
-  from { transform: translate3d(-3%, 1.4%, 0) scale(1); }
-  to   { transform: translate3d(3.4%, -2%, 0) scale(1.12); }
 }
-@keyframes srv-beam {
-  0%, 100% { opacity: 0; transform: rotate(16deg) translate3d(-10%, 0, 0); }
-  22%      { opacity: 0.85; }
-  60%      { opacity: 0.25; transform: rotate(16deg) translate3d(14%, 0, 0); }
-}
-@keyframes srv-ember {
-  0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
-  14%  { opacity: 0.95; }
-  72%  { opacity: 0.5; }
-  100% { opacity: 0; transform: translate3d(var(--dx, 22px), -420px, 0) scale(1.15); }
-}
-
 
 /* ==========================================================================
    7. GALERIA — la ventana se mueve aunque la foto este quieta
@@ -798,13 +785,10 @@
    15. MOVIMIENTO REDUCIDO — todo quieto, nada roto
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: reduce) {
   .sec-cine,
   .sc-dust,
-  .sc-beam,
-  .srv-fog,
-  .srv-beams,
-  .srv-embers { display: none !important; }
+  .sc-beam { display: none !important; }
   .sc-aur { opacity: 1 !important; animation: none !important; }
   .sec-video { display: none !important; }
   .section .card::after,
@@ -837,7 +821,6 @@ main > .section:not(.hero):not(#proyecto) {
   .sc-beam { display: none; }
   .sec-video { display: none; }
   .sc-dust i:nth-child(n+4) { display: none; }
-  .section.cine-live .srv-embers i:nth-child(n+5) { display: none; }
 }/* ==========================================================================
    9. GOBERNOR DE CALIDAD
    data-quality lo escribe el boot del <head> (y perf.js si mide caidas).

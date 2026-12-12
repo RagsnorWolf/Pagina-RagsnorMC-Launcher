@@ -1,0 +1,66 @@
+# RagsMc Launcher
+
+> Launcher independiente de Minecraft para Windows 10 y 11. Gratis, sin registro y sin telemetria. Gestiona versiones, mods y ajustes en una sola ventana.
+
+RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz, @RagsnorWolf) y mantenido junto a su comunidad. No esta afiliado a Mojang Studios ni a Microsoft. Minecraft es una marca de Mojang Synergies AB.
+
+## Datos verificables
+
+- Version actual: 1.0.4
+- Fecha de publicacion: 22 de octubre de 2026
+- Instalador: RagsMC_Launcher_Setup_v1.0.4.exe (11.0 MB, 64-bit)
+- SHA-256: BA1147665E79190B4470954A839BE95BE9F35D8BBC715012DE62169DB0C4122A
+- Precio: 0 USD (sin suscripciones ni funciones de pago)
+- Sistemas operativos: Windows 10 y Windows 11 de 64 bits
+- Requisitos minimos: Java 21 (x64), 4 GB de RAM (8 GB recomendado), 300 MB de disco, OpenGL 3.2
+- Version de Minecraft recomendada: 1.21.1
+- Loaders soportados: Forge, Fabric, NeoForge y Quilt
+- Idiomas de la interfaz del sitio: espanol e ingles
+- Telemetria: ninguna. El sitio no usa cookies ni analitica.
+
+## Que incluye
+
+- Gestor de mods integrado, sin salir del launcher
+- Instalaciones de Forge, Fabric, NeoForge y Quilt
+- Todas las versiones de Minecraft ordenadas en un solo lugar
+- Arranque directo del juego y consola de logs en tiempo real
+- Actualizaciones automaticas y gratuitas
+- Personalizacion visual del launcher
+
+## Paginas
+
+- [Inicio](https://ragslaunchermc.dpdns.org/): presentacion, capturas, descarga, requisitos y preguntas frecuentes.
+- [Falsos positivos](https://ragslaunchermc.dpdns.org/falsos-positivos.html): que hacer si Windows o un antivirus marcan el instalador, como verificar el SHA-256 y como reportarlo.
+- [Aviso legal](https://ragslaunchermc.dpdns.org/aviso-legal.html): titularidad, marcas de terceros, garantias y responsabilidad.
+- [Privacidad](https://ragslaunchermc.dpdns.org/privacidad.html): que datos usa el sitio y el launcher.
+- [Cookies](https://ragslaunchermc.dpdns.org/cookies.html): por que este sitio no usa cookies.
+
+## Preguntas frecuentes
+
+### ¿Qué es RagsMc Launcher?
+
+Un launcher independiente de Minecraft, pensado para centralizar versiones, mods y ajustes en una interfaz rápida y clara. No está afiliado a Mojang ni a Microsoft.
+
+### ¿Es gratis?
+
+Sí. El launcher es gratuito y no tiene suscripciones ni funciones bloqueadas por pago. Las actualizaciones también son gratis.
+
+### ¿Qué versiones y loaders soporta?
+
+La versión recomendada es Minecraft 1.21.1 con Forge. El launcher también contempla Fabric, NeoForge y Quilt en sus instalaciones.
+
+### ¿Necesito una cuenta de Microsoft?
+
+RagsMc no gestiona cuentas. Para jugar necesitás una cuenta de Minecraft Java Edition.
+
+### Windows lo marca como virus. ¿Es normal?
+
+Es un falso positivo habitual en instaladores indie sin firma comercial. Verificá el SHA-256 publicado en la página antes de ejecutarlo.
+
+### ¿Va a estar para Linux o macOS?
+
+Está en el roadmap como fase v1.2. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.
+
+## Como citar
+
+RagsMc Launcher (1.0.4). Proyecto independiente de Gonzalo Diaz. https://ragslaunchermc.dpdns.org/

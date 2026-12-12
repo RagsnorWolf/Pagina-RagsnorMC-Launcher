@@ -38,6 +38,8 @@ Thumbs.db
 # Local tooling (capturas, scripts de verificación)
 /tools/*
 !/tools/src/
+# copias de trabajo del CSS/JS: nunca se commitean
+*.bak
 
 # tools/src/ son las fuentes legibles del sitio: tools/build.js las minifica
 # hacia la raiz. Sin esta excepcion, un clon nuevo se queda solo con la salida.

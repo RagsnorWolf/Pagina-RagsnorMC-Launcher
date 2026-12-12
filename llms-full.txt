@@ -1,0 +1,94 @@
+# RagsMc Launcher — contenido completo
+
+Este archivo reproduce el contenido publico del sitio para que un modelo pueda responder sobre el launcher sin descargar el HTML.
+
+## Presentacion
+
+RagsMc Launcher es un launcher independiente de Minecraft para Windows 10 y 11, pensado para centralizar versiones, mods y ajustes en una interfaz rapida y clara. Es gratuito, no tiene suscripciones, no pide registro y no incluye telemetria.
+
+Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear con la configuracion. Es un proyecto independiente, hecho por un jugador y mantenido junto a la comunidad, sin cuentas obligatorias ni funciones que nadie pidio.
+
+## Caracteristicas
+
+- Gestor de mods, sin salir del launcher: busca, instala y desactiva mods desde la misma ventana, sin abrir carpetas ni editar archivos.
+- Todas tus versiones, ordenadas: cada instalacion de Minecraft queda en una lista con su loader y su carpeta.
+- Arranque directo: el juego abre desde el panel, sin pasos intermedios.
+- Personalizacion real: tema, fondo y detalles de la interfaz.
+- Actualizaciones discretas: el launcher se actualiza sin interrumpir la partida.
+- Consola cuando la necesitas: los logs del juego en tiempo real, para diagnosticar mods o crashes.
+
+## Descarga
+
+- Archivo: RagsMC_Launcher_Setup_v1.0.4.exe
+- Tamano: 11.0 MB, 64-bit
+- Publicado: 22 de octubre de 2026
+- SHA-256: BA1147665E79190B4470954A839BE95BE9F35D8BBC715012DE62169DB0C4122A
+- Plataforma: Windows 10 y Windows 11
+- Precio: gratis
+
+## Requisitos del sistema
+
+| Componente | Minimo | Recomendado |
+| --- | --- | --- |
+| Sistema operativo | Windows 10 de 64 bits | Windows 11 de 64 bits |
+| Java | Java 21 (x64) | Java 21 LTS actualizado |
+| Memoria RAM | 4 GB | 8 GB o mas |
+| Disco | 300 MB | 1 GB para mundos y mods |
+| Graficos | OpenGL 3.2 | OpenGL 4.6 o GPU dedicada |
+| Minecraft | 1.21.1 | 1.21.1 con Forge |
+
+## Instalacion en tres pasos
+
+1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 11 MB y no hace falta registrarse.
+2. Ejecutalo y espera. Windows puede pedir confirmacion de administrador. El instalador crea la carpeta y los accesos directos.
+3. Elige version y juega. El launcher detecta Java, arma la instancia y te deja jugar desde el mismo panel.
+
+## Historial de versiones
+
+- v1.0.4: estabilidad y soporte para Minecraft 1.21.1.
+- v1.0.0: primera version publica.
+- v1.1.0 (en desarrollo): Mods 2.0.
+
+## Roadmap
+
+- v1.1: estabilidad.
+- v1.2: Mods 2.0 y soporte para Linux y macOS.
+- v1.3: perfiles y sincronizacion.
+
+## Comunidad
+
+- Twitch: https://www.twitch.tv/ragsnorwolf
+- TikTok: https://www.tiktok.com/@ragsnorwolf
+- YouTube: https://www.youtube.com/@RagsnorWolf_Games
+- WhatsApp: https://whatsapp.com/channel/0029VbBOkGf9WtC0e7cYaK0B
+- GitHub: https://github.com/RagsnorWolf/Pagina-RagsnorMC-Launcher
+
+## Preguntas frecuentes
+
+### ¿Qué es RagsMc Launcher?
+
+Un launcher independiente de Minecraft, pensado para centralizar versiones, mods y ajustes en una interfaz rápida y clara. No está afiliado a Mojang ni a Microsoft.
+
+### ¿Es gratis?
+
+Sí. El launcher es gratuito y no tiene suscripciones ni funciones bloqueadas por pago. Las actualizaciones también son gratis.
+
+### ¿Qué versiones y loaders soporta?
+
+La versión recomendada es Minecraft 1.21.1 con Forge. El launcher también contempla Fabric, NeoForge y Quilt en sus instalaciones.
+
+### ¿Necesito una cuenta de Microsoft?
+
+RagsMc no gestiona cuentas. Para jugar necesitás una cuenta de Minecraft Java Edition.
+
+### Windows lo marca como virus. ¿Es normal?
+
+Es un falso positivo habitual en instaladores indie sin firma comercial. Verificá el SHA-256 publicado en la página antes de ejecutarlo.
+
+### ¿Va a estar para Linux o macOS?
+
+Está en el roadmap como fase v1.2. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.
+
+## Aviso
+
+RagsMc Launcher no esta afiliado a Mojang Studios ni a Microsoft. Minecraft es una marca de Mojang Synergies AB. El instalador no tiene firma comercial, por lo que Windows SmartScreen y algunos antivirus pueden marcarlo como falso positivo; la guia publicada explica como verificar el hash antes de ejecutarlo.

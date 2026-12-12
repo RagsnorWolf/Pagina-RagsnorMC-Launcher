@@ -3541,16 +3541,18 @@ html.cinema .hero-letterbox { display: block; }
 .cue-line i {
   position: absolute;
   left: 0;
-  top: -45%;
+  top: 0;
   width: 100%;
   height: 40%;
   background: var(--accent);
   animation: cue-drop 2.3s cubic-bezier(0.55, 0, 0.2, 1) infinite;
 }
+/* misma cuenta que el barrido del launcher: la gota mide 40% de una linea de
+   48 px, asi que -45% -> 108% del riel es -112.5% -> 270% de su propio alto. */
 @keyframes cue-drop {
-  0%        { top: -45%; opacity: 0; }
+  0%        { transform: translate3d(0, -112.5%, 0); opacity: 0; }
   18%       { opacity: 1; }
-  70%, 100% { top: 108%; opacity: 0; }
+  70%, 100% { transform: translate3d(0, 270%, 0); opacity: 0; }
 }
 [data-theme="light"] .hero-scroll-cue { color: rgba(18, 28, 14, 0.5); }
 [data-theme="light"] .cue-line { background: linear-gradient(180deg, rgba(20, 30, 16, 0.02), rgba(20, 30, 16, 0.28)); }
@@ -3873,18 +3875,23 @@ html.cinema .hero-letterbox { display: block; }
   position: absolute;
   left: 0;
   right: 0;
-  top: -30%;
+  top: 0;
   height: 26%;
   z-index: 2;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(126, 255, 138, 0) 0%, rgba(126, 255, 138, 0.1) 55%, rgba(126, 255, 138, 0) 100%);
   animation: app-scan 7.5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
+/* El barrido mide 26% de la ventana, asi que 1% de ventana = 3.846% suyos.
+   Recorrido -30% -> 108% de la ventana = -115.38% -> 415.38% de su alto.
+   Con `top` cada frame forzaba layout sobre el elemento que contiene el LCP
+   (el culpable de 1.5 s de Style & Layout); con transform lo compone la GPU
+   y el recorrido es identico. */
 @keyframes app-scan {
-  0%   { top: -30%; opacity: 0; }
+  0%   { transform: translate3d(0, -115.38%, 0); opacity: 0; }
   12%  { opacity: 1; }
   72%  { opacity: 0.7; }
-  100% { top: 108%; opacity: 0; }
+  100% { transform: translate3d(0, 415.38%, 0); opacity: 0; }
 }
 .app-cursor {
   position: absolute;
@@ -3960,27 +3967,14 @@ html.cinema .hero-letterbox { display: block; }
   .hero-shader { opacity: 0.55; }
 }
 
-@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: reduce) {
   .hero-render { animation: none; }
   .app-scan, .app-cursor, .hero-render-wrap::after { display: none; }
-}/* ============================================================
-   21. Nada quieto: las tomas del sitio se mueven
-   El hero ya es render 3D animado. Las tomas de seccion
-   acompanan con deriva lenta y barrido{
-  animation: srv-drift 34s ease-in-out infinite alternate;
-  will-change: transform;
-}
-@keyframes srv-drift {
-  0%   { transform: scale(1.06) translate3d(-1.6%, 1.2%, 0); }
-  50%  { transform: scale(1.12) translate3d(1.4%, -0.8%, 0); }
-  100% { transform: scale(1.07) translate3d(2.2%, 1.6%, 0); }
-}
-@keyframes srv-glow {
-  from { opacity: 0.45; transform: translate3d(-1%, 0, 0); }
-  to   { opacity: 0.95; transform: translate3d(1.5%, -1%, 0); }
 }
 
-/* la captura del launcher tambien respira cuando entra en cuadro */
+/* ============================================================
+   21. Nada quieto: la captura del launcher respira
+   ============================================================ */
 .gallery-slide[data-index="0"].is-active img {
   animation: shot-drift 16s ease-in-out infinite alternate;
 }
@@ -3988,14 +3982,8 @@ html.cinema .hero-letterbox { display: block; }
   from { transform: scale(1) translate3d(0, 0, 0); }
   to   { transform: scale(1.025) translate3d(0.8%, -0.9%, 0); }
 }
-@keyframes srv-scan {
-  0%   { top: -18%; opacity: 0; }
-  8%   { opacity: 1; }
-  86%  { opacity: 0.65; }
-  100% { top: 104%; opacity: 0; }
-}
 
-@media (prefers-reduced-motion: reduce) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: reduce) {
   .gallery-slide[data-index="0"].is-active img{ animation: none !important; }
 }
 

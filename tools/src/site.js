@@ -34,7 +34,7 @@
       "about.eyebrow": "El proyecto",
       "about.title1": "No es otro launcher.",
       "about.title2": "Es el tuyo.",
-      "about.lead": "RagsMc nació de una idea simple: jugar Minecraft debería ser rápido, claro y sin pelearte con la configuración.",
+      "about.lead": "RagsMc Launcher es un launcher independiente de Minecraft para Windows: junta versiones, mods y ajustes en una sola ventana, sin pelearte con la configuración.",
       "about.p2": "Es un proyecto independiente, hecho por un jugador y mantenido junto a la comunidad. Sin telemetría, sin cuentas obligatorias y sin funciones que no pediste.",
       "about.check1": "Versiones, mods y ajustes en un solo lugar",
       "about.check2": "Interfaz propia, sin skin de tienda",
@@ -282,7 +282,7 @@
       "about.eyebrow": "The project",
       "about.title1": "Not another launcher.",
       "about.title2": "It's yours.",
-      "about.lead": "RagsMc started from a simple idea: playing Minecraft should be fast, clear, and free of config headaches.",
+      "about.lead": "RagsMc Launcher is an independent Minecraft launcher for Windows: versions, mods and settings in one window, without fighting the config.",
       "about.p2": "It's an independent project, built by a player and maintained with the community. No telemetry, no mandatory accounts, and no features you didn't ask for.",
       "about.check1": "Versions, mods, and settings in one place",
       "about.check2": "Its own interface, not a store skin",
@@ -945,25 +945,65 @@
     });
   }
 
-  /* ---------- Scroll / navbar ---------- */
+  /* ---------- Scroll / navbar ----------
+     El resaltado del menu se resuelve con IntersectionObserver sobre una banda
+     del 10% a la altura del 30% del viewport. Antes se leia offsetTop de las
+     ocho secciones en cada scroll: eso forzaba el layout del documento entero
+     (203 ms medidos, con los estilos recien tocados por los .reveal) y metia un
+     long task de medio segundo justo en el arranque. Con IO no hay ni una
+     lectura de geometria. */
   const navLinks = $$(".desktop-nav a");
   const navSections = navLinks
     .map((link) => document.getElementById((link.getAttribute("href") || "").slice(1)))
     .filter(Boolean);
 
-  function updateActiveNav(y) {
-    if (!navSections.length) return;
-    const marker = y + window.innerHeight * 0.34;
-    let activeId = "";
-    navSections.forEach((section) => {
-      if (section.offsetTop <= marker) activeId = section.id;
-    });
+  let docMax = 0;
+  let lastMeasure = 0;
+
+  function setActiveNav(id) {
     navLinks.forEach((link) => {
-      const active = link.getAttribute("href") === "#" + activeId;
+      const active = link.getAttribute("href") === "#" + id;
       link.classList.toggle("active", active);
       if (active) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
+  }
+
+  if (navSections.length && "IntersectionObserver" in window) {
+    /* Se observan TODAS las secciones, no solo las que tienen link: el menu no
+       tiene entrada para la FAQ ni el historial, y si solo se observaran las
+       siete del menu, al llegar a esas secciones la banda quedaba vacia y el
+       resaltado se congelaba en la anterior. Al mapear seccion -> ultimo link
+       navegable, la FAQ hereda "Comunidad" igual que antes. */
+    const allSections = Array.prototype.slice.call(
+      document.querySelectorAll("main > .section[id]")
+    );
+    const navIds = new Set(navSections.map((section) => section.id));
+    const visible = new Set();
+
+    function navIdFor(sectionId) {
+      let id = "";
+      for (const section of allSections) {
+        if (navIds.has(section.id)) id = section.id;
+        if (section.id === sectionId) break;
+      }
+      return id;
+    }
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        });
+        let active = "";
+        // las secciones van en orden de documento: gana la ultima visible
+        for (const section of allSections) if (visible.has(section.id)) active = section.id;
+        if (active) setActiveNav(navIdFor(active));
+      },
+      { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+    );
+    allSections.forEach((section) => spy.observe(section));
   }
 
   let ticking = false;
@@ -972,18 +1012,26 @@
     ticking = true;
     window.requestAnimationFrame(() => {
       const y = window.scrollY || window.pageYOffset || 0;
+      const now = Date.now();
       if (header) header.classList.toggle("scrolled", y > 18);
+      /* el alto real del documento se refresca dos veces por segundo, no en
+         cada frame: content-visibility lo cambia a medida que se materializa */
+      if (now - lastMeasure > 500) {
+        docMax = document.documentElement.scrollHeight - window.innerHeight;
+        lastMeasure = now;
+      }
       if (scrollProgress) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        scrollProgress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+        scrollProgress.style.transform = "scaleX(" + (docMax > 0 ? Math.min(1, y / docMax) : 0) + ")";
       }
       if (toTop) toTop.classList.toggle("show", y > 620);
-      updateActiveNav(y);
       ticking = false;
     });
   }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    lastMeasure = 0;
+    onScroll();
+  }, { passive: true });
 
   if (toTop) {
     toTop.addEventListener("click", () => {

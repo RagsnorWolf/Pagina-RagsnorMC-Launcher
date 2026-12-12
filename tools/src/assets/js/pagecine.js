@@ -154,7 +154,7 @@
      sincronico por frame (596 layouts en 6 s de scroll). Con la posicion
      guardada, el frame solo escribe translate cuando el valor cambia. */
   var layers = Array.prototype.slice.call(
-    document.querySelectorAll(".sc-aur, .srv-fog, .footer-cine")
+    document.querySelectorAll(".sc-aur, .footer-cine")
   ).map(function (el) {
     return { el: el, depth: el.classList.contains("sc-video") ? -46 : 26, top: 0, h: 0, last: 1e9 };
   });
