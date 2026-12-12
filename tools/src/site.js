@@ -611,9 +611,14 @@
   const slideCount = slides.length;
 
   if (gallery && galleryThumbs && slideCount) {
-    slides.forEach((slide, i) => {
-      slide.id = "gallery-panel-" + i;
-      slide.setAttribute("role", "tabpanel");
+    /* Los thumbs viven en una seccion que esta a cuatro pantallas de scroll.
+       Construirlos en el arranque metia 4 botones + 4 imagenes al primer long
+       task de site.js; se construyen en tiempo libre, cuando nadie puede
+       haber llegado todavia a la galeria. */
+    const buildThumbs = () => {
+      slides.forEach((slide, i) => {
+        slide.id = "gallery-panel-" + i;
+        slide.setAttribute("role", "tabpanel");
       slide.setAttribute("aria-roledescription", "slide");
       const img = slide.querySelector("img");
       const button = document.createElement("button");
@@ -635,8 +640,15 @@
         button.focus();
       });
       galleryThumbs.appendChild(button);
-      thumbs.push(button);
-    });
+        thumbs.push(button);
+      });
+      galleryAria();
+    };
+    if (window.requestIdleCallback) {
+      window.requestIdleCallback(buildThumbs, { timeout: 1400 });
+    } else {
+      window.setTimeout(buildThumbs, 80);
+    }
 
     const startTimer = () => {
       window.clearInterval(galleryTimer);
@@ -1153,7 +1165,14 @@
 
   applyTheme(initialTheme, false);
   applyLang(lang, false);
-  initReveals();
+  /* Las 53 apariciones estan todas debajo del pliegue (la primera recien en la
+     seccion 02). Programarlas en tiempo libre saca su estilo y layout del
+     primer long task sin cambiar nada de lo que se ve al entrar. */
+  if (window.requestIdleCallback) {
+    window.requestIdleCallback(initReveals, { timeout: 1500 });
+  } else {
+    window.setTimeout(initReveals, 90);
+  }
   runLoader();
   onScroll();
 })();
