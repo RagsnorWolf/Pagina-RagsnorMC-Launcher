@@ -6,24 +6,29 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 
 ## Datos verificables
 
-- Version actual: 1.0.4
-- Fecha de publicacion: 22 de octubre de 2026
-- Instalador: RagsMC_Launcher_Setup_v1.0.4.exe (11.0 MB, 64-bit)
-- SHA-256: BA1147665E79190B4470954A839BE95BE9F35D8BBC715012DE62169DB0C4122A
+- Version actual: 3.2.0
+- Fecha de publicacion: 12 de diciembre de 2026
+- Instalador: RagsMC_Launcher_Setup_v3.2.0.exe (27.3 MB, 64-bit)
+- SHA-256 del instalador: F62CD2AE704EE220D2BDAB2C796A14C428DF1075E396F555D5996B0E4182FF57
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.0.zip (32.8 MB)
+- SHA-256 del ZIP: BAF69CD96BD3947FDC9A7E9B10AF8DFDB0041D916C63091FD00A41ECE3AA4C7B
 - Precio: 0 USD (sin suscripciones ni funciones de pago)
 - Sistemas operativos: Windows 10 y Windows 11 de 64 bits
-- Requisitos minimos: Java 21 (x64), 4 GB de RAM (8 GB recomendado), 300 MB de disco, OpenGL 3.2
+- Requisitos minimos: 4 GB de RAM (6 GB con mods), 300 MB de disco, OpenGL 3.2
+- Java: no es obligatorio. El launcher descarga el runtime de cada version (Java 8 para 1.16.5 o anteriores, 17 o 21 para las modernas) y verifica el SHA-256.
 - Version de Minecraft recomendada: 1.21.1
-- Loaders soportados: Forge, Fabric, NeoForge y Quilt
+- Loaders soportados: Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot y Bukkit (nueve)
+- Cuentas: premium con Microsoft (device code) y no premium en el mismo perfil, sin reiniciar
 - Idiomas de la interfaz del sitio: espanol e ingles
 - Telemetria: ninguna. El sitio no usa cookies ni analitica.
 
 ## Que incluye
 
-- Gestor de mods integrado, sin salir del launcher
-- Instalaciones de Forge, Fabric, NeoForge y Quilt
+- Mods de CurseForge y Modrinth desde el launcher, sin abrir carpetas
+- Nueve loaders en la misma instalacion
+- Multijugador con skins propias: authlib-injector 1.2.8 y servidor de skins local
 - Todas las versiones de Minecraft ordenadas en un solo lugar
-- Arranque directo del juego y consola de logs en tiempo real
+- Descarga de Java con reintentos, reanudacion por bytes y verificacion SHA-256
 - Actualizaciones automaticas y gratuitas
 - Personalizacion visual del launcher
 
@@ -47,11 +52,11 @@ Sí. El launcher es gratuito y no tiene suscripciones ni funciones bloqueadas po
 
 ### ¿Qué versiones y loaders soporta?
 
-La versión recomendada es Minecraft 1.21.1 con Forge. El launcher también contempla Fabric, NeoForge y Quilt en sus instalaciones.
+La versión recomendada es Minecraft 1.21.1 con Forge. El launcher trae nueve loaders: Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot y Bukkit.
 
 ### ¿Necesito una cuenta de Microsoft?
 
-RagsMc no gestiona cuentas. Para jugar necesitás una cuenta de Minecraft Java Edition.
+Podés entrar con una cuenta de Microsoft (device code) o jugar con una cuenta no premium. Las dos conviven en el mismo perfil y cambiás entre ellas sin reiniciar el launcher.
 
 ### Windows lo marca como virus. ¿Es normal?
 
@@ -59,8 +64,8 @@ Es un falso positivo habitual en instaladores indie sin firma comercial. Verific
 
 ### ¿Va a estar para Linux o macOS?
 
-Está en el roadmap como fase v1.2. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.
+Está en el roadmap como fase v3.4. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.
 
 ## Como citar
 
-RagsMc Launcher (1.0.4). Proyecto independiente de Gonzalo Diaz. https://ragslaunchermc.dpdns.org/
+RagsMc Launcher (3.2.0). Proyecto independiente de Gonzalo Diaz. https://ragslaunchermc.dpdns.org/

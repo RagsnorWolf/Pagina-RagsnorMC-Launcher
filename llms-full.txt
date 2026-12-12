@@ -10,19 +10,23 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Caracteristicas
 
-- Gestor de mods, sin salir del launcher: busca, instala y desactiva mods desde la misma ventana, sin abrir carpetas ni editar archivos.
+- Mods por CurseForge y Modrinth: busca, instala y desactiva mods desde la misma ventana, sin abrir carpetas ni editar archivos.
+- Nueve cargadores: Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot y Bukkit en la misma instalacion.
+- Multijugador con skins: authlib-injector 1.2.8 y un servidor de skins local, para que la skin elegida se vea al entrar con cuenta no premium.
+- Cuentas premium y no premium en el mismo perfil, con cambio entre ambas sin reiniciar el launcher.
+- Java automatico: descarga de Temurin con reintentos, reanudacion por bytes y verificacion SHA-256 (Java 8 para 1.16.5 o anteriores, 17 o 21 para las modernas).
 - Todas tus versiones, ordenadas: cada instalacion de Minecraft queda en una lista con su loader y su carpeta.
-- Arranque directo: el juego abre desde el panel, sin pasos intermedios.
-- Personalizacion real: tema, fondo y detalles de la interfaz.
-- Actualizaciones discretas: el launcher se actualiza sin interrumpir la partida.
+- Ventana de instalacion con paquetes, MB/s, ETA y minimizado propio.
 - Consola cuando la necesitas: los logs del juego en tiempo real, para diagnosticar mods o crashes.
 
 ## Descarga
 
-- Archivo: RagsMC_Launcher_Setup_v1.0.4.exe
-- Tamano: 11.0 MB, 64-bit
-- Publicado: 22 de octubre de 2026
-- SHA-256: BA1147665E79190B4470954A839BE95BE9F35D8BBC715012DE62169DB0C4122A
+- Archivo: RagsMC_Launcher_Setup_v3.2.0.exe
+- Tamano: 27.3 MB, 64-bit
+- Publicado: 12 de diciembre de 2026
+- SHA-256: F62CD2AE704EE220D2BDAB2C796A14C428DF1075E396F555D5996B0E4182FF57
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.0.zip (32.8 MB)
+- SHA-256 del ZIP: BAF69CD96BD3947FDC9A7E9B10AF8DFDB0041D916C63091FD00A41ECE3AA4C7B
 - Plataforma: Windows 10 y Windows 11
 - Precio: gratis
 
@@ -31,29 +35,30 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 | Componente | Minimo | Recomendado |
 | --- | --- | --- |
 | Sistema operativo | Windows 10 de 64 bits | Windows 11 de 64 bits |
-| Java | Java 21 (x64) | Java 21 LTS actualizado |
-| Memoria RAM | 4 GB | 8 GB o mas |
+| Java | No obligatorio: lo descarga el launcher | Java 21 LTS incluido por el launcher |
+| Memoria RAM | 4 GB | 6 GB o mas con mods |
 | Disco | 300 MB | 1 GB para mundos y mods |
 | Graficos | OpenGL 3.2 | OpenGL 4.6 o GPU dedicada |
 | Minecraft | 1.21.1 | 1.21.1 con Forge |
 
 ## Instalacion en tres pasos
 
-1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 11 MB y no hace falta registrarse.
-2. Ejecutalo y espera. Windows puede pedir confirmacion de administrador. El instalador crea la carpeta y los accesos directos.
-3. Elige version y juega. El launcher detecta Java, arma la instancia y te deja jugar desde el mismo panel.
+1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 27.3 MB y no hace falta registrarse.
+2. Ejecutalo y espera. Se instala por usuario en tu carpeta local, sin pedir permisos de administrador, y crea los accesos directos.
+3. Elige version y juega. El launcher descarga el Java que necesita, arma la instancia y te deja jugar desde el mismo panel.
 
 ## Historial de versiones
 
+- v3.2.0: multijugador con skins, cuentas premium y no premium en el mismo perfil, Java automatico con verificacion SHA-256, los nueve loaders y mods de CurseForge y Modrinth.
 - v1.0.4: estabilidad y soporte para Minecraft 1.21.1.
 - v1.0.0: primera version publica.
-- v1.1.0 (en desarrollo): Mods 2.0.
+- v3.3 (en desarrollo): Mods 2.0.
 
 ## Roadmap
 
-- v1.1: estabilidad.
-- v1.2: Mods 2.0 y soporte para Linux y macOS.
-- v1.3: perfiles y sincronizacion.
+- v3.3: Mods 2.0.
+- v3.4: soporte para Linux y macOS.
+- v4.0: perfiles y sincronizacion.
 
 ## Comunidad
 
@@ -75,11 +80,11 @@ Sí. El launcher es gratuito y no tiene suscripciones ni funciones bloqueadas po
 
 ### ¿Qué versiones y loaders soporta?
 
-La versión recomendada es Minecraft 1.21.1 con Forge. El launcher también contempla Fabric, NeoForge y Quilt en sus instalaciones.
+La versión recomendada es Minecraft 1.21.1 con Forge. El launcher trae nueve loaders: Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot y Bukkit.
 
 ### ¿Necesito una cuenta de Microsoft?
 
-RagsMc no gestiona cuentas. Para jugar necesitás una cuenta de Minecraft Java Edition.
+Podés entrar con una cuenta de Microsoft (device code) o jugar con una cuenta no premium. Las dos conviven en el mismo perfil y cambiás entre ellas sin reiniciar el launcher.
 
 ### Windows lo marca como virus. ¿Es normal?
 
@@ -87,7 +92,7 @@ Es un falso positivo habitual en instaladores indie sin firma comercial. Verific
 
 ### ¿Va a estar para Linux o macOS?
 
-Está en el roadmap como fase v1.2. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.
+Está en el roadmap como fase v3.4. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.
 
 ## Aviso
 
