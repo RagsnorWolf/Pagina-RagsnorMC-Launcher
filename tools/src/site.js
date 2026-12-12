@@ -3,8 +3,8 @@
 
   const I18N = {
     es: {
-      "meta.title": "RagsMc Launcher — Minecraft sin fricción",
-      "meta.desc": "RagsMc Launcher es un launcher independiente de Minecraft: rápido, simple y con identidad propia. Gestor de mods, múltiples versiones, instalación en un clic. Gratis para Windows 10/11.",
+      "meta.title": "RagsMc Launcher — Launcher de Minecraft para Windows 10/11",
+      "meta.desc": "Launcher independiente de Minecraft para Windows 10/11. Gestor de mods, Forge, Fabric y NeoForge, instalación en un clic. Gratis y sin registro.",
       "loader.text": "Generando mundo",
 
       "nav.project": "Proyecto",
@@ -251,8 +251,8 @@
     },
 
     en: {
-      "meta.title": "RagsMc Launcher — Minecraft without the friction",
-      "meta.desc": "RagsMc Launcher is an independent Minecraft launcher: fast, simple, and with an identity of its own. Mod manager, multiple versions, one-click install. Free for Windows 10/11.",
+      "meta.title": "RagsMc Launcher — Minecraft launcher for Windows 10/11",
+      "meta.desc": "Independent Minecraft launcher for Windows 10/11. Mod manager, Forge, Fabric and NeoForge, one-click install. Free, no sign-up.",
       "loader.text": "Generating world",
 
       "nav.project": "Project",
@@ -553,7 +553,10 @@
     return theme === "light" ? t("theme.toDark") : t("theme.toLight");
   }
   function applyTheme(theme, persist) {
-    root.setAttribute("data-theme", theme);
+    /* El boot del <head> ya dejo el tema guardado en <html data-theme>. Volver a
+       escribir el mismo valor no cambia nada visible pero si puede invalidar
+       estilos: se escribe solo cuando cambia de verdad. */
+    if (root.getAttribute("data-theme") !== theme) root.setAttribute("data-theme", theme);
     if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0F14");
     if (themeToggle) {
       themeToggle.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
@@ -762,9 +765,20 @@
       if (copy) thumb.setAttribute("aria-label", copy.t);
     });
   };
+  /* Los thumbs y los controles se crean en JS antes de que exista idioma
+     aplicado: sus aria-label no pueden depender de applyLang, que en el arranque
+     ya no reescribe nada. */
+  galleryAria();
 
   function applyLang(next, announce) {
-    lang = next === "en" ? "en" : "es";
+    const target = next === "en" ? "en" : "es";
+    /* Arranque sin cambio de idioma: el HTML ya viene escrito en ese idioma y el
+       boot movio <html lang>. Reescribir los ~100 nodos [data-i18n] con el mismo
+       texto destruye y recrea cada nodo de texto, e invalida estilos y layout de
+       todo el documento justo cuando termina el loader (96 ms de long task
+       medidos en site.js). Sin cambio real no se toca nada. */
+    if (!announce && target === lang && root.getAttribute("lang") === target) return;
+    lang = target;
     const dict = I18N[lang];
     root.setAttribute("lang", lang);
     root.setAttribute("data-lang", lang);
