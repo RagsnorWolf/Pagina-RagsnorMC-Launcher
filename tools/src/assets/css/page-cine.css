@@ -37,9 +37,7 @@
 .fx-grade {
   mix-blend-mode: normal;
   opacity: 0.55;
-}
-
-/* ==========================================================================
+}/* ==========================================================================
    1b. BLUR — el asesino silencioso
    Cada elemento con backdrop-filter obliga al compositor a leer el fondo y
    desenfocarlo otra vez en cada frame de scroll, aunque el elemento no se
@@ -50,12 +48,11 @@
 .btn-ghost,
 .hero-badge,
 .float-card,
-.server-visual-card,
 .gallery-arrow,
 .toast,
 .to-top,
 .doc-header,
-.hero-detail {
+.hero-detail{
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -65,22 +62,11 @@
 [data-theme="light"] .btn-ghost,
 [data-theme="light"] .hero-badge { background: rgba(252, 250, 244, 0.88); }
 .float-card { background: rgba(17, 24, 39, 0.94); }
-.server-visual-card,
-.gallery-arrow { background: rgba(11, 15, 20, 0.8); }
+.gallery-arrow{ background: rgba(11, 15, 20, 0.8); }
 .to-top { background: rgba(14, 22, 16, 0.94); }
 [data-theme="light"] .to-top { background: rgba(248, 246, 240, 0.95); }
 .hero-detail { background: rgba(8, 12, 17, 0.78); }
 [data-theme="light"] .hero-detail { background: rgba(252, 250, 244, 0.88); }
-
-/* filter: blur() sobre un elemento que ademas se anima = repintar el area
-   entera en cada frame. El haz se resuelve con el degradado solo. */
-.srv-beams i {
-  filter: none;
-  background: linear-gradient(180deg,
-    rgba(255, 232, 186, 0.26) 0%,
-    rgba(255, 206, 132, 0.1) 44%,
-    rgba(255, 200, 120, 0) 100%);
-}
 
 /* el reveal entraba desenfocando toda la tarjeta: blur animado por elemento.
    Opacidad + desplazamiento hace el mismo trabajo y cuesta una decima parte. */
@@ -374,76 +360,17 @@
   0%, 74%, 100% { transform: translateY(0); }
   80%           { transform: translateY(3px); }
   86%           { transform: translateY(0); }
-}
-
-/* ==========================================================================
-   6. SERVIDOR — la toma respira, ahora con niebla, haces y brasas
-   ========================================================================== */
-
-.server-visual { isolation: isolate; }
-.server-visual-shade { z-index: 1; }
-.server-visual-card { z-index: 4; }
-
-.srv-fog {
-  position: absolute;
-  inset: -18% -30%;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(46% 40% at 24% 72%, rgba(255, 206, 150, 0.1), transparent 70%),
-    radial-gradient(40% 34% at 74% 58%, rgba(255, 160, 80, 0.075), transparent 72%);
-  opacity: 0.62;
-}
-.section.cine-live .srv-fog { animation: srv-fog-move 22s ease-in-out infinite alternate; }
+}/* ==========================================================================
+   6. SERVIDOR — la toma respira, ahora con niebla{ isolation: isolate; }
 @keyframes srv-fog-move {
   from { transform: translate3d(-3%, 1.4%, 0) scale(1); }
   to   { transform: translate3d(3.4%, -2%, 0) scale(1.12); }
 }
-
-.srv-beams { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.srv-beams i {
-  position: absolute;
-  top: -40%;
-  left: 42%;
-  width: 16%;
-  height: 190%;
-  opacity: 0;
-  transform: rotate(16deg);
-  background: linear-gradient(180deg,
-    rgba(255, 226, 170, 0.34) 0%,
-    rgba(255, 200, 120, 0.12) 46%,
-    rgba(255, 200, 120, 0) 100%);
-  filter: blur(7px);
-}
-.section.cine-live .srv-beams i { animation: srv-beam 13s ease-in-out infinite; }
-.srv-beams i:nth-child(2) { left: 56%; width: 9%; animation-delay: 2.6s; }
-.srv-beams i:nth-child(3) { left: 30%; width: 7%; animation-delay: 5.4s; }
 @keyframes srv-beam {
   0%, 100% { opacity: 0; transform: rotate(16deg) translate3d(-10%, 0, 0); }
   22%      { opacity: 0.85; }
   60%      { opacity: 0.25; transform: rotate(16deg) translate3d(14%, 0, 0); }
 }
-
-.srv-embers { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
-.srv-embers i {
-  position: absolute;
-  bottom: -10px;
-  left: var(--x, 50%);
-  width: 2.5px;
-  height: 2.5px;
-  border-radius: 50%;
-  background: rgba(255, 214, 152, 0.95);
-  opacity: 0;
-}
-.section.cine-live .srv-embers i { animation: srv-ember var(--dur, 9s) linear infinite; animation-delay: var(--del, 0s); }
-.srv-embers i:nth-child(1) { --x: 14%; --dur: 8.4s; --del: 0s; }
-.srv-embers i:nth-child(2) { --x: 27%; --dur: 11.2s; --del: 1.6s; }
-.srv-embers i:nth-child(3) { --x: 38%; --dur: 9.6s; --del: 3.1s; }
-.srv-embers i:nth-child(4) { --x: 49%; --dur: 12.4s; --del: 0.8s; }
-.srv-embers i:nth-child(5) { --x: 61%; --dur: 10.1s; --del: 4.4s; }
-.srv-embers i:nth-child(6) { --x: 72%; --dur: 8.8s; --del: 2.3s; }
-.srv-embers i:nth-child(7) { --x: 84%; --dur: 13.2s; --del: 5.6s; }
-.srv-embers i:nth-child(8) { --x: 93%; --dur: 9.2s; --del: 6.8s; }
 @keyframes srv-ember {
   0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
   14%  { opacity: 0.95; }
@@ -911,9 +838,7 @@ main > .section:not(.hero):not(#proyecto) {
   .sec-video { display: none; }
   .sc-dust i:nth-child(n+4) { display: none; }
   .section.cine-live .srv-embers i:nth-child(n+5) { display: none; }
-}
-
-/* ==========================================================================
+}/* ==========================================================================
    9. GOBERNOR DE CALIDAD
    data-quality lo escribe el boot del <head> (y perf.js si mide caidas).
    Todo lo que no sea imprescindible para leer la pagina se apaga aca.
@@ -927,14 +852,11 @@ main > .section:not(.hero):not(#proyecto) {
 [data-quality="mid"] .hero-beams,
 [data-quality="mid"] .hero-grid-lines,
 [data-quality="mid"] .hero-clouds,
-[data-quality="mid"] .srv-embers,
 [data-quality="mid"] #heroIsland,
-[data-quality="mid"] .hero-detail {
+[data-quality="mid"] .hero-detail{
   display: none !important;
-}
-[data-quality="mid"] .sc-aur,
-[data-quality="mid"] .srv-fog,
-[data-quality="mid"] .footer-cine {
+}[data-quality="mid"] .sc-aur,
+[data-quality="mid"] .footer-cine{
   animation: none !important;
 }
 [data-quality="mid"] .hero-embers i:nth-child(n+4) { display: none; }
@@ -947,9 +869,7 @@ main > .section:not(.hero):not(#proyecto) {
 
 /* Nada de .sec-cine en movil: sin videos de seccion, la aurora y las vigas
    son solo gradientes caros de componer */
-[data-quality="mid"] .sec-cine { display: none !important; }
-
-/* --- lite: ahorro de datos, equipo de 2 nucleos o menos --- */
+[data-quality="mid"] .sec-cine { display: none !important; }/* --- lite: ahorro de datos, equipo de 2 nucleos o menos --- */
 [data-quality="lite"] .hero-motes,
 [data-quality="lite"] .hero-embers,
 [data-quality="lite"] .hero-beams,
@@ -960,27 +880,20 @@ main > .section:not(.hero):not(#proyecto) {
 [data-quality="lite"] #heroIsland,
 [data-quality="lite"] .sec-cine,
 [data-quality="lite"] .sc-aur,
-[data-quality="lite"] .srv-fog,
-[data-quality="lite"] .srv-embers,
 [data-quality="lite"] .footer-cine,
 [data-quality="lite"] .gallery-bar,
-[data-quality="lite"] .sc-dust {
+[data-quality="lite"] .sc-dust{
   display: none !important;
 }
-[data-quality="lite"] .hero-bg-dh { display: block !important; }
-
-/* --- movimiento reducido: sin animaciones infinitas --- */
+[data-quality="lite"] .hero-bg-dh { display: block !important; }/* --- movimiento reducido: sin animaciones infinitas --- */
 [data-motion="off"] .hero-motes,
 [data-motion="off"] .hero-embers,
 [data-motion="off"] .hero-beams,
 [data-motion="off"] .hero-clouds,
-[data-motion="off"] .sc-dust,
-[data-motion="off"] .srv-embers {
+[data-motion="off"] .sc-dust{
   display: none !important;
-}
-[data-motion="off"] .sc-aur,
-[data-motion="off"] .srv-fog,
-[data-motion="off"] .footer-cine {
+}[data-motion="off"] .sc-aur,
+[data-motion="off"] .footer-cine{
   animation: none !important;
 }
 
