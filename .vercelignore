@@ -5,6 +5,13 @@ README.txt
 # Dependencias y herramientas locales de verificación
 node_modules/
 tools/
+package.json
+package-lock.json
+.env.example
+.gitignore
+.vercelignore
+capturas/
+_lab/
 
 # Fuente 3D (se versiona, no se publica)
 assets-3d/

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historial de versiones | RagsMc Launcher</title>
+<meta name="description" content="Todas las versiones publicadas de RagsMc Launcher: 3.2.1, 3.2.0 y 1.0.4. Novedades, fecha, descargas y hashes SHA-256.">
+<meta name="theme-color" content="#0B0F14">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Gonzalo Díaz (RagsnorWolf)">
+<link rel="canonical" href="https://ragslaunchermc.dpdns.org/changelog.html">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("ragsmc-theme");
+    var theme = t === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    /* La barra del navegador tiene que nacer del mismo color que el fondo. */
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0F14");
+  } catch (e) {}
+})();
+</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RagsMc Launcher">
+<meta property="og:title" content="Historial de versiones | RagsMc Launcher">
+<meta property="og:description" content="Novedades de cada version de RagsMc Launcher, con fecha, descarga y hash.">
+<meta property="og:url" content="https://ragslaunchermc.dpdns.org/changelog.html">
+<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Historial de versiones de RagsMc Launcher">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Historial de versiones | RagsMc Launcher">
+<meta name="twitter:description" content="Novedades de cada version de RagsMc Launcher, con fecha, descarga y hash.">
+<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
+<meta name="twitter:image:alt" content="Historial de versiones de RagsMc Launcher">
+<link rel="icon" type="image/svg+xml" href="./assets/logo/wolf.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preload" href="./assets/fonts/inter-100900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* generado por tools/fetch-fonts.py — no editar a mano */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:optional;src:url('./assets/fonts/inter-100900.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:optional;src:url('./assets/fonts/jbmono-100800.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:400;font-display:optional;src:url('./assets/fonts/silk-400.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:700;font-display:optional;src:url('./assets/fonts/silk-700.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:500;font-display:optional;src:url('./assets/fonts/clash-500.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:600;font-display:optional;src:url('./assets/fonts/clash-600.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:700;font-display:optional;src:url('./assets/fonts/clash-700.woff2') format('woff2')}
+</style>
+<link rel="stylesheet" href="./site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ragslaunchermc.dpdns.org/changelog.html#page","url":"https://ragslaunchermc.dpdns.org/changelog.html","name":"Historial de versiones de RagsMc Launcher","description":"Todas las versiones publicadas, con fecha, novedades, descarga y hash SHA-256.","inLanguage":"es","dateModified":"2026-12-12","isPartOf":{"@id":"https://ragslaunchermc.dpdns.org/#website"},"publisher":{"@id":"https://ragslaunchermc.dpdns.org/#organization"},"about":{"@id":"https://ragslaunchermc.dpdns.org/#app"},"author":{"@type":"Person","name":"Gonzalo Díaz","alternateName":"RagsnorWolf"}},{"@type":"BreadcrumbList","@id":"https://ragslaunchermc.dpdns.org/changelog.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ragslaunchermc.dpdns.org/"},{"@type":"ListItem","position":2,"name":"Historial de versiones","item":"https://ragslaunchermc.dpdns.org/changelog.html"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="page-bg doc-bg" aria-hidden="true">
+  <div class="page-glow page-glow-a"></div>
+  <div class="page-glow page-glow-b"></div>
+  <div class="page-noise"></div>
+</div>
+
+<header class="doc-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="RagsMc Launcher — Inicio">
+      <img src="./assets/logo/wolf.svg" width="30" height="30" alt="">
+      <span class="brand-word">Rags<span>Mc</span></span>
+      <span class="brand-tag">Launcher</span>
+    </a>
+    <a class="doc-back" href="./index.html" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>Volver al inicio</span>
+    </a>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="doc-main" id="main">
+  <div class="container">
+    <div class="doc-hero">
+      <p class="eyebrow"><span class="mono">Historial</span><span>Versiones</span></p>
+      <h1>Qué cambió,<br><em>versión por versión.</em></h1>
+      <p class="lead">Todas las versiones publicadas de RagsMc Launcher y lo que viene, con fecha, notas y enlaces directos. La versión vigente es la 3.2.1; las anteriores siguen descargables con su hash SHA-256.</p>
+      <div class="doc-meta">
+        <span class="pill">Actualizado el 12 dic 2026</span>
+        <span class="pill">Versión 3.2.1</span>
+      </div>
+    </div>
+
+    <article class="doc-body doc-single">
+      <h2>Historial de versiones</h2>
+      <p>Cada release tiene su propia URL: <code>#v3-2-1</code>, <code>#v3-2-0</code>, <code>#v1-0-4</code>. Los binarios y sus hashes están en la <a href="./index.html#descarga">sección de descarga</a>.</p>
+      <ol class="log-list">
+<li class="log-item" id="v3-2-1">
+<div class="log-side">
+<span class="log-ver mono">v3.2.1</span>
+<span class="log-latest">Actual</span>
+</div>
+<div class="log-body">
+<h3>Interfaz completa, catálogo de mods y multicuenta</h3>
+<ul>
+<li><span class="log-tag is-new">Nuevo</span><span>Splash épico de 2,6 s: partículas, logos de los nueve cargadores, barra de progreso con brillo y entrada por capas.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>La ventana abre maximizada y se puede restaurar; en pantallas de 1024×768 arranca ajustada.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Centro de mods con catálogo de Modrinth y CurseForge, portada de cada mod, filtros por cargador y selector de versión.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Editor de skin sobre GPU: rotación fluida incluso sin placa dedicada, sin asignar megabytes de píxeles por frame.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Multicuenta: varias cuentas guardadas, cambio de perfil sin reiniciar y skin propia en servidores offline.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Resource packs, shaders y datapacks con miniatura real, peso y fecha; importación desde .zip o .jar.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Gestor de Java: descarga Temurin 8, 11, 17, 21 y 25, detecta lo instalado y equipa la versión por perfil.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Edición de instancias: nombre, versión de Minecraft, cargador y RAM por instancia, sin borrar y recrear.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Ventana de diagnóstico cuando falla el arranque: error crudo, causa probable, pasos de solución y últimas líneas de consola.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Ajustes completos: apariencia y escala, espacio en disco, servidores guardados, Java y acerca de con novedades.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Contenido de instancia: mods que se activan y desactivan sin borrar el JAR, resource packs, shaders, mundos con miniatura, capturas y logs.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Explorador de archivos de la instancia con migas de pan, tamaño, fecha, abrir con el programa del sistema y borrar; logs con filtros de info, avisos y errores, búsqueda y auto-scroll.</span></li>
+</ul>
+</div>
+</li>
+<li class="log-item" id="v3-2-0">
+<div class="log-side">
+<span class="log-ver mono">v3.2.0</span>
+</div>
+<div class="log-body">
+<h3>Rendimiento adaptativo, arranque y ventana</h3>
+<ul>
+<li><span class="log-tag is-new">Nuevo</span><span>Multijugador real con skins: authlib-injector 1.2.8 y servidor de skins local; la skin elegida se ve al entrar con cuenta no premium.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Cuentas premium (Microsoft, device code) y no premium en el mismo perfil, con cambio entre una y otra sin reiniciar el launcher.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Rendimiento adaptativo: detecta núcleos y RAM reales y elige entre cuatro perfiles; en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y el proceso queda en 0,16 % de CPU en reposo.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Arranque 2× más rápido y ventana que se ajusta a pantallas de 1024×768.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Descarga de Java (Temurin) con reintentos, reanudación por bytes y verificación SHA-256; ventana de instalación con paquetes, MB/s y ETA.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Los nueve cargadores (Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot, Bukkit), mods de CurseForge y Modrinth, y SkinsRestorer automático al crear servidor offline.</span></li>
+</ul>
+</div>
+</li>
+<li class="log-item" id="v1-0-4">
+<div class="log-side">
+<span class="log-ver mono">v1.0.4</span>
+</div>
+<div class="log-body">
+<h3>Estabilidad y soporte para 1.21.1</h3>
+<ul>
+<li><span class="log-tag is-fix">Fix</span><span>Arranque más rápido y menos cierres al iniciar sesión.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Soporte para Minecraft 1.21.1 con Forge.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Instalador y ZIP portable con hash SHA-256 publicado.</span></li>
+</ul>
+</div>
+</li>
+<li class="log-item" id="v1-0-0">
+<div class="log-side">
+<span class="log-ver mono">v1.0.0</span>
+</div>
+<div class="log-body">
+<h3>Primera versión pública</h3>
+<ul>
+<li><span class="log-tag is-new">Nuevo</span><span>Base del launcher: instalación y arranque de Minecraft.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Tema claro/oscuro y selector de idioma ES/EN.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>Descarga directa, sin registro ni anuncios.</span></li>
+</ul>
+</div>
+</li>
+<li class="log-item" id="v3-3">
+<div class="log-side">
+<span class="log-ver mono">v3.3</span>
+<span class="log-latest log-dev">En desarrollo</span>
+</div>
+<div class="log-body">
+<h3>Mods 2.0</h3>
+<ul>
+<li><span class="log-tag">Próximo</span><span>Activar, desactivar y actualizar mods sin salir del launcher.</span></li>
+<li><span class="log-tag">Próximo</span><span>Se publica cuando esté estable. Sin fecha inventada.</span></li>
+</ul>
+</div>
+</li>
+</ol>
+      <p><a class="btn-ghost" href="./index.html#descarga">Descargar la 3.2.1</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer doc-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> RagsMc Launcher. Proyecto independiente.</p>
+      <p class="footer-disclaimer">No afiliado a Mojang Studios ni Microsoft. Minecraft es una marca de Mojang Synergies AB.</p>
+      <nav class="footer-legal" aria-label="Documentos legales">
+        <a href="./privacidad.html">Privacidad</a>
+        <a href="./cookies.html">Cookies</a>
+        <a href="./falsos-positivos.html">Falsos positivos</a>
+        <a href="./changelog.html">Historial</a>
+      </nav>
+      <a class="footer-top" href="./index.html"><span>Volver al inicio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Copiado</span>
+</div>
+
+<script src="./doc.js" defer></script>
+</body>
+</html>

@@ -440,17 +440,32 @@
   }
 
   // ------------------------------------------------------------------ enganches
+  // El shader ya no arranca en el parser: se espera a load + idle. En movil el
+  // governor marca data-quality="lite" y directamente no se compila nada.
+  // Medido antes: 0,8-4,7 s de hilo principal en el 404 por compilar el
+  // fragment shader antes del primer paint.
   const skies = [];
-  document.querySelectorAll("canvas[data-sky]").forEach((canvas) => {
-    const kind = canvas.dataset.sky;
-    const st = createSky(canvas, kind === "404" ? 1 : kind === "doc" ? 2 : 0);
-    if (!st) return;
-    skies.push(st);
-    if (canvas.dataset.sky === "hero") {
-      root.classList.add("has-shader");
-      window.__sky = st;                 // punto de control de las pruebas
-    }
-  });
+  function boot() {
+    document.querySelectorAll("canvas[data-sky]").forEach((canvas) => {
+      const kind = canvas.dataset.sky;
+      const st = createSky(canvas, kind === "404" ? 1 : kind === "doc" ? 2 : 0);
+      if (!st) return;
+      skies.push(st);
+      if (canvas.dataset.sky === "hero") {
+        root.classList.add("has-shader");
+        window.__sky = st;                 // punto de control de las pruebas
+      }
+    });
+    window.__skies = skies;
+  }
 
-  window.__skies = skies;
+  function schedule() {
+    const quality = root.getAttribute("data-quality") || "full";
+    if (quality === "lite") return;
+    if ("requestIdleCallback" in window) requestIdleCallback(boot, { timeout: 2000 });
+    else setTimeout(boot, 300);
+  }
+
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, { once: true });
 })();

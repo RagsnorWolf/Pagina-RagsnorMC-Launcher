@@ -6,6 +6,7 @@
 <title>404 — Página no encontrada | RagsMc Launcher</title>
 <meta name="description" content="La página que buscás no existe en RagsMc Launcher. Volvé al inicio y descargá el launcher.">
 <meta name="theme-color" content="#0B0F14">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <script>
 (function () {
@@ -20,12 +21,18 @@
 })();
 </script>
 <link rel="icon" type="image/svg+xml" href="/assets/logo/wolf.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap" rel="stylesheet">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-100900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* generado por tools/fetch-fonts.py — no editar a mano */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:optional;src:url('/assets/fonts/inter-100900.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:optional;src:url('/assets/fonts/jbmono-100800.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:400;font-display:optional;src:url('/assets/fonts/silk-400.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:700;font-display:optional;src:url('/assets/fonts/silk-700.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:500;font-display:optional;src:url('/assets/fonts/clash-500.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:600;font-display:optional;src:url('/assets/fonts/clash-600.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:700;font-display:optional;src:url('/assets/fonts/clash-700.woff2') format('woff2')}
+</style>
 <link rel="stylesheet" href="/site.css">
 <style>
   .error404 { max-width: 640px; margin: 0 auto; text-align: center; }
@@ -93,8 +100,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
-<div class="page-bg" aria-hidden="true">
-  <canvas class="sky404" data-sky="404"></canvas>
+<div class="page-bg sky-bg" aria-hidden="true">
   <div class="page-glow page-glow-a"></div>
   <div class="page-glow page-glow-b"></div>
   <div class="page-noise"></div>
@@ -146,6 +152,7 @@
         <a href="/aviso-legal.html">Aviso legal</a>
         <a href="/privacidad.html">Privacidad</a>
         <a href="/cookies.html">Cookies</a>
+        <a href="/changelog.html">Historial</a>
       </nav>
       <a class="footer-top" href="/index.html"><span>Volver al inicio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
     </div>
@@ -157,7 +164,6 @@
   <span id="toastText">Copiado</span>
 </div>
 
-<script src="/assets/js/shaders.js" defer></script>
-<script src="/doc.js"></script>
+<script src="/doc.js" defer></script>
 </body>
 </html>

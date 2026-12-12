@@ -25,7 +25,7 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 - Tamano: 22.1 MB, 64-bit
 - Publicado: 12 de diciembre de 2026
 - SHA-256: E62AB8FD7FFF682FEB36664BF42C9A7B7F66A9B981BCFCC3C54D4CA6142F26E0
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (25.6 MB)
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (25.7 MB)
 - SHA-256 del ZIP: 6F40DACDAF7AA8CD15DE58DBF355C86B920BF8576C6993A459D8BE390B99FD76
 - Plataforma: Windows 10 y Windows 11
 - Precio: gratis
@@ -49,7 +49,6 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Historial de versiones
 
-- v3.2.1: splash epico de 2,6 s, ventana maximizada, centro de mods con los dos catalogos, editor de skin sobre GPU, multicuenta, resource packs y shaders con miniatura, gestor de Java (8/11/17/21/25), edicion de instancias con RAM y version, ventana de diagnostico de errores y ajustes completos (apariencia, disco, servidores, acerca de).
 - v3.2.0: rendimiento adaptativo con deteccion de nucleos y RAM reales y cuatro perfiles; arranque 2x mas rapido y ventana que se ajusta a 1024x768; multijugador con skins, cuentas premium y no premium en el mismo perfil, Java automatico con verificacion SHA-256, los nueve loaders y mods de CurseForge y Modrinth.
 - v1.0.4: estabilidad y soporte para Minecraft 1.21.1.
 - v1.0.0: primera version publica.

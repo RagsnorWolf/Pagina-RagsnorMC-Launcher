@@ -10,7 +10,7 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - Fecha de publicacion: 12 de diciembre de 2026
 - Instalador: RagsMC_Launcher_Setup_v3.2.1.exe (22.1 MB, 64-bit)
 - SHA-256 del instalador: E62AB8FD7FFF682FEB36664BF42C9A7B7F66A9B981BCFCC3C54D4CA6142F26E0
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (25.6 MB)
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (25.7 MB)
 - SHA-256 del ZIP: 6F40DACDAF7AA8CD15DE58DBF355C86B920BF8576C6993A459D8BE390B99FD76
 - Precio: 0 USD (sin suscripciones ni funciones de pago)
 - Sistemas operativos: Windows 10 y Windows 11 de 64 bits
@@ -37,7 +37,9 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 ## Paginas
 
 - [Inicio](https://ragslaunchermc.dpdns.org/): presentacion, capturas, descarga, requisitos y preguntas frecuentes.
+- [English](https://ragslaunchermc.dpdns.org/en/): landing en ingles con funciones, requisitos, descarga y preguntas frecuentes.
 - [Falsos positivos](https://ragslaunchermc.dpdns.org/falsos-positivos.html): que hacer si Windows o un antivirus marcan el instalador, como verificar el SHA-256 y como reportarlo.
+- [Historial de versiones](https://ragslaunchermc.dpdns.org/changelog.html): que cambio en cada release, con fecha y enlace de descarga.
 - [Aviso legal](https://ragslaunchermc.dpdns.org/aviso-legal.html): titularidad, marcas de terceros, garantias y responsabilidad.
 - [Privacidad](https://ragslaunchermc.dpdns.org/privacidad.html): que datos usa el sitio y el launcher.
 - [Cookies](https://ragslaunchermc.dpdns.org/cookies.html): por que este sitio no usa cookies.
