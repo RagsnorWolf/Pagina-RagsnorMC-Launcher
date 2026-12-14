@@ -759,13 +759,16 @@ html:not([data-quality="full"]) .section {
 }
 
 /* ---------- Reveals ---------- */
-.reveal-ready {
+/* El estado oculto se activa con la clase reveals-on en <html>, puesta por el
+   boot inline antes del primer paint: si se agrega despues (DOMContentLoaded)
+   el navegador hace un segundo style recalc + layout de toda la pagina. */
+html.reveals-on .reveal {
   opacity: 0;
   transform: translateY(18px);
   transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
   transition-delay: var(--d, 0ms);
 }
-.reveal-ready.in { opacity: 1; transform: none; }
+html.reveals-on .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Keyframes ---------- */
 @keyframes loader-failsafe {
@@ -2248,7 +2251,7 @@ html.boot-ready body:not(.loaded) .hero-anim {
      se atenua la intensidad, no se congela la pagina. */
   .hero-title .line > span { transform: none !important; }
   .hero-anim { opacity: 1 !important; transform: none !important; }
-  .reveal-ready { opacity: 1 !important; transform: none !important; }
+  .reveal-ready, html.reveals-on .reveal { opacity: 1 !important; transform: none !important; }
   .app-window { transform: none; }
   .gallery-slide { transform: none; }
   .roadmap.in .rm-line span { transform: scaleX(0.6); }
@@ -3331,7 +3334,7 @@ html.boot-ready body:not(.loaded) .hero-anim {
    ============================================================ */
 
 /* ---------- revelados con peso ---------- */
-.reveal-ready {
+html.reveals-on .reveal {
   opacity: 0;
   transform: translate3d(0, 30px, 0) scale(0.992);
   filter: blur(5px);
@@ -3340,20 +3343,20 @@ html.boot-ready body:not(.loaded) .hero-anim {
     transform 1s cubic-bezier(0.16, 0.84, 0.28, 1) var(--d, 0ms),
     filter 0.85s cubic-bezier(0.16, 0.84, 0.28, 1) var(--d, 0ms);
 }
-.reveal-ready.in {
+html.reveals-on .reveal.in {
   opacity: 1;
   transform: none;
   filter: none;
 }
-.bento .card.reveal-ready {
+html.reveals-on .bento .card.reveal {
   transform: translate3d(0, 42px, 0) rotateX(6deg) scale(0.975);
   transform-origin: 50% 0%;
 }
-.bento .card.reveal-ready.in { transform: none; }
-.install-steps li.reveal-ready,
-.log-item.reveal-ready { transform: translate3d(-22px, 0, 0); }
-.install-steps li.reveal-ready.in,
-.log-item.reveal-ready.in { transform: none; }
+html.reveals-on .bento .card.reveal.in { transform: none; }
+html.reveals-on .install-steps li.reveal,
+html.reveals-on .log-item.reveal { transform: translate3d(-22px, 0, 0); }
+html.reveals-on .install-steps li.reveal.in,
+html.reveals-on .log-item.reveal.in { transform: none; }
 
 /* el hero manda: si GSAP toma el control, las transiciones CSS no pelean */
 html.cinema .hero-anim,
@@ -3751,7 +3754,7 @@ html.cinema .hero-letterbox { display: block; }
   .hero-scroll-cue,
   .cinema-ribbon,
   .sec-head::after { display: none !important; }
-  .reveal-ready {
+  html.reveals-on .reveal {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
@@ -4471,4 +4474,26 @@ html.cinema .hero-letterbox { display: block; }
      telefono se rasterizan antes del primer paint y retrasaban el LCP ~250 ms.
      Una sola sombra corta se ve igual a 370 px de ancho. */
   .app-window { box-shadow: inset 0 1px #ffffff1f, 0 16px 34px -20px #000000b3; }
+  /* El vidrio esmerilado (blur 10-20 px) y los blends de pantalla completa se
+     rasterizan en CPU en un telefono: son pintura cara por frame, no diseno.
+     Sin blur el fondo translucido se ve igual a 390 px. */
+  .btn-ghost,
+  .hero-badge,
+  .float-card,
+  .gallery-arrow,
+  .toast,
+  .to-top,
+  .doc-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .fx-grain,
+  .fx-grade,
+  .card-sheen { mix-blend-mode: normal; }
+  /* El grano animado repinta el hero 4 veces por segundo para una textura que
+     a 390 px no se distingue en movimiento: estatico, mismo look, cero costo. */
+  .fx-grain { animation: none; }
+  /* El reveal con blur(5px) sobre ~250 nodos es pintura cara en el telefono:
+     sin blur se ve igual y el reveal queda en opacity + translate. */
+  html.reveals-on .reveal { filter: none; }
+  /* Cada seccion se mide sola: el layout de una no arrastra el de las demas.
+     En un telefono eso recorta el pico de Style & Layout del arranque. */
+  .section, .hero { contain: layout style; }
 }

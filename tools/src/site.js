@@ -1014,6 +1014,8 @@
   function initReveals() {
     const elements = $$(".reveal");
     if (!elements.length) return;
+    /* Marca para el failsafe del boot: site.js llego y tomo el control. */
+    document.documentElement.setAttribute("data-reveals", "on");
     if (reduceMotion || !("IntersectionObserver" in window)) {
       elements.forEach((el) => el.classList.add("in"));
       return;
@@ -1038,7 +1040,6 @@
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.01, rootMargin: "0px 0px -4% 0px" });
-    elements.forEach((el) => el.classList.add("reveal-ready"));
     groups.forEach((_, box) => observer.observe(box));
   }
 
