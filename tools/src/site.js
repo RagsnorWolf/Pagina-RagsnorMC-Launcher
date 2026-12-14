@@ -679,45 +679,59 @@
   const slideCount = slides.length;
 
   if (gallery && galleryThumbs && slideCount) {
-    /* Los thumbs viven en una seccion que esta a cuatro pantallas de scroll.
-       Construirlos en el arranque metia 4 botones + 4 imagenes al primer long
-       task de site.js; se construyen en tiempo libre, cuando nadie puede
-       haber llegado todavia a la galeria. */
+    /* Los thumbs viven a cuatro pantallas de scroll del arranque. Se arman
+       cuando la galeria entra en el margen de aproximacion, no en el primer
+       long task: construirlos a los 1.4 s metia 4 botones + 4 imagenes justo
+       en medio de la medicion. */
+    let thumbsBuilt = false;
     const buildThumbs = () => {
+      if (thumbsBuilt) return;
+      thumbsBuilt = true;
       slides.forEach((slide, i) => {
         slide.id = "gallery-panel-" + i;
         slide.setAttribute("role", "tabpanel");
-      slide.setAttribute("aria-roledescription", "slide");
-      const img = slide.querySelector("img");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "gallery-thumb";
-      button.id = "gallery-tab-" + i;
-      button.setAttribute("role", "tab");
-      button.setAttribute("aria-controls", "gallery-panel-" + i);
-      button.setAttribute("aria-selected", i === 0 ? "true" : "false");
-      button.tabIndex = i === 0 ? 0 : -1;
-      const thumbImg = document.createElement("img");
-      // Miniatura: usa la version chica si el slide la declara; si no, cae al
-      // src completo. Evita bajar 4 imagenes de 1600px solo para 70x42.
-      thumbImg.src = img ? (img.dataset.thumb || img.getAttribute("src")) : "";
-      thumbImg.alt = "";
-      thumbImg.loading = "lazy";
-      thumbImg.decoding = "async";
-      button.appendChild(thumbImg);
-      button.addEventListener("click", () => {
-        renderSlide(i, true);
-        button.focus();
-      });
-      galleryThumbs.appendChild(button);
+        slide.setAttribute("aria-roledescription", "slide");
+        const img = slide.querySelector("img");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gallery-thumb";
+        button.id = "gallery-tab-" + i;
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-controls", "gallery-panel-" + i);
+        button.setAttribute("aria-selected", i === 0 ? "true" : "false");
+        button.tabIndex = i === 0 ? 0 : -1;
+        const thumbImg = document.createElement("img");
+        // Miniatura: usa la version chica si el slide la declara; si no, cae al
+        // src completo. Evita bajar 4 imagenes de 1600px solo para 70x42.
+        thumbImg.src = img ? (img.dataset.thumb || img.getAttribute("src")) : "";
+        thumbImg.alt = "";
+        thumbImg.loading = "lazy";
+        thumbImg.decoding = "async";
+        button.appendChild(thumbImg);
+        button.addEventListener("click", () => {
+          renderSlide(i, true);
+          button.focus();
+        });
+        galleryThumbs.appendChild(button);
         thumbs.push(button);
       });
       galleryAria();
     };
-    if (window.requestIdleCallback) {
-      window.requestIdleCallback(buildThumbs, { timeout: 1400 });
+    /* Enfoque anticipado: se construyen 900 px antes de que la seccion
+       aparezca. Sin IntersectionObserver, el primer scroll las dispara. */
+    if ("IntersectionObserver" in window) {
+      const thumbObserver = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          thumbObserver.disconnect();
+          buildThumbs();
+        }
+      }, { rootMargin: "900px 0px" });
+      thumbObserver.observe(gallery);
     } else {
-      window.setTimeout(buildThumbs, 80);
+      window.addEventListener("scroll", () => {
+        if (thumbsBuilt) return;
+        if (gallery.getBoundingClientRect().top < window.innerHeight + 900) buildThumbs();
+      }, { passive: true });
     }
 
     const startTimer = () => {
