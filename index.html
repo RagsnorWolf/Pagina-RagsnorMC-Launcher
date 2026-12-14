@@ -109,10 +109,16 @@ d.classList.add('loader-skip');
 aparecer: body.loaded llegaba recien despues del ultimo script. */
 d.classList.add('boot-ready');
 }
+/* Los .reveal nacen ocultos desde el HTML, sin esperar a site.js: si el
+estado oculto se agrega despues (DOMContentLoaded), Chrome re-calcula
+estilos y layout de toda la pagina una segunda vez (~460 ms de TBT).
+La landing es una pieza audiovisual y anima igual con reduced-motion. */
+d.classList.add('reveals-on');
 } catch (e) {}
 /* Red de seguridad: si el JS principal falla, la página se muestra igual. */
 window.setTimeout(function () {
 if (document.body) document.body.classList.add('loaded');
+if (!d.hasAttribute('data-reveals')) d.classList.remove('reveals-on');
 }, 3200);
 })();
 </script>
@@ -599,8 +605,8 @@ velo del hero no se distingue, y pesa un tercio. -->
 </dl>
 <div class="hash-box">
 <span class="label">SHA-256</span>
-<code class="mono" id="hashValue">F29D9F9F8495A70235291DD70502BFDCF5971C452A22D7A0477442EC1289A582</code>
-<button class="icon-btn hash-copy" type="button" data-copy="F29D9F9F8495A70235291DD70502BFDCF5971C452A22D7A0477442EC1289A582" aria-label="Copiar SHA-256">
+<code class="mono" id="hashValue">0647E2EE571C241F4FDAE21BA11C0ECCDC0655CBC2FDC8700C350A46A08A599E</code>
+<button class="icon-btn hash-copy" type="button" data-copy="0647E2EE571C241F4FDAE21BA11C0ECCDC0655CBC2FDC8700C350A46A08A599E" aria-label="Copiar SHA-256">
 <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
 <svg class="copied-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
 </button>
