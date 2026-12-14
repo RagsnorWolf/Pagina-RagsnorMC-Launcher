@@ -152,25 +152,9 @@
     update();
   }
 
-  /* ---------- 5. Parallax de la galería ---------- */
-  function galleryParallax() {
-    if (reduce) return;
-    var viewport = document.querySelector(".gallery-viewport");
-    if (!viewport) return;
-    var ticking = false;
-    function update() {
-      ticking = false;
-      var r = viewport.getBoundingClientRect();
-      var progress = (window.innerHeight - r.top) / (window.innerHeight + r.height);
-      var shift = (progress - 0.5) * 18;
-      var slide = viewport.querySelector(".gallery-slide.is-active img");
-      if (slide) slide.style.transform = "scale(1.06) translateY(" + shift.toFixed(1) + "px)";
-    }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
-    update();
-  }
+  /* ---------- 5. Parallax de la galería: retirado ----------
+     Las capturas son de interfaz; cualquier scale/translate recorta la
+     ventana del launcher. La galería se muestra exacta. */
 
   /* ---------- 6. Diorama del hero (capa atmosférica estática) ---------- */
   function diorama() {
@@ -254,7 +238,8 @@
     tilt();
     magnetic();
     progress();
-    galleryParallax();
+    // galleryParallax() queda fuera: las capturas son de interfaz y el
+    // scale(1.06) recortaba el borde del launcher. Se muestran exactas.
     diorama();
     clouds();
     blockBreak();

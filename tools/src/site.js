@@ -657,16 +657,16 @@
 
   const CAPTIONS = {
     es: [
-      { t: "Pantalla principal", d: "Todo a un clic: jugar, instalar, ajustar." },
-      { t: "El campamento", d: "Una base de la comunidad, lista para explorar." },
-      { t: "El mundo", d: "Bosque de cerezos en RagsMc." },
-      { t: "Atardecer", d: "Captura del launcher. Sin filtros." }
+      { t: "Inicio", d: "Todo a un clic: perfil, versión y botón Jugar." },
+      { t: "Instalaciones", d: "Versiones, loaders y perfiles guardados, listos para jugar." },
+      { t: "Mods", d: "Modrinth y CurseForge con filtros por loader y descarga directa." },
+      { t: "Recursos", d: "Resource packs, shaders y datapacks dentro del launcher." }
     ],
     en: [
-      { t: "Main screen", d: "Everything one click away: play, install, adjust." },
-      { t: "The camp", d: "A community base, ready to explore." },
-      { t: "The world", d: "Cherry grove in RagsMc." },
-      { t: "Sunset", d: "A launcher screenshot. No filters." }
+      { t: "Home", d: "Everything one click away: profile, version and Play." },
+      { t: "Installs", d: "Versions, loaders and saved profiles, ready to play." },
+      { t: "Mods", d: "Modrinth and CurseForge with loader filters and direct download." },
+      { t: "Resources", d: "Resource packs, shaders and datapacks inside the launcher." }
     ]
   };
 
@@ -698,7 +698,9 @@
       button.setAttribute("aria-selected", i === 0 ? "true" : "false");
       button.tabIndex = i === 0 ? 0 : -1;
       const thumbImg = document.createElement("img");
-      thumbImg.src = img ? img.getAttribute("src") : "";
+      // Miniatura: usa la version chica si el slide la declara; si no, cae al
+      // src completo. Evita bajar 4 imagenes de 1600px solo para 70x42.
+      thumbImg.src = img ? (img.dataset.thumb || img.getAttribute("src")) : "";
       thumbImg.alt = "";
       thumbImg.loading = "lazy";
       thumbImg.decoding = "async";

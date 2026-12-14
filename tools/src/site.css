@@ -1525,7 +1525,6 @@ html.boot-ready body:not(.loaded) .hero-anim {
 }
 .gallery-slide.is-active { opacity: 1; transform: none; pointer-events: auto; }
 .gallery-slide img { width: 100%; height: 100%; object-fit: cover; }
-.gallery-slide[data-index="0"] img { object-fit: contain; }
 
 .gallery-arrow {
   position: absolute;
@@ -2187,7 +2186,9 @@ html.boot-ready body:not(.loaded) .hero-anim {
   .console-mock { margin-top: 4px; }
   .console-body { font-size: 9px; }
 
-  .gallery-viewport { aspect-ratio: 4 / 3; }
+  /* Las capturas son de interfaz 16:9: el viewport mantiene la proporcion
+     nativa para que no haya recorte lateral ni barras negras. */
+  .gallery-viewport { aspect-ratio: 16 / 9; }
   .gallery-bottom { grid-template-columns: 1fr; gap: 12px; }
   .gallery-thumbs { overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
   .gallery-thumbs::-webkit-scrollbar { display: none; }
@@ -3721,12 +3722,10 @@ html.cinema .hero-letterbox { display: block; }
 }
 [data-theme="light"] .card:hover { border-color: rgba(58, 130, 44, 0.34); }
 
-/* ---------- galeria: respiracion de la captura activa ---------- */
-.gallery-slide.is-active { animation: kb-breathe 12s ease-out both; }
-@keyframes kb-breathe {
-  from { scale: 1; }
-  to   { scale: 1.035; }
-}
+/* ---------- por que la galeria ya no respira ----------
+   Las capturas son de interfaz: cualquier scale/translate recorta el borde
+   del launcher y hace que la UI se vea rota. Se muestran exactas, sin
+   Ken Burns. ------------------------------------------------------------- */
 
 /* ---------- botones: barrido de brillo ---------- */
 .btn-primary { position: relative; overflow: hidden; }
@@ -4001,15 +4000,9 @@ html.cinema .hero-letterbox { display: block; }
 }
 
 /* ============================================================
-   21. Nada quieto: la captura del launcher respira
+   21. Galeria quieta: las capturas son de interfaz y se muestran
+   exactas. El drift anterior recortaba bordes de la UI.
    ============================================================ */
-.gallery-slide[data-index="0"].is-active img {
-  animation: shot-drift 16s ease-in-out infinite alternate;
-}
-@keyframes shot-drift {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to   { transform: scale(1.025) translate3d(0.8%, -0.9%, 0); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .gallery-slide[data-index="0"].is-active img{ animation: none !important; }
