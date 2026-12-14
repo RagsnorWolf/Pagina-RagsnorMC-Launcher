@@ -60,10 +60,12 @@
     try { v.load(); } catch (e) {}
   }
 
-  /* las dos capas arrancan sin src: la ruta la decide pick() (grande o
-     liviana). La foto .hero-still cubre el primer frame mientras baja. */
-  preload(a, srcs[0]);
-  preload(back, srcs[1]);
+  /* Las capas arrancan sin src a proposito: el primer clip se pide recien
+     cuando la pagina termino de cargar (arm). Antes, preload() en el arranque
+     le bajaba 605 KB al visitante a la vez que la imagen del LCP y el video
+     le ganaba la prioridad: FCP y LCP pagaban ese pedido. La foto
+     .hero-still cubre el fondo hasta que hay frame. */
+  var primed = false;
 
   /* cuando el primer clip tiene frame, la foto de abajo deja de hacer falta */
   var media = document.querySelector(".hero-media");
@@ -125,11 +127,19 @@
 
   function start() {
     if (timer || stopped) return;
+    if (!primed) { primed = true; preload(front, srcs[i]); }
     /* se reanuda la capa que esta visible, no siempre la A: despues de un
        cruce el frente puede ser cualquiera de las dos */
     play(front);
     try { back.pause(); } catch (e) {}
-    timer = window.setTimeout(advance, HOLD);
+    /* El reloj del cruce arranca cuando el clip realmente esta corriendo:
+       en una conexion lenta, programarlo en el play() hacia que el primer
+       clip se fuera antes de mostrarse entero. */
+    var rotar = function () {
+      if (!timer && !stopped) timer = window.setTimeout(advance, HOLD);
+    };
+    if (front.readyState >= 3) rotar();
+    else front.addEventListener("playing", rotar, { once: true });
   }
 
   function stop() {
@@ -149,7 +159,9 @@
 
   function arm() {
     canRun = true;
-    if (onScreen) { stopped = false; start(); }
+    if (!onScreen) return;
+    stopped = false;
+    start();
   }
 
   function ready() {

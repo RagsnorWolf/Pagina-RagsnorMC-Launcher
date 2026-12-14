@@ -802,10 +802,14 @@
     });
 
     if ("IntersectionObserver" in window) {
+      /* Observar la seccion, no el carrusel: si el observer apunta a un hijo,
+         Chrome tiene que renderizar la seccion entera (y su content-visibility
+         deja de servir). */
+      const galleryBox = gallery.closest("section") || gallery;
       new IntersectionObserver((entries) => {
         galleryVisible = entries[0].isIntersecting;
         if (galleryVisible) startTimer(); else stopTimer();
-      }, { threshold: 0.22 }).observe(gallery);
+      }, { threshold: 0.01 }).observe(galleryBox);
     } else {
       galleryVisible = true;
       startTimer();
@@ -1012,17 +1016,28 @@
       elements.forEach((el) => el.classList.add("in"));
       return;
     }
+    /* Se observa el contenedor, no cada hijo. Observar 60 .reveal sueltos
+       obliga a Chrome a renderizar TODAS las secciones con content-visibility
+       para calcular su interseccion, y eso apagaba el ahorro de layout en
+       movil (1 s de Style & Layout, TBT ~230 ms). Con un observer por seccion
+       el navegador solo mide la caja grande; los hijos se revelan cuando la
+       seccion ya entro. */
+    const groups = new Map();
+    elements.forEach((el) => {
+      const box = el.closest("section, footer") || document.body;
+      if (!groups.has(box)) groups.set(box, []);
+      groups.get(box).push(el);
+    });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add("in");
+        const list = groups.get(entry.target);
+        if (list) list.forEach((el) => el.classList.add("in"));
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    elements.forEach((el) => {
-      el.classList.add("reveal-ready");
-      observer.observe(el);
-    });
+    }, { threshold: 0.01, rootMargin: "0px 0px -4% 0px" });
+    elements.forEach((el) => el.classList.add("reveal-ready"));
+    groups.forEach((_, box) => observer.observe(box));
   }
 
   /* ---------- Scroll / navbar ----------

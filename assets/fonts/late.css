@@ -1,0 +1,12 @@
+/* Fuentes que no hacen falta para el primer paint.
+   En escritorio se cargan despues de `load` con media="print" -> media="all".
+   Inter, Clash 600/700 y Silkscreen quedan en el bloque critico del <head>
+   porque pintan el hero, el header y los botones.
+
+   En movil no se piden: el telefono ya tiene un mono decente del sistema y
+   el swap de JetBrains Mono forzaba un recalculo de estilo de ~400 ms
+   despues del primer paint, justo lo que el TBT cobra. */
+@media (min-width: 901px) {
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url('./jbmono-100800.woff2') format('woff2')}
+  @font-face{font-family:'Clash Display';font-style:normal;font-weight:500;font-display:swap;src:url('./clash-500.woff2') format('woff2')}
+}

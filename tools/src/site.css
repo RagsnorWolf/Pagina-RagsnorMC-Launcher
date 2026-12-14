@@ -685,6 +685,14 @@ body.menu-open .site-header {
   position: relative;
   padding: clamp(76px, 9.5vw, 122px) 0;
 }
+/* En movil el navegador no necesita medir ni pintar las secciones que estan
+   fuera del primer viewport: content-visibility las saltea hasta que el
+   scroll se acerca. En escritorio queda apagado porque ScrollTrigger mide
+   posiciones absolutas y necesita el layout real desde el arranque. */
+html:not([data-quality="full"]) .section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 820px;
+}
 .section-alt {
   background: var(--bg-2);
   border-top: 1px solid var(--line);
