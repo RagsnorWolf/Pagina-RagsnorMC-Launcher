@@ -9,9 +9,9 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - Version actual: 3.2.1
 - Fecha de publicacion: 12 de diciembre de 2026
 - Instalador: RagsMC_Launcher_Setup_v3.2.1.exe (33.8 MB, 64-bit)
-- SHA-256 del instalador: 0647E2EE571C241F4FDAE21BA11C0ECCDC0655CBC2FDC8700C350A46A08A599E
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (37.2 MB)
-- SHA-256 del ZIP: 4A79AEE66FB235BCBE58756AFF3E96F112C485D8B39175E1335F795C62A1A915
+- SHA-256 del instalador: 08112E140290A4F6117F12DE6D15A89FF0FE964799D03F381F72479B1A0847AB
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (37.3 MB)
+- SHA-256 del ZIP: 4F25B09A2D8DCA01314ACACB3C32027DD76534908EDC26C0E058CEC6911E08BC
 - Precio: 0 USD (sin suscripciones ni funciones de pago)
 - Sistemas operativos: Windows 10 y Windows 11 de 64 bits
 - Requisitos minimos: Windows 10/11 x64, 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco, GPU con D3D11
