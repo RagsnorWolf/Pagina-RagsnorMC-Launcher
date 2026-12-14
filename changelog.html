@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Historial de versiones | RagsMc Launcher</title>
-<meta name="description" content="Todas las versiones publicadas de RagsMc Launcher: 3.2.1, 3.2.0 y 1.0.4. Novedades, fecha, descargas y hashes SHA-256.">
+<meta name="description" content="Todas las versiones publicadas de RagsMc Launcher: 3.2.2, 3.2.1, 3.2.0 y 1.0.4. Novedades, fecha, descargas y hashes SHA-256.">
 <meta name="theme-color" content="#0B0F14">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -54,7 +54,7 @@
 <link rel="stylesheet" href="./site.css">
 <link rel="stylesheet" href="./assets/fonts/late.css" media="print" onload="this.media='all'">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ragslaunchermc.dpdns.org/changelog.html#page","url":"https://ragslaunchermc.dpdns.org/changelog.html","name":"Historial de versiones de RagsMc Launcher","description":"Todas las versiones publicadas, con fecha, novedades, descarga y hash SHA-256.","inLanguage":"es","dateModified":"2026-12-12","isPartOf":{"@id":"https://ragslaunchermc.dpdns.org/#website"},"publisher":{"@id":"https://ragslaunchermc.dpdns.org/#organization"},"about":{"@id":"https://ragslaunchermc.dpdns.org/#app"},"author":{"@type":"Person","name":"Gonzalo Díaz","alternateName":"RagsnorWolf"}},{"@type":"BreadcrumbList","@id":"https://ragslaunchermc.dpdns.org/changelog.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ragslaunchermc.dpdns.org/"},{"@type":"ListItem","position":2,"name":"Historial de versiones","item":"https://ragslaunchermc.dpdns.org/changelog.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ragslaunchermc.dpdns.org/changelog.html#page","url":"https://ragslaunchermc.dpdns.org/changelog.html","name":"Historial de versiones de RagsMc Launcher","description":"Todas las versiones publicadas, con fecha, novedades, descarga y hash SHA-256.","inLanguage":"es","dateModified":"2026-12-14","isPartOf":{"@id":"https://ragslaunchermc.dpdns.org/#website"},"publisher":{"@id":"https://ragslaunchermc.dpdns.org/#organization"},"about":{"@id":"https://ragslaunchermc.dpdns.org/#app"},"author":{"@type":"Person","name":"Gonzalo Díaz","alternateName":"RagsnorWolf"}},{"@type":"BreadcrumbList","@id":"https://ragslaunchermc.dpdns.org/changelog.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ragslaunchermc.dpdns.org/"},{"@type":"ListItem","position":2,"name":"Historial de versiones","item":"https://ragslaunchermc.dpdns.org/changelog.html"}]}]}
 </script>
 </head>
 <body>
@@ -88,27 +88,42 @@
     <div class="doc-hero">
       <p class="eyebrow"><span class="mono">Historial</span><span>Versiones</span></p>
       <h1>Qué cambió,<br><em>versión por versión.</em></h1>
-      <p class="lead">Todas las versiones publicadas de RagsMc Launcher y lo que viene, con fecha, notas y enlaces directos. La versión vigente es la 3.2.1; las anteriores siguen descargables con su hash SHA-256.</p>
+      <p class="lead">Todas las versiones publicadas de RagsMc Launcher y lo que viene, con fecha, notas y enlaces directos. La versión vigente es la 3.2.2; las anteriores siguen descargables con su hash SHA-256.</p>
       <div class="doc-meta">
-        <span class="pill">Actualizado el 12 dic 2026</span>
-        <span class="pill">Versión 3.2.1</span>
+        <span class="pill">Actualizado el 14 dic 2026</span>
+        <span class="pill">Versión 3.2.2</span>
       </div>
     </div>
 
     <article class="doc-body doc-single">
       <h2>Historial de versiones</h2>
-      <p>Cada release tiene su propia URL: <code>#v3-2-1</code>, <code>#v3-2-0</code>, <code>#v1-0-4</code>. Los binarios y sus hashes están en la <a href="./index.html#descarga">sección de descarga</a>.</p>
+      <p>Cada release tiene su propia URL: <code>#v3-2-2</code>, <code>#v3-2-1</code>, <code>#v3-2-0</code>, <code>#v1-0-4</code>. Los binarios y sus hashes están en la <a href="./index.html#descarga">sección de descarga</a>.</p>
       <ol class="log-list">
+<li class="log-item" id="v3-2-2">
+<div class="log-side">
+<span class="log-ver mono">v3.2.2</span>
+<span class="log-latest">Actual</span>
+</div>
+<div class="log-body">
+<h3>Ventana estable y techo de rendimiento</h3>
+<ul>
+<li><span class="log-tag is-fix">Fix</span><span>Salir de pantalla completa devuelve siempre una ventana usable y centrada: 1440x900 sobre el monitor real, sin quedar en 160x28 ni fuera de pantalla.</span></li>
+<li><span class="log-tag is-fix">Fix</span><span>Una sola transición de ventana a la vez: F11 y el botón de la barra pasan por el mismo camino y no se pisan.</span></li>
+<li><span class="log-tag is-fix">Fix</span><span>Minimizar desde pantalla completa ya no vuelve a pantalla completa sin pedirlo: el regreso automático vence a los 20 s.</span></li>
+<li><span class="log-tag is-fix">Fix</span><span>Techo de rendimiento: en equipos de 2 núcleos o 4 GB, el perfil mínimo ya no cede al máximo al cambiar ajustes a mano.</span></li>
+<li><span class="log-tag is-fix">Fix</span><span>Detección de hardware por nombre de CPU y RAM real, con override RAGSMCTIER; el video de fondo se apaga en caliente si el equipo no lo sostiene.</span></li>
+</ul>
+</div>
+</li>
 <li class="log-item" id="v3-2-1">
 <div class="log-side">
 <span class="log-ver mono">v3.2.1</span>
-<span class="log-latest">Actual</span>
 </div>
 <div class="log-body">
 <h3>Interfaz completa, catálogo de mods y multicuenta</h3>
 <ul>
 <li><span class="log-tag is-new">Nuevo</span><span>Splash épico de 2,6 s: partículas, logos de los nueve cargadores, barra de progreso con brillo y entrada por capas.</span></li>
-<li><span class="log-tag is-new">Nuevo</span><span>La ventana abre en pantalla completa real, sin bordes ni barra de tareas; F11 y el botón de la barra alternan, y en pantallas de 1024×768 arranca ajustada.</span></li>
+<li><span class="log-tag is-new">Nuevo</span><span>La ventana abre en pantalla completa real, sin bordes ni barra de tareas; F11 y el botón de la barra alternan, y en pantallas de 1024x768 arranca ajustada.</span></li>
 <li><span class="log-tag is-new">Nuevo</span><span>Centro de mods con catálogo de Modrinth y CurseForge, portada de cada mod, filtros por cargador y selector de versión.</span></li>
 <li><span class="log-tag is-new">Nuevo</span><span>Editor de skin sobre GPU: rotación fluida incluso sin placa dedicada, sin asignar megabytes de píxeles por frame.</span></li>
 <li><span class="log-tag is-new">Nuevo</span><span>Multicuenta: varias cuentas guardadas, cambio de perfil sin reiniciar y skin propia en servidores offline.</span></li>
@@ -123,6 +138,7 @@
 <li><span class="log-tag is-new">Nuevo</span><span>Catálogo completo de mods: todos los proyectos de Modrinth y CurseForge, con total real, scroll infinito, portada de galería, logo como respaldo, filtros por cargador y descarga directa.</span></li>
 <li><span class="log-tag is-new">Nuevo</span><span>Mi Perfil más grande y visible: cabecera propia, tres tarjetas de Skin, Cuentas y Capas, alta de varias cuentas a la vez —Microsoft por device code y offline— y cambio de cuenta activa sin reiniciar.</span></li>
 <li><span class="log-tag is-new">Nuevo</span><span>Editor de capas: seis diseños propios e importación de PNG 64×32, vista 3D con la capa puesta en el perfil, el estudio de skin y la portada, y publicación desde el servidor local de skins.</span></li>
+
 </ul>
 </div>
 </li>
@@ -182,7 +198,7 @@
 </div>
 </li>
 </ol>
-      <p><a class="btn-ghost" href="./index.html#descarga">Descargar la 3.2.1</a></p>
+      <p><a class="btn-ghost" href="./index.html#descarga">Descargar la 3.2.2</a></p>
     </article>
   </div>
 </main>

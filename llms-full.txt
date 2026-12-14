@@ -21,12 +21,12 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Descarga
 
-- Archivo: RagsMC_Launcher_Setup_v3.2.1.exe
+- Archivo: RagsMC_Launcher_Setup_v3.2.2.exe
 - Tamano: 33.8 MB, 64-bit
-- Publicado: 12 de diciembre de 2026
-- SHA-256: 08112E140290A4F6117F12DE6D15A89FF0FE964799D03F381F72479B1A0847AB
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.1.zip (37.3 MB)
-- SHA-256 del ZIP: 4F25B09A2D8DCA01314ACACB3C32027DD76534908EDC26C0E058CEC6911E08BC
+- Publicado: 14 de diciembre de 2026
+- SHA-256: E6ACA566572B497D44015A4BFEA4A4BEC841BE751B2321D7CF9836A77C44018A
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.2.zip (37.3 MB)
+- SHA-256 del ZIP: 7B61EB07C3145555FA5752DFF369061825BF5315358F666954375F06150BFD61
 - Plataforma: Windows 10 y Windows 11
 - Precio: gratis
 
@@ -49,6 +49,8 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Historial de versiones
 
+- v3.2.2: salida de pantalla completa siempre a una ventana usable y centrada (1440x900), transiciones de ventana serializadas, minimizar sin regreso automatico y techo de rendimiento real en equipos de 2 nucleos o 4 GB; deteccion de hardware por CPU y RAM con override RAGSMCTIER.
+- v3.2.1: interfaz completa con splash nuevo, catalogo de mods de Modrinth y CurseForge, editor de skin en GPU, multicuenta y editor de capas.
 - v3.2.0: rendimiento adaptativo con deteccion de nucleos y RAM reales y cuatro perfiles; arranque 2x mas rapido y ventana que se ajusta a 1024x768; multijugador con skins, cuentas premium y no premium en el mismo perfil, Java automatico con verificacion SHA-256, los nueve loaders y mods de CurseForge y Modrinth.
 - v1.0.4: estabilidad y soporte para Minecraft 1.21.1.
 - v1.0.0: primera version publica.
