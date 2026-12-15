@@ -2614,6 +2614,7 @@ html.boot-ready body:not(.loaded) .hero-anim {
 }
 .log-tag.is-new { border-color: rgba(34, 197, 94, .3); color: var(--green-ink); }
 .log-tag.is-fix { border-color: rgba(232, 93, 76, .32); color: var(--accent-ink); }
+.log-tag.is-change { border-color: rgba(255, 201, 60, .34); color: var(--gold); }
 .log-dev { border-color: var(--line); background: var(--surface-1); color: var(--text-3); }
 
 @media (max-width: 980px) {

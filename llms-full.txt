@@ -21,12 +21,12 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Descarga
 
-- Archivo: RagsMC_Launcher_Setup_v3.2.3.exe
+- Archivo: RagsMC_Launcher_Setup_v3.2.4.exe
 - Tamano: 33.8 MB, 64-bit
 - Publicado: 14 de diciembre de 2026
-- SHA-256: FC39DE72EF9094468EA8E09313FD5F393B13EE6515FE75991CCAB1F870DAE658
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.3.zip (37.3 MB)
-- SHA-256 del ZIP: 6C675A6AFA6D423AF4BA6D003C903BB6466B8E3F3E5E7744C2C6F02074EFA520
+- SHA-256: 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF
+- ZIP portable: RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB)
+- SHA-256 del ZIP: 176F509F3813C447A912C2CF480CADD5E27BC652EECCE30CFA69B13A0B269693
 - Plataforma: Windows 10 y Windows 11
 - Precio: gratis
 
@@ -49,6 +49,7 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Historial de versiones
 
+- v3.2.4: capas en pausa hasta la suscripcion; la pestana Capas, la portada y el estudio de skin dejan de mostrarla y el PNG guardado no se borra.
 - v3.2.3: visor de skin 3D con las caras ordenadas por profundidad real, de frente y girando sin quedar de espaldas; boton Guardar skin deshabilitado con fondo y borde neutros.
 - v3.2.2: salida de pantalla completa siempre a una ventana usable y centrada (1440x900), transiciones de ventana serializadas, minimizar sin regreso automatico y techo de rendimiento real en equipos de 2 nucleos o 4 GB; deteccion de hardware por CPU y RAM con override RAGSMCTIER.
 - v3.2.1: interfaz completa con splash nuevo, catalogo de mods de Modrinth y CurseForge, editor de skin en GPU, multicuenta y editor de capas.
