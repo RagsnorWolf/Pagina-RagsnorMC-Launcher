@@ -134,7 +134,36 @@
       <p><a class="btn-ghost" href="/downloads/RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz">Download for Linux (.tar.gz)</a> &nbsp; <a class="btn-ghost" href="/downloads/RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256">.sha256 file</a></p>
       <p>SHA-256 Linux package: <code>A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C</code></p>
       <p>On Linux, extract the archive and run <code>./install.sh</code>: it installs per user into <code>~/.local</code> (bin as <code>~/.local/bin/ragsmc</code>) with no sudo, and adds a desktop menu entry. For all users run <code>sudo PREFIX=/usr/local ./install.sh</code>. <code>./uninstall.sh</code> removes it without deleting data in <code>~/.local/share/com.ragsmc.ragsmc/</code>.</p>
-      <p>Verify the hash before running any file. The <a href="/en/guides/verify-sha-256.html">SHA-256 guide</a> has every hash and command; the <a href="/falsos-positivos.html">false positive guide</a> explains SmartScreen and antivirus warnings (in Spanish).</p>
+      <details class="trust-box">
+        <summary class="trust-sum">
+          <span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <span class="trust-copy">
+            <span class="trust-title">Verify your download</span>
+            <span class="trust-sub">Every file has a published SHA-256. Compare it before running anything.</span>
+          </span>
+          <span class="trust-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="trust-body">
+          <p class="trust-intro">SHA-256 is a unique fingerprint of the file: if it matches the published one, it is exactly the file we ship. If it doesn't match, don't run it and download it again.</p>
+          <div class="trust-cmds">
+            <div class="trust-cmd">
+              <span class="trust-cmd-label mono">Windows &middot; PowerShell</span>
+              <code>Get-FileHash .\RagsMC_Launcher_Setup_v3.2.4.exe -Algorithm SHA256</code>
+            </div>
+            <div class="trust-cmd">
+              <span class="trust-cmd-label mono">Windows &middot; CMD</span>
+              <code>certutil -hashfile RagsMC_Launcher_Setup_v3.2.4.exe SHA256</code>
+            </div>
+            <div class="trust-cmd">
+              <span class="trust-cmd-label mono">Linux &middot; terminal</span>
+              <code>sha256sum -c RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256</code>
+            </div>
+          </div>
+          <p class="trust-hint">Downloaded the portable ZIP? Use the same command with RagsMC_Launcher_Setup_v3.2.4.zip.</p>
+          <p class="trust-hint">On Linux, keep the .sha256 file in the same folder as the .tar.gz: sha256sum -c reads it automatically.</p>
+          <p class="trust-foot">SmartScreen or antivirus warnings? The <a href="/falsos-positivos.html">false positive guide</a> explains them (in Spanish). Full steps: <a href="/en/guides/verify-sha-256.html">How to verify the SHA-256</a>.</p>
+        </div>
+      </details>
       <p><strong>Step-by-step guides:</strong> <a href="/en/guides/install-windows.html">Install on Windows</a> &middot; <a href="/en/guides/install-linux.html">Install on Linux</a> &middot; <a href="/en/guides/mods-1-21-1.html">Mods on 1.21.1</a> &middot; <a href="/en/guides/">All guides</a></p>
       <p><strong>macOS</strong> is not available yet: it is planned as phase v3.4 and listed as coming soon, with no confirmed date.</p>
 

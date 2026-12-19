@@ -691,6 +691,36 @@ velo del hero no se distingue, y pesa un tercio. -->
 </div>
 </aside>
 </div>
+<details class="trust-box reveal">
+<summary class="trust-sum">
+<span class="trust-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+<span class="trust-copy">
+<span class="trust-title" data-i18n="trust.title">Verificá tu descarga</span>
+<span class="trust-sub" data-i18n="trust.sub">Cada archivo tiene su SHA-256 publicado. Comparalo antes de ejecutar nada.</span>
+</span>
+<span class="trust-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+</summary>
+<div class="trust-body">
+<p class="trust-intro" data-i18n="trust.intro">El SHA-256 es una huella única del archivo: si coincide con la publicada, es exactamente el que distribuimos. Si no coincide, no lo ejecutes y descargalo de nuevo.</p>
+<div class="trust-cmds">
+<div class="trust-cmd">
+<span class="trust-cmd-label mono" data-i18n="trust.cmdWinPs">Windows · PowerShell</span>
+<code>Get-FileHash .\RagsMC_Launcher_Setup_v3.2.4.exe -Algorithm SHA256</code>
+</div>
+<div class="trust-cmd">
+<span class="trust-cmd-label mono" data-i18n="trust.cmdWinCmd">Windows · CMD</span>
+<code>certutil -hashfile RagsMC_Launcher_Setup_v3.2.4.exe SHA256</code>
+</div>
+<div class="trust-cmd">
+<span class="trust-cmd-label mono" data-i18n="trust.cmdLinux">Linux · terminal</span>
+<code>sha256sum -c RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256</code>
+</div>
+</div>
+<p class="trust-hint" data-i18n="trust.zip">¿Bajaste el ZIP portable? Usá el mismo comando con RagsMC_Launcher_Setup_v3.2.4.zip.</p>
+<p class="trust-hint" data-i18n="trust.linuxHint">En Linux, guardá el .sha256 en la misma carpeta que el .tar.gz: sha256sum -c lo lee solo.</p>
+<p class="trust-foot"><span data-i18n="trust.foot">Guía completa, con los tres hashes y qué hacer si no coincide:</span> <a href="./guias/verificar-sha-256.html" data-i18n="trust.guide">Cómo verificar el SHA-256</a></p>
+</div>
+</details>
 </div>
 </section>
 <section class="section" id="instalacion">

@@ -2961,6 +2961,7 @@ html.boot-ready body:not(.loaded) .hero-anim {
 .install-card,
 .faq-item,
 .hash-box,
+.trust-box,
 .dl-side{
   border-radius: 0;
   border: 1px solid rgba(0, 0, 0, 0.55);
@@ -2982,6 +2983,7 @@ html.boot-ready body:not(.loaded) .hero-anim {
 [data-theme="light"] .install-card,
 [data-theme="light"] .faq-item,
 [data-theme="light"] .hash-box,
+[data-theme="light"] .trust-box,
 [data-theme="light"] .dl-side{
   border-color: rgba(90, 78, 55, 0.45);
   background-image:
@@ -4628,3 +4630,94 @@ html.cinema .hero-letterbox { display: block; }
   transform: rotate(-45deg) translate(1px, -1px);
 }
 .check-list-sm .check-icon:empty::before { width: 8px; height: 3.5px; }
+
+/* ---------- Caja de confianza: verificar el SHA-256 (Descarga) ---------- */
+.trust-box { margin-top: 16px; }
+.trust-sum {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.trust-sum::-webkit-details-marker { display: none; }
+.trust-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.trust-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--green-ink);
+}
+[data-theme="light"] .trust-ic { background: rgba(90, 78, 55, 0.08); }
+.trust-ic svg { width: 19px; height: 19px; }
+.trust-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.trust-copy .trust-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--text);
+  transition: color .2s;
+}
+.trust-copy .trust-sub { color: var(--text-3); font-size: 11px; line-height: 1.5; }
+.trust-chev { margin-left: auto; flex: none; color: var(--text-3); transition: transform .25s var(--ease-out), color .2s; }
+.trust-chev svg { display: block; width: 18px; height: 18px; }
+.trust-box[open] .trust-chev { transform: rotate(180deg); }
+.trust-box[open] .trust-sum { border-bottom: 1px solid var(--line); }
+.trust-sum:hover .trust-title { color: var(--accent-ink); }
+.trust-sum:hover .trust-chev { color: var(--text); }
+
+.trust-body { padding: 20px 22px 22px; }
+.trust-body .trust-intro { max-width: 82ch; margin: 0 0 16px; color: var(--text-2); font-size: 12.5px; line-height: 1.7; }
+.trust-cmds { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.trust-cmd {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 18px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.2);
+}
+[data-theme="light"] .trust-cmd { background: rgba(11, 15, 20, 0.035); }
+.trust-cmd-label { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); }
+.trust-body .trust-cmd code {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.trust-body .trust-hint { max-width: 82ch; margin: 0 0 4px; color: var(--text-3); font-size: 11px; line-height: 1.65; }
+.trust-body .trust-foot { margin: 14px 0 0; color: var(--text-2); font-size: 11.5px; line-height: 1.65; }
+.trust-body .trust-foot a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.trust-body .trust-foot a:hover { color: var(--text); }
+
+/* En las paginas de lectura (landing EN) el cuerpo pide texto algo mas grande. */
+.doc-body .trust-body .trust-intro,
+.doc-body .trust-body .trust-foot { font-size: 13px; }
+.doc-body .trust-body .trust-hint { font-size: 11.8px; }
+.doc-body .trust-box { margin: 22px 0 26px; }
+.doc-body .trust-copy .trust-title { font-size: 1.1rem; }
+
+@media (max-width: 700px) {
+  .trust-sum { padding: 15px 16px; gap: 11px; }
+  .trust-ic { width: 34px; height: 34px; }
+  .trust-body { padding: 16px; }
+  .trust-cmd { grid-template-columns: 1fr; gap: 5px; padding: 10px 12px; }
+  .trust-body .trust-cmd code { font-size: 11px; }
+}
