@@ -1,20 +1,24 @@
 # RagsMc Launcher
 
-> Launcher independiente de Minecraft para Windows 10 y 11. Gratis, sin registro y sin telemetria. Gestiona versiones, mods y ajustes en una sola ventana.
+> Launcher independiente de Minecraft para Windows y Linux. Gratis, sin registro y sin telemetria. Gestiona versiones, mods y ajustes en una sola ventana.
 
 RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz, @RagsnorWolf) y mantenido junto a su comunidad. No esta afiliado a Mojang Studios ni a Microsoft. Minecraft es una marca de Mojang Synergies AB.
 
 ## Datos verificables
 
 - Version actual: 3.2.4
-- Fecha de publicacion: 14 de diciembre de 2026
-- Instalador: RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB, 64-bit)
-- SHA-256 del instalador: 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF
-- ZIP portable: RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB)
-- SHA-256 del ZIP: 176F509F3813C447A912C2CF480CADD5E27BC652EECCE30CFA69B13A0B269693
+- Fecha de publicacion Windows: 14 de diciembre de 2026
+- Fecha de publicacion Linux: 18 de diciembre de 2026
+- Instalador Windows: RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB, 64-bit)
+- SHA-256 del instalador Windows: 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF
+- ZIP portable Windows: RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB)
+- SHA-256 del ZIP Windows: 176F509F3813C447A912C2CF480CADD5E27BC652EECCE30CFA69B13A0B269693
+- Paquete Linux x86_64: RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB)
+- SHA-256 del paquete Linux: A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C
 - Precio: 0 USD (sin suscripciones ni funciones de pago)
-- Sistemas operativos: Windows 10 y Windows 11 de 64 bits
-- Requisitos minimos: Windows 10/11 x64, 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco, GPU con D3D11
+- Sistemas operativos: Windows 10 y Windows 11 de 64 bits; Linux x86_64 (glibc 2.39+, Ubuntu 24.04+, Debian 13+, Fedora 40+)
+- Requisitos minimos Windows: Windows 10/11 x64, 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco, GPU con D3D11
+- Requisitos minimos Linux: glibc 2.39+, GTK 3, libstdc++, OpenGL (Mesa o llvmpipe), 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco, internet. Solo x86_64, sin firma GPG.
 - Rendimiento adaptativo: cuatro perfiles (minimal, low, medium, high) segun nucleos y RAM reales; en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video
 - Java: no es obligatorio. El launcher descarga el runtime de cada version (Java 8 para 1.16.5 o anteriores, 17 o 21 para las modernas) y verifica el SHA-256.
 - Version de Minecraft recomendada: 1.21.1
@@ -22,6 +26,7 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - Cuentas: premium con Microsoft (device code) y no premium en el mismo perfil, sin reiniciar
 - Idiomas de la interfaz del sitio: espanol e ingles
 - Telemetria: ninguna. El sitio no usa cookies ni analitica.
+- Linux: instalacion por usuario con ./install.sh en ~/.local (o sudo PREFIX=/usr/local ./install.sh); datos en ~/.local/share/com.ragsmc.ragsmc/; sin video de fondo, Discord RPC inactivo, Wayland via XWayland.
 
 ## Que incluye
 
@@ -68,11 +73,11 @@ Es un falso positivo habitual en instaladores indie sin firma comercial. Verific
 
 ### ¿Funciona en equipos de gama baja?
 
-Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y queda en 0,16 % de CPU en reposo. El límite real es el runtime: Windows 10/11 de 64 bits con D3D11.
+Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y queda en 0,16 % de CPU en reposo. El límite real es el runtime: Windows 10/11 de 64 bits con D3D11 u OpenGL en Linux.
 
-### ¿Va a estar para Linux o macOS?
+### ¿Funciona en Linux o macOS?
 
-Está en el roadmap como fase v3.4. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.
+Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS sigue en el roadmap como fase v3.4.
 
 ## Como citar
 

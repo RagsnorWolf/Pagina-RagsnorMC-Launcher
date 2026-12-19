@@ -3,10 +3,11 @@ RAGSMC LAUNCHER — LANDING PAGE OFICIAL
 
 QUE ES ESTO
 -----------
-Sitio estatico de una sola pagina para el launcher RagsMc, mas cuatro paginas
-de lectura (aviso legal, privacidad, cookies y guia de falsos positivos) y una
-404 propia. No hay backend, no hay cookies, no hay analitica ni pedidos a
-terceros: todo se sirve desde el mismo dominio.
+Sitio estatico de una sola pagina para el launcher RagsMc, mas cinco paginas
+de lectura (aviso legal, privacidad, cookies, guia de falsos positivos e
+historial de versiones), la landing en ingles y una 404 propia. No hay
+backend, no hay cookies, no hay analitica ni pedidos a terceros: todo se sirve
+desde el mismo dominio.
 
 COMO VERLA EN LOCAL
 -------------------
@@ -29,7 +30,7 @@ Las fuentes legibles viven en tools/src/ y se minifican hacia la raiz:
   node tools/seo-aeo.js     regenera metas, JSON-LD, robots.txt, sitemap.xml,
                             llms.txt y llms-full.txt
   node tools/font-optional.js  deja font-display:optional en todas las fuentes
-  node tools/seo-check.js   70 verificaciones de SEO/AEO; falla ruidosamente
+  node tools/seo-check.js   95 verificaciones de SEO/AEO; falla ruidosamente
   node tools/smoke.js       interacciones reales (menu, FAQ, galeria, idioma)
 
 Nunca se edita site.css, site.js ni assets/js/*.js a mano: son la salida del
@@ -44,6 +45,8 @@ aviso-legal.html           aviso legal
 privacidad.html            politica de privacidad
 cookies.html               aviso de cookies (el sitio no usa cookies)
 falsos-positivos.html      guia cuando Windows o un antivirus marcan el .exe
+changelog.html             historial de versiones (generado por make-changelog.mjs)
+en/index.html              landing en ingles (generada por make-en.mjs)
 site.css                   sistema de diseno completo (generado)
 site.js                    i18n ES/EN, tema, loader, galeria, FAQ (generado)
 vercel.json                cabeceras de cache y seguridad para Vercel
@@ -67,8 +70,10 @@ assets/
   audio/                   musica y sfx (se descargan del mismo dominio)
 
 downloads/
-  RagsMC_Launcher_Setup_v3.2.4.exe   instalador publicado (33.8 MB)
-  RagsMC_Launcher_Setup_v3.2.4.zip   misma version en zip
+  RagsMC_Launcher_Setup_v3.2.4.exe           instalador Windows (33.8 MB)
+  RagsMC_Launcher_Setup_v3.2.4.zip           Windows portable (37.3 MB)
+  RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz  paquete Linux x86_64 (35.4 MB)
+  RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256  hash del paquete Linux
 
 tools/
   src/                     FUENTES legibles de CSS y JS
@@ -80,10 +85,12 @@ assets-3d/, tools/blender, tools/seq, tools/img-orig
 
 DESCARGAS REALES
 ----------------
-- downloads/RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB)
-- downloads/RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB)
-Los SHA-256 publicados en falsos-positivos.html corresponden a estos dos
-archivos. Si se reemplazan los binarios hay que actualizar la tabla de hashes.
+- downloads/RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB, Windows)
+- downloads/RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB, Windows portable)
+- downloads/RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB, Linux x86_64)
+Los SHA-256 publicados en index.html y falsos-positivos.html corresponden a
+estos archivos (Windows y Linux). Si se reemplazan los binarios hay que
+actualizar la tabla de hashes y el .sha256 junto al tar.gz.
 
 DONDE SE PUBLICA
 ----------------
@@ -96,7 +103,7 @@ HSTS, nosniff, DENY de frames).
 
 SEO Y AEO
 ---------
-- title y description orientados a "launcher de Minecraft para Windows 10/11".
+- title y description orientados a "launcher de Minecraft para Windows y Linux".
 - JSON-LD @graph al final del body: Organization, WebSite, WebPage,
   SoftwareApplication, FAQPage y HowTo, con datos tomados del contenido real.
 - hreflang es + x-default, Open Graph y Twitter completos.

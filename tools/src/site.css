@@ -1748,6 +1748,63 @@ html.boot-ready body:not(.loaded) .hero-anim {
 }
 .dl-note svg { width: 14px; height: 14px; flex: none; margin-top: 1px; color: var(--green-ink); }
 
+/* ---------- Selector de plataforma (descarga) ---------- */
+.dl-platform-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px;
+  margin: 0 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-1);
+  box-shadow: var(--shadow-card);
+}
+.dl-platform-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s var(--ease-out), color .2s var(--ease-out), border-color .2s var(--ease-out), box-shadow .2s var(--ease-out);
+}
+.dl-platform-btn svg { width: 16px; height: 16px; flex: none; }
+.dl-platform-btn:hover { color: var(--text); background: rgba(127,127,127,.06); }
+.dl-platform-btn.is-active {
+  color: var(--text);
+  background: var(--surface-2);
+  border-color: var(--line-strong);
+  box-shadow: 0 8px 20px -14px rgba(0,0,0,.6);
+}
+.dl-platform-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.download-card[hidden] { display: none !important; }
+
+.install-platform-label { margin-bottom: 14px; }
+.install-note {
+  margin-top: 14px;
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+.req-linux-note {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.75;
+}
+.req-linux-note strong { color: var(--text); font-weight: 600; }
+
+
 .dl-side {
   padding: clamp(24px, 3.5vw, 34px);
   border-left: 1px solid var(--line);
@@ -2074,6 +2131,8 @@ html.boot-ready body:not(.loaded) .hero-anim {
 [data-theme="light"] .hash-box{ background: rgba(11, 15, 20, 0.03); }
 [data-theme="light"] .dl-side,
 [data-theme="light"] .spec-quote { background: rgba(11, 15, 20, 0.018); }
+[data-theme="light"] .dl-platform-btn.is-active { background: #fff; box-shadow: 0 8px 20px -14px rgba(15,23,42,.18); }
+[data-theme="light"] .dl-platform-switch { background: rgba(11,15,20,.03); }
 [data-theme="light"] .chip { background: rgba(11, 15, 20, 0.03); }
 [data-theme="light"] .hero-visual-glow { opacity: 0.55; }
 [data-theme="light"] .footer-brand p { color: var(--text-3); }
@@ -4491,3 +4550,20 @@ html.cinema .hero-letterbox { display: block; }
      En un telefono eso recorta el pico de Style & Layout del arranque. */
   .section, .hero { contain: layout style; }
 }
+
+.dl-panel[hidden] { display: none !important; }
+.install-col { display: grid; gap: clamp(36px, 5vw, 56px); }
+@media (max-width: 760px) {
+  .dl-platform-switch { display: flex; width: 100%; }
+  .dl-platform-btn { flex: 1; justify-content: center; padding: 10px 8px; font-size: 11.5px; }
+}
+
+.check-icon:empty::before {
+  content: "";
+  width: 10px;
+  height: 4px;
+  border-left: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.check-list-sm .check-icon:empty::before { width: 8px; height: 3.5px; }

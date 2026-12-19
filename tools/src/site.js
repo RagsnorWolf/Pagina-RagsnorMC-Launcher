@@ -3,8 +3,8 @@
 
   const I18N = {
     es: {
-      "meta.title": "RagsMc Launcher — Launcher de Minecraft para Windows 10/11",
-      "meta.desc": "Launcher independiente de Minecraft para Windows 10/11: 9 loaders, mods de CurseForge y Modrinth, multijugador con skins. Gratis y sin registro.",
+      "meta.title": "RagsMc Launcher — Launcher de Minecraft para Windows y Linux",
+      "meta.desc": "Launcher independiente de Minecraft para Windows y Linux: 9 loaders, mods de CurseForge y Modrinth, multijugador con skins. Gratis y sin registro.",
       "loader.text": "Generando mundo",
 
       "nav.project": "Proyecto",
@@ -15,26 +15,26 @@
       "nav.community": "Comunidad",
       "nav.downloadCta": "Descargar",
 
-      "hero.badge": "v3.2.3 ya disponible",
+      "hero.badge": "v3.2.4 ya disponible",
       "hero.title1": "El launcher que",
       "hero.title2": "Minecraft merecía.",
       "hero.sub": "Rápido, simple y con identidad propia. Todo lo que necesitás para jugar, en un solo lugar.",
-      "hero.cta": "Descargar para Windows",
+      "hero.cta": "Descargar gratis",
       "hero.cta2": "Ver capturas",
       "hero.meta1": "Gratis",
       "hero.meta2": "Sin registro",
-      "hero.meta3": "Windows 10/11 · v3.2.3",
+      "hero.meta3": "Windows 10/11 · Linux x86_64 · v3.2.4",
       "hero.stat1": "Versión recomendada",
       "hero.stat2": "Loaders compatibles",
       "hero.stat3": "Gestor de mods",
       "hero.stat3v": "Incluido",
-      "hero.stat4": "Instalador",
+      "hero.stat4": "Plataformas",
       "hero.floatServer": "Última versión",
 
       "about.eyebrow": "El proyecto",
       "about.title1": "No es otro launcher.",
       "about.title2": "Es el tuyo.",
-      "about.lead": "RagsMc Launcher es un launcher independiente de Minecraft para Windows: junta versiones, mods y ajustes en una sola ventana, sin pelearte con la configuración.",
+      "about.lead": "RagsMc Launcher es un launcher independiente de Minecraft para Windows y Linux: junta versiones, mods y ajustes en una sola ventana, sin pelearte con la configuración.",
       "about.p2": "Es un proyecto independiente, hecho por un jugador y mantenido junto a la comunidad. Sin telemetría, sin cuentas obligatorias y sin funciones que no pediste.",
       "about.check1": "Versiones, mods y ajustes en un solo lugar",
       "about.check2": "Interfaz propia, sin skin de tienda",
@@ -95,8 +95,10 @@
       "roadmap.v320.desc": "Skins con authlib-injector, cuentas premium y no premium y nueve loaders.",
       "roadmap.r3.title": "Mods 2.0",
       "roadmap.r3.desc": "Activar, desactivar y actualizar mods sin salir del launcher.",
-      "roadmap.r4.title": "Linux y macOS",
-      "roadmap.r4.desc": "Llevar el launcher a más sistemas, con la misma experiencia.",
+      "roadmap.v324.title": "Linux x86_64",
+      "roadmap.v324.desc": "Port completo para Linux con instalador, Java automático y la misma interfaz.",
+      "roadmap.r4.title": "macOS",
+      "roadmap.r4.desc": "Llevar el launcher a macOS con la misma experiencia.",
       "roadmap.r5.title": "Perfiles y sync",
       "roadmap.r5.desc": "Sincronizar ajustes y perfiles entre dispositivos.",
       "roadmap.note": "El roadmap puede cambiar. El feedback de la comunidad manda.",
@@ -104,22 +106,33 @@
       "download.eyebrow": "Descarga",
       "download.title1": "Listo para",
       "download.title2": "jugar.",
-      "download.desc": "Instalador para Windows 10/11. Sin registro, sin anuncios, sin sorpresas.",
+      "download.desc": "Instalador para Windows 10/11 y paquete para Linux x86_64. Sin registro, sin anuncios, sin sorpresas.",
+      "download.platformAria": "Elegir plataforma de descarga",
       "download.badgeWin": "Windows 10/11",
-      "download.badgeSize": "33.8 MB",
+      "download.badgeLinux": "Linux x86_64",
       "download.cardTitle": "RagsMc Launcher",
-      "download.cardCopy": "El instalador oficial, con todo lo necesario para empezar a jugar en menos de un minuto.",
+      "download.cardCopy": "Elegí tu plataforma y descargá la versión oficial. Sin registro, sin anuncios, sin sorpresas.",
+      "download.winTitle": "Windows 10/11",
+      "download.linuxTitle": "Linux x86_64",
       "download.cta": "Descargar para Windows",
+      "download.ctaLinux": "Descargar para Linux (.tar.gz)",
       "download.altZip": "Descargar ZIP portable",
       "download.altAv": "¿Windows lo marca como virus?",
+      "download.altSha": "Descargar .sha256",
+      "download.altInstall": "Cómo instalar en Linux",
       "download.note": "SHA-256 verificado. SmartScreen puede pedir confirmación: es normal en apps sin firma comercial.",
+      "download.noteLinux": "glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+). Sin firma GPG: verificá el SHA-256 antes de instalar.",
       "download.sideTitle": "Detalles de la release",
       "download.sideStatus": "Estable",
-      "download.metaFile": "Archivo",
-      "download.metaSize": "Tamaño",
+      "download.metaVersion": "Versión",
       "download.metaDate": "Publicado",
-      "download.metaDateValue": "14 dic 2026",
+      "download.metaDateWin": "Windows: 14 dic 2026",
+      "download.metaDateLinux": "Linux: 18 dic 2026",
+      "download.metaSize": "Tamaño",
+      "download.metaSizeWin": "Windows: 33.8 MB (ZIP 37.3 MB)",
+      "download.metaSizeLinux": "Linux: 35.4 MB",
       "download.metaPlatform": "Plataforma",
+      "download.metaPlatformValue": "Windows 10/11 64-bit · Linux x86_64 (glibc 2.39+)",
       "download.includesTitle": "Incluye",
       "download.include1": "Gestor de mods integrado",
       "download.include2": "Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot y Bukkit",
@@ -152,9 +165,9 @@
       "faq.a5": "Es un falso positivo habitual en instaladores indie sin firma comercial. Verificá el SHA-256 publicado arriba antes de ejecutarlo.",
       "faq.a5link": "Leer la guía de falsos positivos",
       "faq.q6": "¿Funciona en equipos de gama baja?",
-      "faq.a6": "Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y queda en 0,16 % de CPU en reposo. El límite real es el runtime: Windows 10/11 de 64 bits con D3D11.",
-      "faq.q7": "¿Va a estar para Linux o macOS?",
-      "faq.a7": "Está en el roadmap como fase v3.4. Todavía no hay fecha: preferimos publicarlo cuando funcione bien y no antes.",
+      "faq.a6": "Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y queda en 0,16 % de CPU en reposo. El límite real es el runtime: Windows 10/11 de 64 bits con D3D11 u OpenGL en Linux.",
+      "faq.q7": "¿Funciona en Linux o macOS?",
+      "faq.a7": "Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS sigue en el roadmap como fase v3.4.",
 
       "footer.tagline": "Launcher independiente de Minecraft. Hecho por jugadores, para jugadores.",
       "footer.product": "Producto",
@@ -191,7 +204,7 @@
       "install.eyebrow": "Instalación",
       "install.title1": "De cero a jugar",
       "install.title2": "en tres pasos.",
-      "install.desc": "Descargás, ejecutás y elegís versión. El launcher se encarga del resto.",
+      "install.desc": "Descargá, instalá en Windows o Linux y elegí versión. El launcher se encarga del resto.",
       "install.s1.num": "Paso 01",
       "install.s1.title": "Descargá el instalador",
       "install.s1.desc": "Bajá el .exe oficial desde esta página. Son 33 MB y no hace falta registrarse.",
@@ -202,12 +215,24 @@
       "install.s3.title": "Elegí versión y jugá",
       "install.s3.desc": "El launcher descarga el Java que necesita, arma la instancia y te deja jugar desde el mismo panel.",
       "install.card.label": "Antes de empezar",
-      "install.check1": "Windows 10 u 11 de 64 bits",
+      "install.check1": "Windows 10/11 o Linux x86_64",
       "install.check2": "2 GB de RAM libres (4 GB recomendado, 6 GB con mods)",
       "install.check3": "250 MB de disco para el launcher",
       "install.check4": "Internet para la primera descarga",
       "install.card.cta": "Descargar launcher",
-      "req.title": "Requisitos del sistema",
+      "install.linux.label": "En Linux x86_64",
+      "install.linux.s1.num": "Paso 01",
+      "install.linux.s1.title": "Descargá el paquete",
+      "install.linux.s1.desc": "Bajá el .tar.gz oficial y verificá su SHA-256 con el .sha256 publicado.",
+      "install.linux.s2.num": "Paso 02",
+      "install.linux.s2.title": "Instalá por usuario",
+      "install.linux.s2.desc": "Descomprimilo y ejecutá ./install.sh: instala en ~/.local sin sudo y crea la entrada en el menú.",
+      "install.linux.s3.num": "Paso 03",
+      "install.linux.s3.title": "Abrí y jugá",
+      "install.linux.s3.desc": "Iniciá RagsMc Launcher desde el menú o con ~/.local/bin/ragsmc. Para desinstalar, ejecutá ./uninstall.sh.",
+      "install.linux.note": "Para todos los usuarios: sudo PREFIX=/usr/local ./install.sh. Los datos quedan en ~/.local/share/com.ragsmc.ragsmc/.",
+      "install.linux.limits": "En Linux el fondo usa escenas fijas (sin video), Discord RPC queda inactivo y Wayland funciona vía XWayland.",
+      "req.title": "Requisitos del sistema en Windows",
       "req.head1": "Componente",
       "req.head2": "Mínimo",
       "req.head3": "Recomendado",
@@ -230,6 +255,8 @@
       "req.mc.min": "1.21.1",
       "req.mc.rec": "1.21.1 con Forge",
       "req.foot": "No hace falta instalar Java a mano: el launcher baja el runtime de cada versión (Java 8 para 1.16.5 o anteriores, 17 o 21 para las modernas) y verifica el SHA-256.",
+      "req.linuxTitle": "En Linux x86_64:",
+      "req.linux": "glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3, libstdc++ y OpenGL (Mesa o llvmpipe funciona más lento); 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco (1 GB para mundos y mods) e internet. La release publicada es solo x86_64 y no tiene firma GPG: verificá el SHA-256.",
       "hist.eyebrow": "Historial",
       "hist.title1": "Qué cambió,",
       "hist.title2": "versión por versión.",
@@ -263,7 +290,8 @@
       "hist.v322.i3": "Minimizar desde pantalla completa ya no vuelve a pantalla completa sin pedirlo: el regreso automático vence a los 20 s.",
       "hist.v322.i4": "Techo de rendimiento: en equipos de 2 núcleos o 4 GB, el perfil mínimo ya no cede al máximo al cambiar ajustes a mano.",
       "hist.v322.i5": "Detección de hardware por nombre de CPU y RAM real, con override RAGSMCTIER; el video de fondo se apaga en caliente si el equipo no lo sostiene.",
-      "hist.v324.title": "Capas en pausa hasta la suscripción",
+      "hist.v324.title": "Capas en pausa y build para Linux",
+      "hist.v324.linux": "Build Linux x86_64 publicado el 18 dic 2026: paquete .tar.gz de 35.4 MB con install.sh y uninstall.sh, instalación por usuario en ~/.local sin sudo, Java automático Temurin y la misma interfaz. Requiere glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
       "hist.v324.i1": "La pestaña Capas queda bloqueada mientras se termina el sistema de suscripción: muestra el aviso, la lista de lo que va a incluir y no deja elegir, importar ni guardar una capa. El PNG que ya estuviera en el perfil no se borra.",
       "hist.v324.i2": "La tarjeta del perfil marca Suscripción y avisa al tocarla sin abrir la pestaña; la portada y el estudio de skin dejan de dibujar la capa mientras el bloqueo esté activo.",
       "hist.v323.title": "Visor de skin y botón de guardado",
@@ -292,8 +320,8 @@
     },
 
     en: {
-      "meta.title": "RagsMc Launcher — Minecraft launcher for Windows 10/11",
-      "meta.desc": "Independent Minecraft launcher for Windows 10/11: 9 loaders, CurseForge and Modrinth mods, multiplayer with skins. Free, no sign-up.",
+      "meta.title": "RagsMc Launcher — Minecraft launcher for Windows and Linux",
+      "meta.desc": "Independent Minecraft launcher for Windows and Linux: 9 loaders, CurseForge and Modrinth mods, multiplayer with skins. Free, no sign-up.",
       "loader.text": "Generating world",
 
       "nav.project": "Project",
@@ -304,26 +332,26 @@
       "nav.community": "Community",
       "nav.downloadCta": "Download",
 
-      "hero.badge": "v3.2.3 out now",
+      "hero.badge": "v3.2.4 out now",
       "hero.title1": "The launcher",
       "hero.title2": "Minecraft deserved.",
       "hero.sub": "Fast, simple, and with an identity of its own. Everything you need to play, in one place.",
-      "hero.cta": "Download for Windows",
+      "hero.cta": "Download free",
       "hero.cta2": "See screenshots",
       "hero.meta1": "Free",
       "hero.meta2": "No sign-up",
-      "hero.meta3": "Windows 10/11 · v3.2.3",
+      "hero.meta3": "Windows 10/11 · Linux x86_64 · v3.2.4",
       "hero.stat1": "Recommended version",
       "hero.stat2": "Supported loaders",
       "hero.stat3": "Mod manager",
       "hero.stat3v": "Included",
-      "hero.stat4": "Installer",
+      "hero.stat4": "Platforms",
       "hero.floatServer": "Latest version",
 
       "about.eyebrow": "The project",
       "about.title1": "Not another launcher.",
       "about.title2": "It's yours.",
-      "about.lead": "RagsMc Launcher is an independent Minecraft launcher for Windows: versions, mods and settings in one window, without fighting the config.",
+      "about.lead": "RagsMc Launcher is an independent Minecraft launcher for Windows and Linux: versions, mods and settings in one window, without fighting the config.",
       "about.p2": "It's an independent project, built by a player and maintained with the community. No telemetry, no mandatory accounts, and no features you didn't ask for.",
       "about.check1": "Versions, mods, and settings in one place",
       "about.check2": "Its own interface, not a store skin",
@@ -384,8 +412,10 @@
       "roadmap.v320.desc": "Skins through authlib-injector, premium and non-premium accounts, nine loaders.",
       "roadmap.r3.title": "Mods 2.0",
       "roadmap.r3.desc": "Enable, disable, and update mods without leaving the launcher.",
-      "roadmap.r4.title": "Linux and macOS",
-      "roadmap.r4.desc": "Bring the launcher to more systems with the same experience.",
+      "roadmap.v324.title": "Linux x86_64",
+      "roadmap.v324.desc": "Full Linux port with installer, automatic Java and the same interface.",
+      "roadmap.r4.title": "macOS",
+      "roadmap.r4.desc": "Bring the launcher to macOS with the same experience.",
       "roadmap.r5.title": "Profiles and sync",
       "roadmap.r5.desc": "Sync settings and profiles across devices.",
       "roadmap.note": "The roadmap can change. Community feedback leads.",
@@ -393,22 +423,33 @@
       "download.eyebrow": "Download",
       "download.title1": "Ready to",
       "download.title2": "play.",
-      "download.desc": "Windows 10/11 installer. No sign-up, no ads, no surprises.",
+      "download.desc": "Installer for Windows 10/11 and package for Linux x86_64. No sign-up, no ads, no surprises.",
+      "download.platformAria": "Choose download platform",
       "download.badgeWin": "Windows 10/11",
-      "download.badgeSize": "33.8 MB",
+      "download.badgeLinux": "Linux x86_64",
       "download.cardTitle": "RagsMc Launcher",
-      "download.cardCopy": "The official installer, with everything you need to start playing in under a minute.",
+      "download.cardCopy": "Pick your platform and download the official build. No sign-up, no ads, no surprises.",
+      "download.winTitle": "Windows 10/11",
+      "download.linuxTitle": "Linux x86_64",
       "download.cta": "Download for Windows",
+      "download.ctaLinux": "Download for Linux (.tar.gz)",
       "download.altZip": "Download portable ZIP",
       "download.altAv": "Windows flags it as a virus?",
+      "download.altSha": "Download .sha256",
+      "download.altInstall": "How to install on Linux",
       "download.note": "SHA-256 verified. SmartScreen may ask for confirmation: that's normal for apps without a commercial signature.",
+      "download.noteLinux": "glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+). No GPG signature: verify the SHA-256 before installing.",
       "download.sideTitle": "Release details",
       "download.sideStatus": "Stable",
-      "download.metaFile": "File",
-      "download.metaSize": "Size",
+      "download.metaVersion": "Version",
       "download.metaDate": "Published",
-      "download.metaDateValue": "Dec 12, 2026",
+      "download.metaDateWin": "Windows: Dec 14, 2026",
+      "download.metaDateLinux": "Linux: Dec 18, 2026",
+      "download.metaSize": "Size",
+      "download.metaSizeWin": "Windows: 33.8 MB (ZIP 37.3 MB)",
+      "download.metaSizeLinux": "Linux: 35.4 MB",
       "download.metaPlatform": "Platform",
+      "download.metaPlatformValue": "Windows 10/11 64-bit \u00b7 Linux x86_64 (glibc 2.39+)",
       "download.includesTitle": "Includes",
       "download.include1": "Built-in mod manager",
       "download.include2": "Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot and Bukkit",
@@ -441,9 +482,9 @@
       "faq.a5": "It's a common false positive for indie installers without a commercial signature. Verify the SHA-256 above before running it.",
       "faq.a5link": "Read the false-positive guide",
       "faq.q6": "Does it work on low-end PCs?",
-      "faq.a6": "Yes. It reads real cores and RAM and picks one of four profiles: on 2-4 GB machines it turns off shadows, blur, animations and video, and idle CPU drops to 0.16%. The real limit is the runtime: Windows 10/11 64-bit with D3D11.",
-      "faq.q7": "Will it come to Linux or macOS?",
-      "faq.a7": "It is on the roadmap as phase v3.4. No date yet: we prefer to ship it when it works well, not before.",
+      "faq.a6": "Yes. It reads real cores and RAM and picks one of four profiles: on 2-4 GB machines it turns off shadows, blur, animations and video, and idle CPU drops to 0.16%. The real limit is the runtime: Windows 10/11 64-bit with D3D11, or OpenGL on Linux.",
+      "faq.q7": "Does it work on Linux or macOS?",
+      "faq.a7": "Linux x86_64 yes, since 3.2.4 (Dec 18, 2026): a 35.4 MB .tar.gz package with per-user install to ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 and OpenGL. macOS is still on the roadmap as phase v3.4.",
 
       "footer.tagline": "An independent Minecraft launcher. Made by players, for players.",
       "footer.product": "Product",
@@ -480,7 +521,7 @@
       "install.eyebrow": "Install",
       "install.title1": "From zero to playing",
       "install.title2": "in three steps.",
-      "install.desc": "Download, run, pick a version. The launcher handles the rest.",
+      "install.desc": "Download, install on Windows or Linux, and pick a version. The launcher handles the rest.",
       "install.s1.num": "Step 01",
       "install.s1.title": "Download the installer",
       "install.s1.desc": "Get the official .exe from this page. It's 33 MB and needs no sign-up.",
@@ -491,12 +532,24 @@
       "install.s3.title": "Pick a version and play",
       "install.s3.desc": "The launcher downloads the Java it needs, builds the instance and lets you play from the same panel.",
       "install.card.label": "Before you start",
-      "install.check1": "64-bit Windows 10 or 11",
+      "install.check1": "Windows 10/11 or Linux x86_64",
       "install.check2": "2 GB of free RAM (4 GB recommended, 6 GB with mods)",
       "install.check3": "250 MB of disk for the launcher",
       "install.check4": "Internet for the first download",
       "install.card.cta": "Download launcher",
-      "req.title": "System requirements",
+      "install.linux.label": "On Linux x86_64",
+      "install.linux.s1.num": "Step 01",
+      "install.linux.s1.title": "Download the package",
+      "install.linux.s1.desc": "Download the official .tar.gz and verify its SHA-256 with the published .sha256 file.",
+      "install.linux.s2.num": "Step 02",
+      "install.linux.s2.title": "Install per user",
+      "install.linux.s2.desc": "Extract it and run ./install.sh: it installs to ~/.local with no sudo and creates the menu entry.",
+      "install.linux.s3.num": "Step 03",
+      "install.linux.s3.title": "Open and play",
+      "install.linux.s3.desc": "Launch RagsMc Launcher from the menu or with ~/.local/bin/ragsmc. To uninstall, run ./uninstall.sh.",
+      "install.linux.note": "For all users: sudo PREFIX=/usr/local ./install.sh. Data stays in ~/.local/share/com.ragsmc.ragsmc/.",
+      "install.linux.limits": "On Linux the background uses still scenes (no video), Discord RPC stays inactive, and Wayland works through XWayland.",
+      "req.title": "System requirements on Windows",
       "req.head1": "Component",
       "req.head2": "Minimum",
       "req.head3": "Recommended",
@@ -519,6 +572,8 @@
       "req.mc.min": "1.21.1",
       "req.mc.rec": "1.21.1 with Forge",
       "req.foot": "You don't need to install Java by hand: the launcher downloads the runtime for each version (Java 8 for 1.16.5 and older, 17 or 21 for modern ones) and verifies its SHA-256.",
+      "req.linuxTitle": "On Linux x86_64:",
+      "req.linux": "glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3, libstdc++ and OpenGL (Mesa or llvmpipe works, but slower); 2 GB of RAM (4 GB recommended, 6 GB with mods), 250 MB of disk (1 GB for worlds and mods) and internet. The published release is x86_64 only and has no GPG signature: verify the SHA-256.",
       "hist.eyebrow": "Changelog",
       "hist.title1": "What changed,",
       "hist.title2": "version by version.",
@@ -552,7 +607,8 @@
       "hist.v322.i3": "Minimising from fullscreen no longer returns to fullscreen on its own: the automatic resume expires after 20 s.",
       "hist.v322.i4": "Performance ceiling: on 2-core or 4 GB machines the minimal profile no longer yields to maximum when settings are changed by hand.",
       "hist.v322.i5": "Hardware detection by CPU name and real RAM, with a RAGSMCTIER override; the background video switches off live when the machine cannot hold it.",
-      "hist.v324.title": "Capes paused until the subscription",
+      "hist.v324.title": "Capes paused and Linux build",
+      "hist.v324.linux": "Linux x86_64 build published on Dec 18, 2026: 35.4 MB .tar.gz package with install.sh and uninstall.sh, per-user install to ~/.local with no sudo, automatic Temurin Java and the same interface. Requires glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
       "hist.v324.i1": "The Capes tab is locked while the subscription system is finished: it shows the notice and what the feature will include, and it no longer lets you pick, import or save a cape. A cape already stored in the profile is not deleted.",
       "hist.v324.i2": "The profile card reads Subscription and warns on tap without opening the tab; the home model and the skin studio stop drawing the cape while the gate is closed.",
       "hist.v323.title": "Skin viewer and save button",
@@ -924,8 +980,11 @@
     if (menuBtn) {
       menuBtn.setAttribute("aria-label", t(mobileMenu && mobileMenu.classList.contains("is-open") ? "menu.close" : "menu.open"));
     }
-    const hashCopy = $(".hash-copy");
-    if (hashCopy) hashCopy.setAttribute("aria-label", t("hash.aria"));
+    $$("[data-i18n-aria]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-aria");
+      const value = dict[k];
+      if (value !== undefined) el.setAttribute("aria-label", value);
+    });
 
     galleryAria();
     if (slideCount) renderSlide(currentSlide, false);
@@ -1029,6 +1088,35 @@
       window.setTimeout(() => button.classList.remove("is-copied"), 1700);
     });
   });
+
+  /* ---------- Download platform switch ---------- */
+  const dlTabs = $$("[data-dl-tab]");
+  const dlPanels = $$("[data-dl-panel]");
+  if (dlTabs.length && dlPanels.length) {
+    const setDl = (name) => {
+      dlTabs.forEach((btn) => {
+        const on = btn.getAttribute("data-dl-tab") === name;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.setAttribute("tabindex", on ? "0" : "-1");
+      });
+      dlPanels.forEach((panel) => {
+        const on = panel.getAttribute("data-dl-panel") === name;
+        panel.hidden = !on;
+      });
+    };
+    dlTabs.forEach((btn) => {
+      btn.addEventListener("click", () => setDl(btn.getAttribute("data-dl-tab")));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        const i = dlTabs.indexOf(btn);
+        const next = dlTabs[(i + (e.key === "ArrowRight" ? 1 : dlTabs.length - 1)) % dlTabs.length];
+        next.focus();
+        setDl(next.getAttribute("data-dl-tab"));
+      });
+    });
+  }
 
   /* ---------- FAQ ---------- */
   const faqItems = $$(".faq-item");
