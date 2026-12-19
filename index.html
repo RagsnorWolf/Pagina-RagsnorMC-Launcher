@@ -135,7 +135,7 @@ if (!d.hasAttribute('data-reveals')) d.classList.remove('reveals-on');
 <p class="loader-word">Rags<span>Mc</span></p>
 <div class="loader-bar"><span id="loaderBar"></span></div>
 <div class="loader-row">
-<span data-i18n="loader.text">Iniciando launcher</span>
+<span data-i18n="loader.text">Generando mundo</span>
 <span class="mono" id="loaderPct">0%</span>
 </div>
 </div>
@@ -613,6 +613,14 @@ velo del hero no se distingue, y pesa un tercio. -->
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
 <span data-i18n="download.note">SHA-256 verificado. SmartScreen puede pedir confirmación: es normal en apps sin firma comercial.</span>
 </p>
+<p class="dl-guides">
+<span data-i18n="download.guidesLabel">Guías paso a paso:</span>
+<a href="./guias/instalar-windows.html" data-i18n="download.guideWin">Instalar en Windows</a>
+<span aria-hidden="true">·</span>
+<a href="./guias/verificar-sha-256.html" data-i18n="download.guideSha">Verificar SHA-256</a>
+<span aria-hidden="true">·</span>
+<a href="./guias/" data-i18n="download.guideAll">Ver todas las guías</a>
+</p>
 </div>
 
 <div class="dl-panel" id="dl-panel-linux" role="tabpanel" aria-labelledby="dl-tab-linux" data-dl-panel="linux" hidden>
@@ -634,6 +642,14 @@ velo del hero no se distingue, y pesa un tercio. -->
 <p class="dl-note">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
 <span data-i18n="download.noteLinux">glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+). Sin firma GPG: verificá el SHA-256 antes de instalar.</span>
+</p>
+<p class="dl-guides">
+<span data-i18n="download.guidesLabel">Guías paso a paso:</span>
+<a href="./guias/instalar-linux.html" data-i18n="download.guideLinux">Instalar en Linux</a>
+<span aria-hidden="true">·</span>
+<a href="./guias/verificar-sha-256.html" data-i18n="download.guideSha">Verificar SHA-256</a>
+<span aria-hidden="true">·</span>
+<a href="./guias/" data-i18n="download.guideAll">Ver todas las guías</a>
 </p>
 </div>
 </div>
@@ -1013,7 +1029,7 @@ velo del hero no se distingue, y pesa un tercio. -->
 </div>
 <div class="faq-item">
 <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span data-i18n="faq.q5">Windows lo marca como virus. ¿Es normal?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
-<div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" aria-hidden="true"><div><p><span data-i18n="faq.a5">Es un falso positivo habitual en instaladores indie sin firma comercial. Verificá el SHA-256 publicado arriba antes de ejecutarlo.</span> <a class="inline-link" href="./falsos-positivos.html" data-i18n="faq.a5link">Leer la guía de falsos positivos</a>.</p></div></div>
+<div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5" aria-hidden="true"><div><p><span data-i18n="faq.a5">Es un falso positivo habitual en instaladores indie sin firma comercial. Verificá el SHA-256 publicado arriba antes de ejecutarlo.</span> <a class="inline-link" href="./falsos-positivos.html" data-i18n="faq.a5link">Leer la guía de falsos positivos</a>. <a class="inline-link" href="./guias/verificar-sha-256.html" data-i18n="faq.a5sha">Cómo verificar el SHA-256</a>.</p></div></div>
 </div>
 <div class="faq-item">
 <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span data-i18n="faq.q6">¿Funciona en equipos de gama baja?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
@@ -1021,19 +1037,19 @@ velo del hero no se distingue, y pesa un tercio. -->
 </div>
 <div class="faq-item">
 <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span data-i18n="faq.q7">¿Funciona en Linux o macOS?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
-<div class="faq-panel" id="faq-a7" role="region" aria-labelledby="faq-q7" aria-hidden="true"><div><p data-i18n="faq.a7">Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.</p></div></div>
+<div class="faq-panel" id="faq-a7" role="region" aria-labelledby="faq-q7" aria-hidden="true"><div><p><span data-i18n="faq.a7">Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.</span> <a class="inline-link" href="./guias/instalar-linux.html" data-i18n="faq.a7link">Leer la guía de instalación en Linux</a>.</p></div></div>
 </div>
 <div class="faq-item">
 <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8"><span data-i18n="faq.q8">¿Cómo verifico que la descarga es auténtica?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
-<div class="faq-panel" id="faq-a8" role="region" aria-labelledby="faq-q8" aria-hidden="true"><div><p data-i18n="faq.a8">Calculá el SHA-256 del archivo y comparalo con el publicado en la sección de descarga. En Windows podés usar certutil o Get-FileHash; en Linux, sha256sum -c con el archivo .sha256. Si no coincide, no ejecutes el archivo y descargalo de nuevo.</p></div></div>
+<div class="faq-panel" id="faq-a8" role="region" aria-labelledby="faq-q8" aria-hidden="true"><div><p><span data-i18n="faq.a8">Calculá el SHA-256 del archivo y comparalo con el publicado en la sección de descarga. En Windows podés usar certutil o Get-FileHash; en Linux, sha256sum -c con el archivo .sha256. Si no coincide, no ejecutes el archivo y descargalo de nuevo.</span> <a class="inline-link" href="./guias/verificar-sha-256.html" data-i18n="faq.a8link">Ver la guía para verificar el SHA-256</a>.</p></div></div>
 </div>
 <div class="faq-item">
 <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9"><span data-i18n="faq.q9">¿Puedo instalar mods en Minecraft 1.21.1?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
-<div class="faq-panel" id="faq-a9" role="region" aria-labelledby="faq-q9" aria-hidden="true"><div><p data-i18n="faq.a9">Sí. El launcher incluye un centro de mods con catálogo de Modrinth y CurseForge, filtros por cargador y versión, y descarga directa. La versión recomendada es 1.21.1 con Forge; los mods para Fabric, NeoForge, Quilt y el resto de loaders se instalan desde la misma pantalla.</p></div></div>
+<div class="faq-panel" id="faq-a9" role="region" aria-labelledby="faq-q9" aria-hidden="true"><div><p><span data-i18n="faq.a9">Sí. El launcher incluye un centro de mods con catálogo de Modrinth y CurseForge, filtros por cargador y versión, y descarga directa. La versión recomendada es 1.21.1 con Forge; los mods para Fabric, NeoForge, Quilt y el resto de loaders se instalan desde la misma pantalla.</span> <a class="inline-link" href="./guias/mods-1-21-1.html" data-i18n="faq.a9link">Leer la guía de mods en 1.21.1</a>.</p></div></div>
 </div>
 <div class="faq-item">
 <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a10" id="faq-q10"><span data-i18n="faq.q10">¿Sirve para cuentas no premium y skins?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
-<div class="faq-panel" id="faq-a10" role="region" aria-labelledby="faq-q10" aria-hidden="true"><div><p data-i18n="faq.a10">Sí. Podés jugar con una cuenta no premium o iniciar sesión con Microsoft, y cambiar entre cuentas sin reiniciar el launcher. En servidores offline la skin elegida se ve con authlib-injector 1.2.8 y el servidor de skins local.</p></div></div>
+<div class="faq-panel" id="faq-a10" role="region" aria-labelledby="faq-q10" aria-hidden="true"><div><p><span data-i18n="faq.a10">Sí. Podés jugar con una cuenta no premium o iniciar sesión con Microsoft, y cambiar entre cuentas sin reiniciar el launcher. En servidores offline la skin elegida se ve con authlib-injector 1.2.8 y el servidor de skins local.</span> <a class="inline-link" href="./guias/cuenta-no-premium-skins.html" data-i18n="faq.a10link">Leer la guía de cuentas y skins</a>.</p></div></div>
 </div>
 <div class="faq-item">
 <h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a11" id="faq-q11"><span data-i18n="faq.q11">¿El launcher se actualiza solo?</span><span class="faq-icon" aria-hidden="true"></span></button></h3>
@@ -1081,6 +1097,7 @@ velo del hero no se distingue, y pesa un tercio. -->
 <div class="footer-col">
 <h4 data-i18n="footer.resources">Recursos</h4>
 <ul>
+<li><a href="./guias/" data-i18n="footer.guides">Guías</a></li>
 <li><a href="#galeria" data-i18n="nav.gallery">Galería</a></li>
 <li><a href="#faq" data-i18n="footer.faq">Preguntas frecuentes</a></li>
 <li><a href="./falsos-positivos.html" data-i18n="footer.falsePositive">Falsos positivos</a></li>

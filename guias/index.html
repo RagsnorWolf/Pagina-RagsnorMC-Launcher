@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías de RagsMc Launcher: instalar, mods y cuentas</title>
+<meta name="description" content="Guías paso a paso de RagsMc Launcher: instalar en Windows y Linux, verificar el SHA-256, mods en Minecraft 1.21.1 y cuentas no premium con skins.">
+<meta name="theme-color" content="#0B0F14">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Gonzalo Díaz (RagsnorWolf)">
+<link rel="canonical" href="https://ragslaunchermc.dpdns.org/guias/">
+<link rel="alternate" hreflang="es" href="https://ragslaunchermc.dpdns.org/guias/">
+<link rel="alternate" hreflang="en" href="https://ragslaunchermc.dpdns.org/en/guides/">
+<link rel="alternate" hreflang="x-default" href="https://ragslaunchermc.dpdns.org/guias/">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("ragsmc-theme");
+    var theme = t === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    /* La barra del navegador tiene que nacer del mismo color que el fondo. */
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0F14");
+  } catch (e) {}
+})();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RagsMc Launcher">
+<meta property="og:title" content="Guías de RagsMc Launcher: instalar, mods y cuentas">
+<meta property="og:description" content="Guías paso a paso de RagsMc Launcher: instalar en Windows y Linux, verificar el SHA-256, mods en Minecraft 1.21.1 y cuentas no premium con skins.">
+<meta property="og:url" content="https://ragslaunchermc.dpdns.org/guias/">
+<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Centro de guías de RagsMc Launcher">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guías de RagsMc Launcher: instalar, mods y cuentas">
+<meta name="twitter:description" content="Guías paso a paso de RagsMc Launcher: instalar en Windows y Linux, verificar el SHA-256, mods en Minecraft 1.21.1 y cuentas no premium con skins.">
+<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
+<meta name="twitter:image:alt" content="Centro de guías de RagsMc Launcher">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/wolf.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-100900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* generado por tools/fetch-fonts.py — no editar a mano */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:optional;src:url('/assets/fonts/inter-100900.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:400;font-display:optional;src:url('/assets/fonts/silk-400.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:700;font-display:optional;src:url('/assets/fonts/silk-700.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:600;font-display:optional;src:url('/assets/fonts/clash-600.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:700;font-display:optional;src:url('/assets/fonts/clash-700.woff2') format('woff2')}
+</style>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/assets/fonts/late.css" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://ragslaunchermc.dpdns.org/guias/#page","url":"https://ragslaunchermc.dpdns.org/guias/","name":"Guías de RagsMc Launcher","description":"Guías paso a paso de RagsMc Launcher: instalar en Windows y Linux, verificar el SHA-256, mods en Minecraft 1.21.1 y cuentas no premium con skins.","inLanguage":"es","dateModified":"2026-12-19","isPartOf":{"@id":"https://ragslaunchermc.dpdns.org/#website"},"publisher":{"@id":"https://ragslaunchermc.dpdns.org/#organization"},"about":{"@id":"https://ragslaunchermc.dpdns.org/#app"},"author":{"@type":"Person","name":"Gonzalo Díaz","alternateName":"RagsnorWolf"},"mainEntity":{"@id":"https://ragslaunchermc.dpdns.org/guias/#list"},"hasPart":[{"@id":"https://ragslaunchermc.dpdns.org/guias/instalar-windows.html#article"},{"@id":"https://ragslaunchermc.dpdns.org/guias/instalar-linux.html#article"},{"@id":"https://ragslaunchermc.dpdns.org/guias/verificar-sha-256.html#article"},{"@id":"https://ragslaunchermc.dpdns.org/guias/mods-1-21-1.html#article"},{"@id":"https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html#article"}]},{"@type":"ItemList","@id":"https://ragslaunchermc.dpdns.org/guias/#list","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Instalar RagsMc Launcher en Windows","url":"https://ragslaunchermc.dpdns.org/guias/instalar-windows.html"},{"@type":"ListItem","position":2,"name":"Instalar RagsMc Launcher en Linux","url":"https://ragslaunchermc.dpdns.org/guias/instalar-linux.html"},{"@type":"ListItem","position":3,"name":"Verificar el SHA-256 de la descarga","url":"https://ragslaunchermc.dpdns.org/guias/verificar-sha-256.html"},{"@type":"ListItem","position":4,"name":"Instalar mods en Minecraft 1.21.1","url":"https://ragslaunchermc.dpdns.org/guias/mods-1-21-1.html"},{"@type":"ListItem","position":5,"name":"Cuentas no premium y skins","url":"https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html"}]},{"@type":"BreadcrumbList","@id":"https://ragslaunchermc.dpdns.org/guias/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ragslaunchermc.dpdns.org/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://ragslaunchermc.dpdns.org/guias/"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="page-bg doc-bg" aria-hidden="true">
+  <div class="page-glow page-glow-a"></div>
+  <div class="page-glow page-glow-b"></div>
+  <div class="page-noise"></div>
+</div>
+
+<header class="doc-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="RagsMc Launcher — Inicio">
+      <img src="/assets/logo/wolf.svg" width="30" height="30" alt="">
+      <span class="brand-word">Rags<span>Mc</span></span>
+      <span class="brand-tag">Launcher</span>
+    </a>
+    <a class="doc-back" href="/" aria-label="Volver al inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>Volver al inicio</span>
+    </a>
+    <a class="doc-lang" href="/en/guides/" hreflang="en" lang="en" aria-label="Leer en inglés" title="Leer en inglés">EN</a>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="doc-main" id="main">
+  <div class="container">
+    <div class="doc-hero">
+      <p class="eyebrow"><span class="mono">Guías</span><span>Centro de ayuda</span></p>
+      <h1>Todo lo que necesitás,<br><em>paso a paso.</em></h1>
+      <p class="lead">Cinco guías prácticas para sacarle todo el jugo a RagsMc Launcher: instalarlo en Windows o Linux, comprobar que el archivo es auténtico, preparar mods en Minecraft 1.21.1 y jugar con cuentas no premium y skins propias.</p>
+      <div class="doc-meta">
+        <span class="pill pill-green"><span class="status-dot"></span>v3.2.4 · Windows y Linux</span>
+        <span class="pill">Actualizado el 19 dic 2026</span>
+        <span class="pill">5 guías</span>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+      <a class="guide-card" href="/guias/instalar-windows.html">
+        <span class="guide-num mono">Guía 01 · Windows</span>
+        <h2>Instalar RagsMc Launcher en Windows</h2>
+        <p>Descargá el instalador, verificá su SHA-256, ejecutalo sin permisos de administrador y dejá que el launcher descargue Java y arme la instancia.</p>
+        <span class="guide-more">Leer guía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="guide-card" href="/guias/instalar-linux.html">
+        <span class="guide-num mono">Guía 02 · Linux x86_64</span>
+        <h2>Instalar RagsMc Launcher en Linux</h2>
+        <p>Del .tar.gz al primer arranque: requisitos, ./install.sh por usuario en ~/.local, cómo desinstalar y dónde quedan los datos.</p>
+        <span class="guide-more">Leer guía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="guide-card" href="/guias/verificar-sha-256.html">
+        <span class="guide-num mono">Guía 03 · Seguridad</span>
+        <h2>Verificar el SHA-256 de la descarga</h2>
+        <p>Compará la huella del .exe, del .zip o del .tar.gz con certutil, Get-FileHash o sha256sum antes de ejecutar nada.</p>
+        <span class="guide-more">Leer guía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="guide-card" href="/guias/mods-1-21-1.html">
+        <span class="guide-num mono">Guía 04 · Minecraft 1.21.1</span>
+        <h2>Instalar mods en Minecraft 1.21.1</h2>
+        <p>Creá una instancia con Forge, Fabric, NeoForge o Quilt y buscá en Modrinth o CurseForge desde el centro de mods del launcher.</p>
+        <span class="guide-more">Leer guía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+      <a class="guide-card" href="/guias/cuenta-no-premium-skins.html">
+        <span class="guide-num mono">Guía 05 · Cuentas y skins</span>
+        <h2>Cuentas no premium y skins</h2>
+        <p>Agregá cuentas de Microsoft o no premium, cambiá de perfil sin reiniciar y subí tu skin PNG de 64×64 en el estudio de skin.</p>
+        <span class="guide-more">Leer guía <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+      </a>
+    </div>
+
+    <aside class="guide-related" aria-label="Enlaces rápidos">
+      <span class="label">Enlaces rápidos</span>
+      <ul>
+        <li><a href="/#descarga">Descargar RagsMc Launcher</a></li>
+        <li><a href="/falsos-positivos.html">Falsos positivos: si Windows lo marca como virus</a></li>
+        <li><a href="/changelog.html">Historial de versiones</a></li>
+        <li><a href="/en/guides/" hreflang="en" lang="en">Guides in English</a></li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer doc-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> RagsMc Launcher. Proyecto independiente.</p>
+      <p class="footer-disclaimer">No afiliado a Mojang Studios ni Microsoft. Minecraft es una marca de Mojang Synergies AB.</p>
+      <nav class="footer-legal" aria-label="Documentos y recursos">
+        <a href="/guias/">Guías</a>
+        <a href="/falsos-positivos.html">Falsos positivos</a>
+        <a href="/changelog.html">Historial</a>
+        <a href="/aviso-legal.html">Aviso legal</a>
+        <a href="/privacidad.html">Privacidad</a>
+        <a href="/cookies.html">Cookies</a>
+        <a href="/en/guides/" hreflang="en" lang="en">Guides in English</a>
+      </nav>
+      <a class="footer-top" href="/"><span>Volver al inicio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Copiado</span>
+</div>
+
+<script src="/doc.js" defer></script>
+</body>
+</html>

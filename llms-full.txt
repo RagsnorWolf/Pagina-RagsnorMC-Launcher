@@ -90,6 +90,50 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 - WhatsApp: https://whatsapp.com/channel/0029VbBOkGf9WtC0e7cYaK0B
 - GitHub: https://github.com/RagsnorWolf/Pagina-RagsnorMC-Launcher
 
+## Guias paso a paso
+
+Centro de guias en espanol: https://ragslaunchermc.dpdns.org/guias/ · en ingles: https://ragslaunchermc.dpdns.org/en/guides/
+
+### Instalar en Windows (https://ragslaunchermc.dpdns.org/guias/instalar-windows.html)
+
+1. Requisitos: Windows 10 u 11 de 64 bits, 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco (1 GB o mas para mundos y mods), GPU con Direct3D 11 (o WARP) e internet. Java no hace falta instalarlo a mano.
+2. Descarga RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB) o el ZIP portable (37.3 MB); el instalador se publica el 14 de diciembre de 2026.
+3. Verifica el SHA-256 antes de ejecutar: Get-FileHash .\RagsMC_Launcher_Setup_v3.2.4.exe -Algorithm SHA256 en PowerShell o certutil -hashfile RagsMC_Launcher_Setup_v3.2.4.exe SHA256 en CMD. Debe coincidir con 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF.
+4. Ejecuta el instalador: se instala por usuario en %LOCALAPPDATA%\Programs\RagsMC Launcher sin permisos de administrador, crea accesos directos y guarda los datos en %APPDATA%\RagsMC\RagsMC Launcher. Si SmartScreen avisa, elegi "Mas informacion" y "Ejecutar de todas formas" solo si el hash coincidio.
+5. Abre el launcher, elegi Minecraft 1.21.1 con Forge (o Vanilla, Fabric, NeoForge, Quilt u otro de los nueve loaders) y juga. Para actualizar, ejecuta el instalador nuevo encima; para desinstalar, usa Desinstalar.exe o Configuracion > Aplicaciones (no borra los datos).
+
+### Instalar en Linux x86_64 (https://ragslaunchermc.dpdns.org/guias/instalar-linux.html)
+
+1. Requisitos: Linux x86_64, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3, libstdc++, OpenGL (Mesa o llvmpipe) e internet. Sin firma GPG.
+2. Descarga RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB) y su archivo .sha256; publicado el 18 de diciembre de 2026.
+3. Verifica con sha256sum -c RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256 (debe responder OK); el hash es A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C.
+4. Descomprime con tar -xzf, entra en la carpeta y ejecuta ./install.sh: instala por usuario en ~/.local/opt/ragsmc, crea el enlace ~/.local/bin/ragsmc, la entrada de menu y los iconos, sin sudo. Para todos los usuarios: sudo PREFIX=/usr/local ./install.sh.
+5. Abre RagsMc Launcher desde el menu o con ~/.local/bin/ragsmc. Los datos quedan en ~/.local/share/com.ragsmc.ragsmc/; ./uninstall.sh quita el programa sin borrarlos. La 3.2.4 no documenta actualizacion automatica en Linux: descarga el paquete nuevo y ejecuta ./install.sh encima. Notas: sin video de fondo, Discord RPC inactivo, Wayland via XWayland (GDK_BACKEND=x11 ragsmc si falla), OpenGL por software con LIBGL_ALWAYS_SOFTWARE=1.
+
+### Verificar el SHA-256 (https://ragslaunchermc.dpdns.org/guias/verificar-sha-256.html)
+
+- Hashes oficiales 3.2.4: .exe 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF; .zip 176F509F3813C447A912C2CF480CADD5E27BC652EECCE30CFA69B13A0B269693; .tar.gz Linux A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C.
+- Windows PowerShell: Get-FileHash .\RagsMC_Launcher_Setup_v3.2.4.exe -Algorithm SHA256
+- Windows CMD: certutil -hashfile RagsMC_Launcher_Setup_v3.2.4.exe SHA256
+- Linux: sha256sum -c RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256 (o sha256sum RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz)
+- Si el hash no coincide, no ejecutes el archivo: borralo, descargalo de nuevo y repeti la verificacion.
+
+### Mods en Minecraft 1.21.1 (https://ragslaunchermc.dpdns.org/guias/mods-1-21-1.html)
+
+1. Crea en Instalaciones una instancia de Minecraft 1.21.1 con un cargador de mods: Forge (recomendado), Fabric, NeoForge o Quilt; activala.
+2. Abri el Centro de mods: solapas "Buscar mods" y "Cargadores".
+3. Filtra por fuente (Modrinth o CurseForge), version 1.21.1 y cargador; pulsa "Buscar".
+4. Instala el mod desde su tarjeta y elegi la version compatible en el dialogo si aparece; el JAR se copia a la carpeta mods de la instancia activa.
+5. Los mods se activan o desactivan sin borrar el JAR desde el contenido de la instancia. La solapa "Cargadores" permite elegir version, "Ver builds", build recomendada o ultima e "Instalar" Forge, que crea la instancia.
+
+### Cuentas no premium y skins (https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html)
+
+- Cuenta de Microsoft (premium): Conectar Microsoft, abrir microsoft.com/link, ingresar el codigo y aprobar; perfil real con skin y capas.
+- Cuenta no premium: boton "Cuenta no premium", elegir nombre (por ejemplo Steve); genera un UUID offline para servidores sin autenticacion.
+- Cambiar de cuenta: boton "Usar cuenta" en la tarjeta; es inmediato y se aplica al iniciar la proxima instancia, sin cerrar el launcher.
+- Estudio de skin: "Elegir PNG" con un PNG de 64x64, auto-rotar, capa externa, modelo Classic o Slim, centrar, "Guardar skin", "Descartar" o "Quitar skin".
+- En servidores offline la skin se muestra con authlib-injector 1.2.8 y el servidor de skins local. La pestana Capas esta en pausa hasta terminar el sistema de suscripcion; un PNG ya guardado no se borra.
+
 ## Preguntas frecuentes
 
 ### ¿Qué es RagsMc Launcher?

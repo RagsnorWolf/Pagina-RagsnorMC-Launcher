@@ -2406,6 +2406,7 @@ html.boot-ready body:not(.loaded) .hero-anim {
 .doc-body ul + p, .doc-body ol + p { margin-top: 16px; }
 .doc-body li::marker { color: var(--text-3); }
 .doc-body strong { color: var(--text); font-weight: 600; }
+.doc-body code { overflow-wrap: anywhere; word-break: break-word; }
 .doc-body a:not(.btn) { color: var(--accent-ink); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .doc-body a:not(.btn):hover { color: var(--text); }
 
@@ -2521,6 +2522,61 @@ html.boot-ready body:not(.loaded) .hero-anim {
   .cmd { padding: 12px; overflow-x: visible; }
   .cmd code { display: block; white-space: pre-wrap; word-break: break-all; font-size: 10px; }
   .cmd .copy-mini { position: static; width: 100%; margin-top: 10px; }
+}
+
+/* ---------- Centro de guías ---------- */
+.doc-lang {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 10px;
+  border: 1px solid var(--line); border-radius: 999px;
+  color: var(--text-2); font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em;
+  text-decoration: none; transition: color .2s, border-color .2s, background .2s;
+}
+.doc-lang:hover { color: var(--text); border-color: var(--line-strong); background: var(--surface-1); }
+
+.guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.guide-card {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-2));
+  color: inherit; text-decoration: none;
+  transition: transform .25s var(--ease-out), border-color .25s, background .25s;
+}
+.guide-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+.guide-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.guide-card .guide-num { font-size: 9px; letter-spacing: .14em; color: var(--accent-ink); }
+.guide-card h2 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; color: var(--text); }
+.guide-card p { margin: 0; color: var(--text-2); font-size: 12.8px; line-height: 1.6; }
+.guide-card .guide-more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; color: var(--accent-ink); font-family: var(--font-mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+.guide-card .guide-more svg { width: 13px; height: 13px; transition: transform .22s var(--ease-out); }
+.guide-card:hover .guide-more svg { transform: translateX(3px); }
+
+.guide-related {
+  margin-top: clamp(36px, 5vw, 52px); padding: 20px 22px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface-1);
+}
+.guide-related .label { display: block; margin-bottom: 12px; }
+.guide-related ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 20px; list-style: none; margin: 0; padding: 0; }
+.guide-related a { display: inline-flex; align-items: center; gap: 8px; padding: 5px 0; color: var(--text-2); font-size: 12.8px; text-decoration: none; }
+.guide-related a::before { content: "\2192"; color: var(--accent-ink); font-family: var(--font-mono); font-size: 11px; }
+.guide-related a:hover { color: var(--text); }
+.doc-body .guide-related a { color: var(--text-2); text-decoration: none; }
+.doc-body .guide-related a:hover { color: var(--text); }
+
+.callout-warn { border-color: rgba(255, 201, 60, .28); background: rgba(255, 201, 60, .06); }
+.callout-warn svg { color: var(--gold); }
+
+.dl-guides {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  margin-top: 18px; color: var(--text-3); font-size: 10.5px; line-height: 1.6;
+}
+.dl-guides a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.dl-guides a:hover { color: var(--text); }
+
+@media (max-width: 700px) {
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-related ul { grid-template-columns: 1fr; }
 }
 
 /* ============================================================

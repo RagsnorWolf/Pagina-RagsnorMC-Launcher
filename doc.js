@@ -14,6 +14,23 @@
   var toastText = document.getElementById("toastText");
   var timer = null;
 
+  var isEn = String(root.getAttribute("lang") || "").toLowerCase().indexOf("en") === 0;
+  var STR = isEn
+    ? {
+        toLight: "Switch to light theme",
+        toDark: "Switch to dark theme",
+        copied: "Copied to clipboard",
+        copyFail: "Couldn't copy",
+        copiedShort: "Copied",
+      }
+    : {
+        toLight: "Cambiar a tema claro",
+        toDark: "Cambiar a tema oscuro",
+        copied: "Copiado al portapapeles",
+        copyFail: "No se pudo copiar",
+        copiedShort: "Copiado",
+      };
+
   if (year) year.textContent = String(new Date().getFullYear());
 
   function applyTheme(theme, persist) {
@@ -21,7 +38,7 @@
     if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0F14");
     if (toggle) {
       toggle.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
-      toggle.setAttribute("aria-label", theme === "light" ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+      toggle.setAttribute("aria-label", theme === "light" ? STR.toDark : STR.toLight);
     }
     if (persist) { try { localStorage.setItem("ragsmc-theme", theme); } catch (e) {} }
   }
@@ -70,11 +87,11 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (button) {
     button.addEventListener("click", function () {
       writeClipboard(button.getAttribute("data-copy") || "").then(function (ok) {
-        if (!ok) { showToast("No se pudo copiar"); return; }
-        showToast("Copiado al portapapeles");
+        if (!ok) { showToast(STR.copyFail); return; }
+        showToast(STR.copied);
         var original = button.textContent;
         button.classList.add("is-copied");
-        button.textContent = "Copiado";
+        button.textContent = STR.copiedShort;
         window.setTimeout(function () {
           button.classList.remove("is-copied");
           button.textContent = original;

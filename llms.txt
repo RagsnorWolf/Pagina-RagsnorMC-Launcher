@@ -44,6 +44,13 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 
 - [Inicio](https://ragslaunchermc.dpdns.org/): presentacion, capturas, descarga, requisitos y preguntas frecuentes.
 - [English](https://ragslaunchermc.dpdns.org/en/): landing en ingles con funciones, requisitos, descarga y preguntas frecuentes.
+- [Guias](https://ragslaunchermc.dpdns.org/guias/): centro de guias paso a paso en espanol.
+- [Instalar en Windows](https://ragslaunchermc.dpdns.org/guias/instalar-windows.html): requisitos, instalador .exe, SmartScreen, ZIP portable y actualizacion.
+- [Instalar en Linux x86_64](https://ragslaunchermc.dpdns.org/guias/instalar-linux.html): requisitos, ./install.sh en ~/.local, datos y desinstalacion.
+- [Verificar el SHA-256](https://ragslaunchermc.dpdns.org/guias/verificar-sha-256.html): hashes oficiales de la 3.2.4 y comandos para Windows y Linux.
+- [Mods en Minecraft 1.21.1](https://ragslaunchermc.dpdns.org/guias/mods-1-21-1.html): instancia con Forge, Fabric, NeoForge o Quilt y centro de mods.
+- [Cuentas no premium y skins](https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html): cuentas Microsoft y no premium, cambio sin reiniciar y estudio de skin.
+- [Guides in English](https://ragslaunchermc.dpdns.org/en/guides/): centro de guias en ingles (instalar, SHA-256, mods, cuentas y skins).
 - [Falsos positivos](https://ragslaunchermc.dpdns.org/falsos-positivos.html): que hacer si Windows o un antivirus marcan el instalador, como verificar el SHA-256 y como reportarlo.
 - [Historial de versiones](https://ragslaunchermc.dpdns.org/changelog.html): que cambio en cada release, con fecha y enlace de descarga.
 - [Aviso legal](https://ragslaunchermc.dpdns.org/aviso-legal.html): titularidad, marcas de terceros, garantias y responsabilidad.

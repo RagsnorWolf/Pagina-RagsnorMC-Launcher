@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuentas no premium y skins en RagsMc Launcher: guía completa</title>
+<meta name="description" content="Agregá cuentas de Microsoft o no premium, cambiá de perfil sin reiniciar el launcher y subí tu skin PNG 64×64 para servidores offline y premium.">
+<meta name="theme-color" content="#0B0F14">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Gonzalo Díaz (RagsnorWolf)">
+<link rel="canonical" href="https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html">
+<link rel="alternate" hreflang="es" href="https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html">
+<link rel="alternate" hreflang="en" href="https://ragslaunchermc.dpdns.org/en/guides/non-premium-accounts-skins.html">
+<link rel="alternate" hreflang="x-default" href="https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem("ragsmc-theme");
+    var theme = t === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    /* La barra del navegador tiene que nacer del mismo color que el fondo. */
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "light" ? "#F7F8FA" : "#0B0F14");
+  } catch (e) {}
+})();
+</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="RagsMc Launcher">
+<meta property="og:title" content="Cuentas no premium y skins en RagsMc Launcher: guía completa">
+<meta property="og:description" content="Agregá cuentas de Microsoft o no premium, cambiá de perfil sin reiniciar el launcher y subí tu skin PNG 64×64 para servidores offline y premium.">
+<meta property="og:url" content="https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html">
+<meta property="og:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Cuentas no premium y skins en RagsMc Launcher">
+<meta property="og:locale" content="es_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cuentas no premium y skins en RagsMc Launcher: guía completa">
+<meta name="twitter:description" content="Agregá cuentas de Microsoft o no premium, cambiá de perfil sin reiniciar el launcher y subí tu skin PNG 64×64 para servidores offline y premium.">
+<meta name="twitter:image" content="https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg">
+<meta name="twitter:image:alt" content="Cuentas no premium y skins en RagsMc Launcher">
+<link rel="icon" type="image/svg+xml" href="/assets/logo/wolf.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-100900.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* generado por tools/fetch-fonts.py — no editar a mano */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:optional;src:url('/assets/fonts/inter-100900.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:400;font-display:optional;src:url('/assets/fonts/silk-400.woff2') format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:700;font-display:optional;src:url('/assets/fonts/silk-700.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:600;font-display:optional;src:url('/assets/fonts/clash-600.woff2') format('woff2')}
+@font-face{font-family:'Clash Display';font-style:normal;font-weight:700;font-display:optional;src:url('/assets/fonts/clash-700.woff2') format('woff2')}
+</style>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/assets/fonts/late.css" media="print" onload="this.media='all'">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html#article","url":"https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html","name":"Cuentas no premium y skins en RagsMc Launcher","description":"Agregá cuentas de Microsoft o no premium, cambiá de perfil sin reiniciar el launcher y subí tu skin PNG 64×64 para servidores offline y premium.","inLanguage":"es","datePublished":"2026-12-19","dateModified":"2026-12-19","author":{"@type":"Person","name":"Gonzalo Díaz","alternateName":"RagsnorWolf"},"publisher":{"@id":"https://ragslaunchermc.dpdns.org/#organization"},"isPartOf":{"@id":"https://ragslaunchermc.dpdns.org/guias/#page"},"about":{"@id":"https://ragslaunchermc.dpdns.org/#app"},"mainEntityOfPage":"https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html","image":"https://ragslaunchermc.dpdns.org/assets/logo/og-cover.jpg","proficiencyLevel":"Beginner"},{"@type":"BreadcrumbList","@id":"https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://ragslaunchermc.dpdns.org/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://ragslaunchermc.dpdns.org/guias/"},{"@type":"ListItem","position":3,"name":"Cuentas y skins","item":"https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html"}]}]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<div class="page-bg doc-bg" aria-hidden="true">
+  <div class="page-glow page-glow-a"></div>
+  <div class="page-glow page-glow-b"></div>
+  <div class="page-noise"></div>
+</div>
+
+<header class="doc-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="RagsMc Launcher — Inicio">
+      <img src="/assets/logo/wolf.svg" width="30" height="30" alt="">
+      <span class="brand-word">Rags<span>Mc</span></span>
+      <span class="brand-tag">Launcher</span>
+    </a>
+    <a class="doc-back" href="/guias/" aria-label="Todas las guías">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      <span>Todas las guías</span>
+    </a>
+    <a class="doc-lang" href="/en/guides/non-premium-accounts-skins.html" hreflang="en" lang="en" aria-label="Leer en inglés" title="Leer en inglés">EN</a>
+    <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="doc-main" id="main">
+  <div class="container">
+    <div class="doc-hero">
+      <p class="eyebrow"><span class="mono">Guía</span><span>Cuentas y skins</span></p>
+      <h1>Cuentas y skins<br><em>a tu manera.</em></h1>
+      <p class="lead">En RagsMc Launcher conviven cuentas de Microsoft (premium) y cuentas no premium en el mismo perfil. Podés cambiar de una a otra sin reiniciar el launcher y personalizar tu skin desde el estudio de skin con un PNG de 64×64.</p>
+      <div class="doc-meta">
+        <span class="pill pill-green"><span class="status-dot"></span>Multicuenta</span>
+        <span class="pill">authlib-injector 1.2.8</span>
+        <span class="pill">Sin reiniciar</span>
+      </div>
+    </div>
+
+    <div class="doc-layout">
+      <aside class="doc-toc" aria-label="Contenido de la página">
+        <p class="label">En esta página</p>
+        <ol>
+          <li><a href="#cuentas">Tipos de cuenta</a></li>
+          <li><a href="#agregar">Agregar una cuenta</a></li>
+          <li><a href="#cambiar">Cambiar de cuenta sin reiniciar</a></li>
+          <li><a href="#skins">Tu skin en el estudio de skin</a></li>
+          <li><a href="#offline">Skins en servidores offline y premium</a></li>
+          <li><a href="#problemas">Si algo no se ve</a></li>
+        </ol>
+      </aside>
+
+      <article class="doc-body">
+        <section id="cuentas">
+        <h2>Tipos de cuenta</h2>
+        <p>El launcher maneja dos formas de jugar en paralelo:</p>
+        <ul>
+        <li><strong>Cuenta de Microsoft (premium):</strong> usa tu perfil real de Minecraft, con skin, capas y acceso a servidores premium.</li>
+        <li><strong>Cuenta no premium:</strong> genera un UUID offline y sirve para servidores sin autenticación. Podés crear las que quieras y alternar al instante.</li>
+        </ul>
+        <div class="callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><p><strong>Sin cuenta obligatoria.</strong> Para descargar el launcher o jugar con una cuenta no premium no necesitás registrarte en ningún sitio, y el launcher no incluye telemetría.</p></div>
+        </section>
+        
+        <section id="agregar">
+        <h2>Agregar una cuenta</h2>
+        <h3>Cuenta de Microsoft</h3>
+        <ol>
+        <li>Entrá a la pantalla de cuentas (Multicuenta) y pulsá <strong>Conectar Microsoft</strong>.</li>
+        <li>El launcher muestra un código y el enlace de verificación. Abrí <code>microsoft.com/link</code> en tu navegador, ingresá el código y aprobá el acceso con tu cuenta de Microsoft.</li>
+        <li>Cuando el launcher detecta la aprobación, agrega la cuenta a la lista automáticamente.</li>
+        </ol>
+        <h3>Cuenta no premium</h3>
+        <ol>
+        <li>En la misma pantalla pulsá <strong>Cuenta no premium</strong>.</li>
+        <li>Escribí el nombre de usuario que quieras (por ejemplo, <code>Steve</code>) y confirmá. El launcher genera el UUID offline.</li>
+        </ol>
+        <p>Podés tener todas las cuentas que quieras en la lista, renombrarlas o eliminarlas cuando ya no las uses.</p>
+        </section>
+        
+        <section id="cambiar">
+        <h2>Cambiar de cuenta sin reiniciar</h2>
+        <p>Cada cuenta tiene su tarjeta en la pantalla de cuentas. La que está en uso lleva la marca <strong>En uso</strong>. Para cambiar a otra, pulsá <strong>Usar cuenta</strong> en su tarjeta: el cambio es inmediato y se aplica la próxima vez que inicies una instancia, sin cerrar el launcher.</p>
+        <p>Desde la misma tarjeta podés renombrar o eliminar una cuenta. Si borrás la cuenta activa, elegí otra antes de jugar.</p>
+        </section>
+        
+        <section id="skins">
+        <h2>Tu skin en el estudio de skin</h2>
+        <p>El <strong>estudio de skin</strong> muestra un modelo 3D que podés girar para ver cómo te ven los demás jugadores.</p>
+        <ol>
+        <li>Entrá al estudio de skin y tocá <strong>Elegir PNG</strong>. Elegí un archivo PNG de skin de <strong>64×64</strong> píxeles (el formato moderno de Minecraft, con capa externa incluida).</li>
+        <li>Girá el modelo con <strong>Auto-rotar</strong> o moviéndolo, activá o desactivá la <strong>Capa externa</strong> y elegí el modelo <strong>Classic</strong> (brazos de 4 px) o <strong>Slim</strong> (brazos de 3 px).</li>
+        <li>Si querés, ajustá el encuadre con <strong>Centrar</strong> y tocá <strong>Guardar skin</strong>. Si te arrepentís, <strong>Descartar</strong> vuelve a la skin anterior y <strong>Quitar skin</strong> la elimina.</li>
+        </ol>
+        <p>En el panel lateral también podés editar tu nombre y copiar tu UUID.</p>
+        </section>
+        
+        <section id="offline">
+        <h2>Skins en servidores offline y premium</h2>
+        <p>En <strong>servidores premium</strong> la skin la resuelve tu cuenta de Microsoft. En <strong>servidores offline</strong> (sin autenticación) la skin elegida se muestra con <strong>authlib-injector 1.2.8</strong> y el servidor de skins local del launcher.</p>
+        <div class="callout callout-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p><strong>Las capas están en pausa.</strong> La pestaña Capas no permite elegir, importar ni guardar una capa mientras se termina el sistema de suscripción. Si ya tenías un PNG en tu perfil, no se borra.</p></div>
+        </section>
+        
+        <section id="problemas">
+        <h2>Si algo no se ve</h2>
+        <ul>
+        <li><strong>La skin no aparece en un servidor offline:</strong> verificá que el servidor permita skins personalizadas y que estés usando la cuenta activa con la skin guardada.</li>
+        <li><strong>El PNG no se ve bien:</strong> usá un archivo PNG de 64×64 píxeles con el formato de skin de Minecraft.</li>
+        <li><strong>No aparece el código de Microsoft:</strong> cerrá el diálogo, volvé a pulsar Conectar Microsoft y abrí <code>microsoft.com/link</code> para ingresar el código nuevo.</li>
+        <li><strong>Necesitás ayuda:</strong> abrí un <a href="https://github.com/RagsnorWolf/Pagina-RagsnorMC-Launcher/issues" target="_blank" rel="noopener noreferrer">issue en GitHub</a> o escribí a <a href="mailto:gonzalo30diaz@gmail.com">gonzalo30diaz@gmail.com</a>.</li>
+        </ul>
+        </section>
+
+        <aside class="guide-related" aria-label="Seguí leyendo">
+          <span class="label">Seguí leyendo</span>
+          <ul>
+          <li><a href="/guias/instalar-windows.html">Instalar en Windows</a></li>
+          <li><a href="/guias/instalar-linux.html">Instalar en Linux</a></li>
+          <li><a href="/guias/verificar-sha-256.html">Verificar el SHA-256</a></li>
+          <li><a href="/guias/mods-1-21-1.html">Mods en 1.21.1</a></li>
+          <li><a href="/guias/">Todas las guías</a></li>
+          </ul>
+        </aside>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer doc-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>© <span id="year">2026</span> RagsMc Launcher. Proyecto independiente.</p>
+      <p class="footer-disclaimer">No afiliado a Mojang Studios ni Microsoft. Minecraft es una marca de Mojang Synergies AB.</p>
+      <nav class="footer-legal" aria-label="Documentos y recursos">
+        <a href="/guias/">Guías</a>
+        <a href="/falsos-positivos.html">Falsos positivos</a>
+        <a href="/changelog.html">Historial</a>
+        <a href="/aviso-legal.html">Aviso legal</a>
+        <a href="/privacidad.html">Privacidad</a>
+        <a href="/cookies.html">Cookies</a>
+        <a href="/en/guides/" hreflang="en" lang="en">Guides in English</a>
+      </nav>
+      <a class="footer-top" href="/"><span>Volver al inicio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Copiado</span>
+</div>
+
+<script src="/doc.js" defer></script>
+</body>
+</html>
