@@ -29,7 +29,7 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 - Linux x86_64: RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB)
 - Publicado Linux: 18 de diciembre de 2026
 - SHA-256 Linux (.tar.gz): A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C
-- Plataformas: Windows 10/11 (64-bit) y Linux x86_64 (glibc 2.39+)
+- Plataformas: Windows 10/11 (64-bit) y Linux x86_64 (glibc 2.39+). macOS: proximamente (fase v3.4, sin fecha confirmada); no hay build para macOS.
 - Precio: gratis
 
 ## Requisitos del sistema (Windows)
@@ -79,7 +79,7 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 ## Roadmap
 
 - v3.3: Mods 2.0.
-- v3.4: soporte para macOS (Linux x86_64 ya publicado en v3.2.4).
+- v3.4: soporte para macOS, proximamente y sin fecha confirmada (Linux x86_64 ya publicado en v3.2.4).
 - v4.0: perfiles y sincronizacion.
 
 ## Comunidad
@@ -118,7 +118,35 @@ Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 
 
 ### ¿Funciona en Linux o macOS?
 
-Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS sigue en el roadmap como fase v3.4.
+Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.
+
+### ¿Cómo verifico que la descarga es auténtica?
+
+Calculá el SHA-256 del archivo y comparalo con el publicado en la sección de descarga. En Windows podés usar certutil o Get-FileHash; en Linux, sha256sum -c con el archivo .sha256. Si no coincide, no ejecutes el archivo y descargalo de nuevo.
+
+### ¿Puedo instalar mods en Minecraft 1.21.1?
+
+Sí. El launcher incluye un centro de mods con catálogo de Modrinth y CurseForge, filtros por cargador y versión, y descarga directa. La versión recomendada es 1.21.1 con Forge; los mods para Fabric, NeoForge, Quilt y el resto de loaders se instalan desde la misma pantalla.
+
+### ¿Sirve para cuentas no premium y skins?
+
+Sí. Podés jugar con una cuenta no premium o iniciar sesión con Microsoft, y cambiar entre cuentas sin reiniciar el launcher. En servidores offline la skin elegida se ve con authlib-injector 1.2.8 y el servidor de skins local.
+
+### ¿El launcher se actualiza solo?
+
+El launcher avisa cuando hay una versión nueva y las actualizaciones son gratuitas; en Windows instalás la nueva versión cuando querés. En Linux, la release 3.2.4 se publica como paquete .tar.gz y no documenta actualización automática: para actualizar, descargás el paquete nuevo y lo instalás encima.
+
+### ¿Qué pasó con las capas?
+
+La pestaña Capas está en pausa mientras se termina el sistema de suscripción: muestra el aviso, la lista de lo que va a incluir y no deja elegir, importar ni guardar una capa. El PNG que ya estuviera en el perfil no se borra.
+
+### ¿El launcher pide cuenta o usa telemetría?
+
+No hace falta crear una cuenta para descargar ni para jugar con una cuenta no premium, y el launcher no incluye telemetría. Tampoco hay anuncios ni suscripciones.
+
+### ¿Dónde pido ayuda o reporto un problema?
+
+Podés abrir un issue en GitHub para reportar un error o pedir una función, escribir por correo o seguir las novedades en WhatsApp y YouTube. Los enlaces están en la sección de comunidad y en el pie de página.
 
 ## Aviso
 
