@@ -32,6 +32,17 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - Telemetria: ninguna. El sitio no usa cookies ni analitica.
 - Linux: instalacion por usuario con ./install.sh en ~/.local (o sudo PREFIX=/usr/local ./install.sh); datos en ~/.local/share/com.ragsmc.ragsmc/; sin video de fondo, Discord RPC inactivo, Wayland via XWayland.
 
+## Comparativa con el launcher oficial
+
+- Sistemas: RagsMc en Windows 10/11 y Linux x86_64 (macOS proximamente, v3.4 sin fecha); el oficial en Windows, macOS y Linux.
+- Cuentas: RagsMc acepta cuenta Microsoft o no premium; el oficial solo cuenta Microsoft.
+- Loaders: RagsMc trae nueve (Vanilla, Fabric, Forge, NeoForge, Quilt, Paper, Purpur, Spigot y Bukkit); el oficial solo Vanilla.
+- Mods: RagsMc integra catalogo de CurseForge y Modrinth; el oficial no trae catalogo de mods.
+- Java: RagsMc descarga Temurin 8, 11, 17, 21 o 25 con SHA-256; el oficial incluye su propio runtime.
+- Skins: RagsMc trae estudio de skin y skins locales; el oficial se cambia desde la web de Minecraft.
+- Actualizaciones: RagsMc avisa y en Linux se instala encima (3.2.4 sin autoactualizacion); el oficial se actualiza solo.
+- Nota: datos del launcher oficial a diciembre de 2026, pueden cambiar. RagsMc no esta afiliado a Mojang ni Microsoft.
+
 ## Que incluye
 
 - Mods de CurseForge y Modrinth desde el launcher, sin abrir carpetas
