@@ -898,13 +898,15 @@
       { t: "Inicio", d: "Todo a un clic: perfil, versión y botón Jugar." },
       { t: "Instalaciones", d: "Versiones, loaders y perfiles guardados, listos para jugar." },
       { t: "Mods", d: "Modrinth y CurseForge con filtros por loader y descarga directa." },
-      { t: "Recursos", d: "Resource packs, shaders y datapacks dentro del launcher." }
+      { t: "Recursos", d: "Resource packs, shaders y datapacks dentro del launcher." },
+      { t: "Ajustes", d: "Versiones de Java, memoria, pantalla y apariencia en un solo lugar." }
     ],
     en: [
       { t: "Home", d: "Everything one click away: profile, version and Play." },
       { t: "Installs", d: "Versions, loaders and saved profiles, ready to play." },
       { t: "Mods", d: "Modrinth and CurseForge with loader filters and direct download." },
-      { t: "Resources", d: "Resource packs, shaders and datapacks inside the launcher." }
+      { t: "Resources", d: "Resource packs, shaders and datapacks inside the launcher." },
+      { t: "Settings", d: "Java versions, memory, display and appearance in one place." }
     ]
   };
 

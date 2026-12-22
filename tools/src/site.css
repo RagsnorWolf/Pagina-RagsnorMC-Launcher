@@ -2476,9 +2476,9 @@ html.boot-ready body:not(.loaded) .hero-anim {
      nativa para que no haya recorte lateral ni barras negras. */
   .gallery-viewport { aspect-ratio: 16 / 9; }
   .gallery-bottom { grid-template-columns: 1fr; gap: 12px; }
-  .gallery-thumbs { overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+  .gallery-thumbs { overflow-x: auto; padding-bottom: 3px; gap: 6px; scrollbar-width: none; }
   .gallery-thumbs::-webkit-scrollbar { display: none; }
-  .gallery-thumb { width: 58px; height: 36px; flex: none; }
+  .gallery-thumb { width: 54px; height: 30px; flex: none; }
   .gallery-hint { display: none; }
   .gallery-arrow { width: 34px; height: 34px; }
   .gallery-prev { left: 9px; }
