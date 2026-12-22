@@ -89,6 +89,8 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 - YouTube: https://www.youtube.com/@RagsnorWolf_Games
 - WhatsApp: https://whatsapp.com/channel/0029VbBOkGf9WtC0e7cYaK0B
 - GitHub: https://github.com/RagsnorWolf/Pagina-RagsnorMC-Launcher
+- Soporte (GitHub Issues): https://github.com/RagsnorWolf/Pagina-RagsnorMC-Launcher/issues
+- Correo: gonzalo30diaz@gmail.com
 
 ## Guias paso a paso
 

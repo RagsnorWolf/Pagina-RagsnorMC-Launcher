@@ -2036,6 +2036,56 @@ html.boot-ready body:not(.loaded) .hero-anim {
   color: var(--text-3);
 }
 
+/* ---------- Soporte ---------- */
+.support-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 28px;
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--surface-1), var(--surface-2));
+}
+.support-copy { min-width: 0; max-width: 56ch; }
+.support-title {
+  margin-bottom: 5px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.support-desc { color: var(--text-2); font-size: 12.5px; line-height: 1.55; }
+.support-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.support-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--glass);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.support-btn svg { width: 15px; height: 15px; flex: none; }
+.support-btn:hover { border-color: var(--text-3); background: var(--surface-1); transform: translateY(-2px); }
+.support-btn.is-primary { border-color: rgba(124, 203, 63, 0.5); background: rgba(124, 203, 63, 0.12); color: var(--green-ink); }
+.support-btn.is-primary:hover { border-color: #8FE04A; background: rgba(124, 203, 63, 0.2); }
+.support-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.faq-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+@media (max-width: 520px) {
+  .support-box { padding: 17px; }
+  .support-btn { font-size: 12px; padding: 9px 14px; }
+}
+
 /* ---------- FAQ ---------- */
 .faq-layout {
   display: grid;

@@ -175,6 +175,13 @@
       "community.tagWhatsApp": "Novedades",
       "community.waHandle": "Canal oficial",
 
+      "support.title": "¿Algo no funciona?",
+      "support.desc": "Reportá errores o pedí funciones en GitHub Issues. Contá la versión del launcher, tu sistema operativo y los pasos para reproducirlo.",
+      "support.issue": "Abrir issue en GitHub",
+      "support.email": "Escribir por correo",
+      "footer.support": "Soporte",
+      "faq.issue": "Abrir un issue en GitHub",
+
       "faq.eyebrow": "FAQ",
       "faq.title1": "Antes de",
       "faq.title2": "descargar.",
@@ -538,6 +545,13 @@
       "community.tagYouTube": "Videos",
       "community.tagWhatsApp": "Updates",
       "community.waHandle": "Official channel",
+
+      "support.title": "Something not working?",
+      "support.desc": "Report bugs or request features on GitHub Issues. Include the launcher version, your OS and the steps to reproduce it.",
+      "support.issue": "Open a GitHub issue",
+      "support.email": "Send an email",
+      "footer.support": "Support",
+      "faq.issue": "Open a GitHub issue",
 
       "faq.eyebrow": "FAQ",
       "faq.title1": "Before you",
