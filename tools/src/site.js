@@ -79,6 +79,16 @@
       "gallery.desc": "Capturas reales del launcher. Sin renders, sin humo.",
       "gallery.hint": "Usá las flechas del teclado",
 
+      "video.eyebrow": "Video",
+      "video.title1": "Miralo en acción.",
+      "video.title2": "29 segundos.",
+      "video.desc": "Un recorrido real por el launcher 3.2.4: inicio, instalaciones, mods, perfil y ajustes. Sin audio.",
+      "video.meta": "29 s · sin audio · 720p",
+      "video.play": "Reproducir video",
+      "video.playAria": "Reproducir video del launcher (29 segundos, sin audio)",
+      "video.aria": "Video de RagsMc Launcher 3.2.4: inicio, instalaciones, mods, perfil y ajustes. 29 segundos, sin audio.",
+      "video.cap": "Video oficial de RagsMc Launcher 3.2.4, hecho sobre capturas reales del launcher. MP4 H.264 de 29 segundos, sin pista de audio.",
+
       "roadmap.eyebrow": "Hoja de ruta",
       "roadmap.title1": "Lo que viene,",
       "roadmap.title2": "sin humo.",
@@ -432,6 +442,16 @@
       "gallery.title2": "inside.",
       "gallery.desc": "Real screenshots of the launcher. No renders, no hype.",
       "gallery.hint": "Use the arrow keys",
+
+      "video.eyebrow": "Video",
+      "video.title1": "See it in action.",
+      "video.title2": "29 seconds.",
+      "video.desc": "A real tour of RagsMc Launcher 3.2.4: home, installs, mods, profile and settings. No audio.",
+      "video.meta": "29 s · no audio · 720p",
+      "video.play": "Play video",
+      "video.playAria": "Play the launcher video (29 seconds, no audio)",
+      "video.aria": "RagsMc Launcher 3.2.4 video: home, installs, mods, profile and settings. 29 seconds, no audio.",
+      "video.cap": "Official RagsMc Launcher 3.2.4 video, built from real launcher captures. 29-second H.264 MP4, no audio track.",
 
       "roadmap.eyebrow": "Roadmap",
       "roadmap.title1": "What's next,",
@@ -994,6 +1014,21 @@
     });
 
     renderSlide(0, false);
+  }
+
+  /* ---------- Video ---------- */
+  const promoVideo = $("#promoVideo");
+  const promoPlay = $("#promoPlay");
+  if (promoVideo && promoPlay) {
+    /* El boton nace oculto en el HTML: sin JS el <video controls> nativo
+       funciona igual. Con JS se muestra y dispara la reproduccion. */
+    promoPlay.hidden = false;
+    promoPlay.addEventListener("click", () => {
+      if (promoVideo.ended) promoVideo.currentTime = 0;
+      promoVideo.play().catch(() => {});
+    });
+    promoVideo.addEventListener("play", () => { promoPlay.hidden = true; });
+    promoVideo.addEventListener("ended", () => { promoPlay.hidden = false; });
   }
 
   /* ---------- Idioma ---------- */

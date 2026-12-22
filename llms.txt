@@ -20,6 +20,7 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - macOS: proximamente (fase v3.4, sin fecha confirmada). No hay build para macOS.
 - Requisitos minimos Windows: Windows 10/11 x64, 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco, GPU con D3D11
 - Requisitos minimos Linux: glibc 2.39+, GTK 3, libstdc++, OpenGL (Mesa o llvmpipe), 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco, internet. Solo x86_64, sin firma GPG.
+- Video oficial: https://ragslaunchermc.dpdns.org/assets/videos/ragsmc-webcut.mp4 (29 s, 1280x720, H.264, sin pista de audio; poster en https://ragslaunchermc.dpdns.org/assets/images/webcut-poster.webp)
 - Rendimiento adaptativo: cuatro perfiles (minimal, low, medium, high) segun nucleos y RAM reales; en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video
 - Java: no es obligatorio. El launcher descarga el runtime de cada version (Java 8 para 1.16.5 o anteriores, 17 o 21 para las modernas) y verifica el SHA-256.
 - Version de Minecraft recomendada: 1.21.1
@@ -42,8 +43,8 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 
 ## Paginas
 
-- [Inicio](https://ragslaunchermc.dpdns.org/): presentacion, capturas, descarga, requisitos y preguntas frecuentes.
-- [English](https://ragslaunchermc.dpdns.org/en/): landing en ingles con funciones, requisitos, descarga y preguntas frecuentes.
+- [Inicio](https://ragslaunchermc.dpdns.org/): presentacion, video de 29 s, capturas, descarga, requisitos y preguntas frecuentes.
+- [English](https://ragslaunchermc.dpdns.org/en/): landing en ingles con video de 29 s, funciones, requisitos, descarga y preguntas frecuentes.
 - [Guias](https://ragslaunchermc.dpdns.org/guias/): centro de guias paso a paso en espanol.
 - [Instalar en Windows](https://ragslaunchermc.dpdns.org/guias/instalar-windows.html): requisitos, instalador .exe, SmartScreen, ZIP portable y actualizacion.
 - [Instalar en Linux x86_64](https://ragslaunchermc.dpdns.org/guias/instalar-linux.html): requisitos, ./install.sh en ~/.local, datos y desinstalacion.
