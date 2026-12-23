@@ -21,14 +21,14 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Descarga
 
-- Windows (instalador): RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB, 64-bit)
-- Publicado Windows: 14 de diciembre de 2026
-- SHA-256 Windows (.exe): 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF
-- Windows (ZIP portable): RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB)
-- SHA-256 Windows (.zip): 176F509F3813C447A912C2CF480CADD5E27BC652EECCE30CFA69B13A0B269693
-- Linux x86_64: RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB)
-- Publicado Linux: 18 de diciembre de 2026
-- SHA-256 Linux (.tar.gz): A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C
+- Windows (instalador): RagsMC_Launcher_Setup_v3.2.5.exe (32.2 MB, 64-bit)
+- Publicado Windows: 23 de diciembre de 2026
+- SHA-256 Windows (.exe): 4DF93AC387E94EDE304F4ADA4E855DD71BF1664211F5E0E61EE5FA7CE11D1576
+- Windows (ZIP portable): RagsMC_Launcher_Setup_v3.2.5.zip (35.6 MB)
+- SHA-256 Windows (.zip): 755D1AB70C76DB4C8810BB1F73D49A1937F123880BB33F75ACE9F61891FD972C
+- Linux x86_64: RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz (33.7 MB)
+- Publicado Linux: 23 de diciembre de 2026
+- SHA-256 Linux (.tar.gz): C1AED473D853C9AB1E1D030051305548A34DA8095A8BADA77C11693CAF12443E
 - Plataformas: Windows 10/11 (64-bit) y Linux x86_64 (glibc 2.39+). macOS: proximamente (fase v3.4, sin fecha confirmada); no hay build para macOS.
 - Precio: gratis
 
@@ -55,18 +55,19 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 
 ## Instalacion en Windows (tres pasos)
 
-1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 33.8 MB y no hace falta registrarse.
+1. Descarga el instalador. Baja el .exe oficial desde la pagina. Son 32.2 MB y no hace falta registrarse.
 2. Ejecutalo y espera. Se instala por usuario en tu carpeta local, sin pedir permisos de administrador, y crea los accesos directos.
 3. Elige version y juega. El launcher descarga el Java que necesita, arma la instancia y te deja jugar desde el mismo panel.
 
 ## Instalacion en Linux x86_64 (tres pasos)
 
-1. Descarga el paquete .tar.gz oficial (35.4 MB) y verifica su SHA-256 con el .sha256 publicado.
+1. Descarga el paquete .tar.gz oficial (33.7 MB) y verifica su SHA-256 con el .sha256 publicado.
 2. Descomprime y ejecuta ./install.sh: instala por usuario en ~/.local sin sudo y crea la entrada de menu.
 3. Abre RagsMc Launcher desde el menu o con ~/.local/bin/ragsmc. Para desinstalar: ./uninstall.sh (no borra datos).
 
 ## Historial de versiones
 
+- v3.2.5: splash nativo 560x360 sin ventana negra; mods de Modrinth y CurseForge en paralelo con total combinado; biblioteca multi-skin (skins/library); Recursos renovado; RagsClient (Rendimiento y Aventura); barra lateral colapsable; codigo de macOS preparado sin binario publicado; build Linux x86_64 del 23 dic 2026 (33.7 MB, glibc 2.39+).
 - v3.2.4: build Linux x86_64 publicado el 18 dic 2026 (.tar.gz, install.sh, Java automatico, misma interfaz, glibc 2.39+). Capas en pausa hasta la suscripcion; la pestana Capas, la portada y el estudio de skin dejan de mostrarla y el PNG guardado no se borra.
 - v3.2.3: visor de skin 3D con las caras ordenadas por profundidad real, de frente y girando sin quedar de espaldas; boton Guardar skin deshabilitado con fondo y borde neutros.
 - v3.2.2: salida de pantalla completa siempre a una ventana usable y centrada (1440x900), transiciones de ventana serializadas, minimizar sin regreso automatico y techo de rendimiento real en equipos de 2 nucleos o 4 GB; deteccion de hardware por CPU y RAM con override RAGSMCTIER.
@@ -79,7 +80,7 @@ Nacio de una idea simple: jugar Minecraft deberia ser rapido, claro y sin pelear
 ## Roadmap
 
 - v3.3: Mods 2.0.
-- v3.4: soporte para macOS, proximamente y sin fecha confirmada (Linux x86_64 ya publicado en v3.2.4).
+- v3.4: soporte para macOS, proximamente y sin fecha confirmada (Linux x86_64 ya publicado en v3.2.5).
 - v4.0: perfiles y sincronizacion.
 
 ## Comunidad
@@ -99,25 +100,25 @@ Centro de guias en espanol: https://ragslaunchermc.dpdns.org/guias/ · en ingles
 ### Instalar en Windows (https://ragslaunchermc.dpdns.org/guias/instalar-windows.html)
 
 1. Requisitos: Windows 10 u 11 de 64 bits, 2 GB de RAM (4 GB recomendado, 6 GB con mods), 250 MB de disco (1 GB o mas para mundos y mods), GPU con Direct3D 11 (o WARP) e internet. Java no hace falta instalarlo a mano.
-2. Descarga RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB) o el ZIP portable (37.3 MB); el instalador se publica el 14 de diciembre de 2026.
-3. Verifica el SHA-256 antes de ejecutar: Get-FileHash .\RagsMC_Launcher_Setup_v3.2.4.exe -Algorithm SHA256 en PowerShell o certutil -hashfile RagsMC_Launcher_Setup_v3.2.4.exe SHA256 en CMD. Debe coincidir con 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF.
+2. Descarga RagsMC_Launcher_Setup_v3.2.5.exe (32.2 MB) o el ZIP portable (35.6 MB); el instalador se publica el 23 de diciembre de 2026.
+3. Verifica el SHA-256 antes de ejecutar: Get-FileHash .\RagsMC_Launcher_Setup_v3.2.5.exe -Algorithm SHA256 en PowerShell o certutil -hashfile RagsMC_Launcher_Setup_v3.2.5.exe SHA256 en CMD. Debe coincidir con 4DF93AC387E94EDE304F4ADA4E855DD71BF1664211F5E0E61EE5FA7CE11D1576.
 4. Ejecuta el instalador: se instala por usuario en %LOCALAPPDATA%\Programs\RagsMC Launcher sin permisos de administrador, crea accesos directos y guarda los datos en %APPDATA%\RagsMC\RagsMC Launcher. Si SmartScreen avisa, elegi "Mas informacion" y "Ejecutar de todas formas" solo si el hash coincidio.
 5. Abre el launcher, elegi Minecraft 1.21.1 con Forge (o Vanilla, Fabric, NeoForge, Quilt u otro de los nueve loaders) y juga. Para actualizar, ejecuta el instalador nuevo encima; para desinstalar, usa Desinstalar.exe o Configuracion > Aplicaciones (no borra los datos).
 
 ### Instalar en Linux x86_64 (https://ragslaunchermc.dpdns.org/guias/instalar-linux.html)
 
 1. Requisitos: Linux x86_64, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3, libstdc++, OpenGL (Mesa o llvmpipe) e internet. Sin firma GPG.
-2. Descarga RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB) y su archivo .sha256; publicado el 18 de diciembre de 2026.
-3. Verifica con sha256sum -c RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256 (debe responder OK); el hash es A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C.
+2. Descarga RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz (33.7 MB) y su archivo .sha256; publicado el 23 de diciembre de 2026.
+3. Verifica con sha256sum -c RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz.sha256 (debe responder OK); el hash es C1AED473D853C9AB1E1D030051305548A34DA8095A8BADA77C11693CAF12443E.
 4. Descomprime con tar -xzf, entra en la carpeta y ejecuta ./install.sh: instala por usuario en ~/.local/opt/ragsmc, crea el enlace ~/.local/bin/ragsmc, la entrada de menu y los iconos, sin sudo. Para todos los usuarios: sudo PREFIX=/usr/local ./install.sh.
-5. Abre RagsMc Launcher desde el menu o con ~/.local/bin/ragsmc. Los datos quedan en ~/.local/share/com.ragsmc.ragsmc/; ./uninstall.sh quita el programa sin borrarlos. La 3.2.4 no documenta actualizacion automatica en Linux: descarga el paquete nuevo y ejecuta ./install.sh encima. Notas: sin video de fondo, Discord RPC inactivo, Wayland via XWayland (GDK_BACKEND=x11 ragsmc si falla), OpenGL por software con LIBGL_ALWAYS_SOFTWARE=1.
+5. Abre RagsMc Launcher desde el menu o con ~/.local/bin/ragsmc. Los datos quedan en ~/.local/share/com.ragsmc.ragsmc/; ./uninstall.sh quita el programa sin borrarlos. La 3.2.5 no documenta actualizacion automatica en Linux: descarga el paquete nuevo y ejecuta ./install.sh encima. Notas: sin video de fondo, Discord RPC inactivo, Wayland via XWayland (GDK_BACKEND=x11 ragsmc si falla), OpenGL por software con LIBGL_ALWAYS_SOFTWARE=1.
 
 ### Verificar el SHA-256 (https://ragslaunchermc.dpdns.org/guias/verificar-sha-256.html)
 
-- Hashes oficiales 3.2.4: .exe 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF; .zip 176F509F3813C447A912C2CF480CADD5E27BC652EECCE30CFA69B13A0B269693; .tar.gz Linux A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C.
-- Windows PowerShell: Get-FileHash .\RagsMC_Launcher_Setup_v3.2.4.exe -Algorithm SHA256
-- Windows CMD: certutil -hashfile RagsMC_Launcher_Setup_v3.2.4.exe SHA256
-- Linux: sha256sum -c RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256 (o sha256sum RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz)
+- Hashes oficiales 3.2.5: .exe 4DF93AC387E94EDE304F4ADA4E855DD71BF1664211F5E0E61EE5FA7CE11D1576; .zip 755D1AB70C76DB4C8810BB1F73D49A1937F123880BB33F75ACE9F61891FD972C; .tar.gz Linux C1AED473D853C9AB1E1D030051305548A34DA8095A8BADA77C11693CAF12443E.
+- Windows PowerShell: Get-FileHash .\RagsMC_Launcher_Setup_v3.2.5.exe -Algorithm SHA256
+- Windows CMD: certutil -hashfile RagsMC_Launcher_Setup_v3.2.5.exe SHA256
+- Linux: sha256sum -c RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz.sha256 (o sha256sum RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz)
 - Si el hash no coincide, no ejecutes el archivo: borralo, descargalo de nuevo y repeti la verificacion.
 
 ### Mods en Minecraft 1.21.1 (https://ragslaunchermc.dpdns.org/guias/mods-1-21-1.html)
@@ -164,7 +165,7 @@ Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 
 
 ### ¿Funciona en Linux o macOS?
 
-Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.
+Linux x86_64 sí, desde la 3.2.4: paquete .tar.gz de 33,7 MB (3.2.5, 23 dic 2026) con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.
 
 ### ¿Cómo verifico que la descarga es auténtica?
 
@@ -180,7 +181,7 @@ Sí. Podés jugar con una cuenta no premium o iniciar sesión con Microsoft, y c
 
 ### ¿El launcher se actualiza solo?
 
-El launcher avisa cuando hay una versión nueva y las actualizaciones son gratuitas; en Windows instalás la nueva versión cuando querés. En Linux, la release 3.2.4 se publica como paquete .tar.gz y no documenta actualización automática: para actualizar, descargás el paquete nuevo y lo instalás encima.
+El launcher avisa cuando hay una versión nueva y las actualizaciones son gratuitas; en Windows instalás la nueva versión cuando querés. En Linux, la release 3.2.5 se publica como paquete .tar.gz y no documenta actualización automática: para actualizar, descargás el paquete nuevo y lo instalás encima.
 
 ### ¿Qué pasó con las capas?
 

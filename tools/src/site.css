@@ -690,13 +690,19 @@ body.menu-open .site-header {
   position: relative;
   padding: clamp(76px, 9.5vw, 122px) 0;
 }
-/* En movil el navegador no necesita medir ni pintar las secciones que estan
-   fuera del primer viewport: content-visibility las saltea hasta que el
-   scroll se acerca. En escritorio queda apagado porque ScrollTrigger mide
-   posiciones absolutas y necesita el layout real desde el arranque. */
-html:not([data-quality="full"]) .section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 820px;
+/* ---------- Secciones diferidas ----------
+   Las secciones lejanas al viewport nacen fuera del layout con
+   content-visibility:hidden: no gastan estilo ni maquetado en el arranque y el
+   agente de contenido de Chrome no las recorre (con content-visibility:auto si
+   lo hacia, forzando ~300 ms de layout). site.js les quita el estado (.near)
+   cuando estan a menos de ~1.2 pantallas de distancia, antes de que entren a
+   la vista. Sin JS no existe html.lazy-sec y todo queda visible desde el
+   primer momento. contain-intrinsic-size reserva un alto casi real (el real
+   promedio ronda los 1250 px en movil) para que el scroll no salte. */
+html.lazy-sec main > .section:not(.hero):not(.near),
+html.lazy-sec .site-footer:not(.near) {
+  content-visibility: hidden;
+  contain-intrinsic-size: auto 1140px;
 }
 .section-alt {
   background: var(--bg-2);

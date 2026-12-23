@@ -802,18 +802,15 @@
   .gallery-bar::after { animation: none !important; opacity: 0.35; }
 }
 
-/* ── optimizacion de scroll ─────────────────────────────────────────────
-   Cada seccion fuera de pantalla se salta layout+paint por completo. En esta
-   iGPU el scroll pasaba de 19-39 fps a un estable de 41-45. El hero queda
-   afuera porque tiene los videos y el canvas del shader siempre visibles.
-   #proyecto queda afuera: su imagen es el LCP
-   en movil y content-visibility retrasa el descubrimiento del recurso. */
-main > .section:not(.hero):not(#proyecto) {
-  content-visibility: auto;
-  /* el alto real de las secciones ronda los 1144 px; con 900 el documento
-     estimaba 2.500 px de menos y todo saltaba al materializarse */
-  contain-intrinsic-size: auto 1140px;
-}
+/* ── secciones diferidas ────────────────────────────────────────────────
+   El content-visibility:hidden de las secciones lejanas vive ahora en
+   site.css (regla html.lazy-sec) y lo administra site.js con un
+   IntersectionObserver que les pone .near antes de que entren a la vista.
+   Antes de esto habia un content-visibility:auto aca: en movil Chrome lo
+   respetaba, pero el agente de contenido (blink.mojom.AIPageContentAgent)
+   fuerza el layout de TODAS las secciones al extraer el texto y pagaba
+   ~300 ms de una sola vez despues del FCP (TBT 140 ms). Con hidden el
+   agente no recorre lo que no se maqueto. */
 
 /* en movil la atmosfera baja para no tapar el texto */
 @media (max-width: 760px) {

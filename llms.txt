@@ -6,15 +6,15 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 
 ## Datos verificables
 
-- Version actual: 3.2.4
-- Fecha de publicacion Windows: 14 de diciembre de 2026
-- Fecha de publicacion Linux: 18 de diciembre de 2026
-- Instalador Windows: RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB, 64-bit)
-- SHA-256 del instalador Windows: 2F3C62EC63F3B90ABCB701A0DE9961FCF95FF508B9CEC8599CA51BDC748A84CF
-- ZIP portable Windows: RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB)
-- SHA-256 del ZIP Windows: 176F509F3813C447A912C2CF480CADD5E27BC652EECCE30CFA69B13A0B269693
-- Paquete Linux x86_64: RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB)
-- SHA-256 del paquete Linux: A046C886679C972233FD0229D36EF61D663AE4CD75479109155ADEB054813A6C
+- Version actual: 3.2.5
+- Fecha de publicacion Windows: 23 de diciembre de 2026
+- Fecha de publicacion Linux: 23 de diciembre de 2026
+- Instalador Windows: RagsMC_Launcher_Setup_v3.2.5.exe (32.2 MB, 64-bit)
+- SHA-256 del instalador Windows: 4DF93AC387E94EDE304F4ADA4E855DD71BF1664211F5E0E61EE5FA7CE11D1576
+- ZIP portable Windows: RagsMC_Launcher_Setup_v3.2.5.zip (35.6 MB)
+- SHA-256 del ZIP Windows: 755D1AB70C76DB4C8810BB1F73D49A1937F123880BB33F75ACE9F61891FD972C
+- Paquete Linux x86_64: RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz (33.7 MB)
+- SHA-256 del paquete Linux: C1AED473D853C9AB1E1D030051305548A34DA8095A8BADA77C11693CAF12443E
 - Precio: 0 USD (sin suscripciones ni funciones de pago)
 - Sistemas operativos: Windows 10 y Windows 11 de 64 bits; Linux x86_64 (glibc 2.39+, Ubuntu 24.04+, Debian 13+, Fedora 40+)
 - macOS: proximamente (fase v3.4, sin fecha confirmada). No hay build para macOS.
@@ -40,7 +40,7 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - Mods: RagsMc integra catalogo de CurseForge y Modrinth; el oficial no trae catalogo de mods.
 - Java: RagsMc descarga Temurin 8, 11, 17, 21 o 25 con SHA-256; el oficial incluye su propio runtime.
 - Skins: RagsMc trae estudio de skin y skins locales; el oficial se cambia desde la web de Minecraft.
-- Actualizaciones: RagsMc avisa y en Linux se instala encima (3.2.4 sin autoactualizacion); el oficial se actualiza solo.
+- Actualizaciones: RagsMc avisa y en Linux se instala encima (3.2.5 sin autoactualizacion); el oficial se actualiza solo.
 - Nota: datos del launcher oficial a diciembre de 2026, pueden cambiar. RagsMc no esta afiliado a Mojang ni Microsoft.
 
 ## Que incluye
@@ -51,7 +51,7 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - Multijugador con skins propias: authlib-injector 1.2.8 y servidor de skins local
 - Todas las versiones de Minecraft ordenadas en un solo lugar
 - Descarga de Java con reintentos, reanudacion por bytes y verificacion SHA-256
-- Avisos de nuevas versiones y actualizaciones gratuitas (en Windows instalas la nueva version cuando queres; en Linux la 3.2.4 no documenta actualizacion automatica: se descarga el paquete nuevo y se instala encima)
+- Avisos de nuevas versiones y actualizaciones gratuitas (en Windows instalas la nueva version cuando queres; en Linux la 3.2.5 no documenta actualizacion automatica: se descarga el paquete nuevo y se instala encima)
 - Personalizacion visual del launcher
 
 ## Paginas
@@ -61,7 +61,7 @@ RagsMc Launcher es un proyecto independiente hecho por una persona (Gonzalo Diaz
 - [Guias](https://ragslaunchermc.dpdns.org/guias/): centro de guias paso a paso en espanol.
 - [Instalar en Windows](https://ragslaunchermc.dpdns.org/guias/instalar-windows.html): requisitos, instalador .exe, SmartScreen, ZIP portable y actualizacion.
 - [Instalar en Linux x86_64](https://ragslaunchermc.dpdns.org/guias/instalar-linux.html): requisitos, ./install.sh en ~/.local, datos y desinstalacion.
-- [Verificar el SHA-256](https://ragslaunchermc.dpdns.org/guias/verificar-sha-256.html): hashes oficiales de la 3.2.4 y comandos para Windows y Linux.
+- [Verificar el SHA-256](https://ragslaunchermc.dpdns.org/guias/verificar-sha-256.html): hashes oficiales de la 3.2.5 y comandos para Windows y Linux.
 - [Mods en Minecraft 1.21.1](https://ragslaunchermc.dpdns.org/guias/mods-1-21-1.html): instancia con Forge, Fabric, NeoForge o Quilt y centro de mods.
 - [Cuentas no premium y skins](https://ragslaunchermc.dpdns.org/guias/cuenta-no-premium-skins.html): cuentas Microsoft y no premium, cambio sin reiniciar y estudio de skin.
 - [Guides in English](https://ragslaunchermc.dpdns.org/en/guides/): centro de guias en ingles (instalar, SHA-256, mods, cuentas y skins).
@@ -99,7 +99,7 @@ Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 
 
 ### ¿Funciona en Linux o macOS?
 
-Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.
+Linux x86_64 sí, desde la 3.2.4: paquete .tar.gz de 33,7 MB (3.2.5, 23 dic 2026) con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.
 
 ### ¿Cómo verifico que la descarga es auténtica?
 
@@ -115,7 +115,7 @@ Sí. Podés jugar con una cuenta no premium o iniciar sesión con Microsoft, y c
 
 ### ¿El launcher se actualiza solo?
 
-El launcher avisa cuando hay una versión nueva y las actualizaciones son gratuitas; en Windows instalás la nueva versión cuando querés. En Linux, la release 3.2.4 se publica como paquete .tar.gz y no documenta actualización automática: para actualizar, descargás el paquete nuevo y lo instalás encima.
+El launcher avisa cuando hay una versión nueva y las actualizaciones son gratuitas; en Windows instalás la nueva versión cuando querés. En Linux, la release 3.2.5 se publica como paquete .tar.gz y no documenta actualización automática: para actualizar, descargás el paquete nuevo y lo instalás encima.
 
 ### ¿Qué pasó con las capas?
 
@@ -131,4 +131,4 @@ Podés abrir un issue en GitHub para reportar un error o pedir una función, esc
 
 ## Como citar
 
-RagsMc Launcher (3.2.4). Proyecto independiente de Gonzalo Diaz. https://ragslaunchermc.dpdns.org/
+RagsMc Launcher (3.2.5). Proyecto independiente de Gonzalo Diaz. https://ragslaunchermc.dpdns.org/

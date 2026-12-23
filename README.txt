@@ -70,10 +70,10 @@ assets/
   audio/                   musica y sfx (se descargan del mismo dominio)
 
 downloads/
-  RagsMC_Launcher_Setup_v3.2.4.exe           instalador Windows (33.8 MB)
-  RagsMC_Launcher_Setup_v3.2.4.zip           Windows portable (37.3 MB)
-  RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz  paquete Linux x86_64 (35.4 MB)
-  RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz.sha256  hash del paquete Linux
+  RagsMC_Launcher_Setup_v3.2.5.exe           instalador Windows (32.2 MB)
+  RagsMC_Launcher_Setup_v3.2.5.zip           Windows portable (35.6 MB)
+  RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz  paquete Linux x86_64 (33.7 MB)
+  RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz.sha256  hash del paquete Linux
 
 tools/
   src/                     FUENTES legibles de CSS y JS
@@ -85,9 +85,9 @@ assets-3d/, tools/blender, tools/seq, tools/img-orig
 
 DESCARGAS REALES
 ----------------
-- downloads/RagsMC_Launcher_Setup_v3.2.4.exe (33.8 MB, Windows)
-- downloads/RagsMC_Launcher_Setup_v3.2.4.zip (37.3 MB, Windows portable)
-- downloads/RagsMC-Launcher-3.2.4-linux-x86_64.tar.gz (35.4 MB, Linux x86_64)
+- downloads/RagsMC_Launcher_Setup_v3.2.5.exe (32.2 MB, Windows)
+- downloads/RagsMC_Launcher_Setup_v3.2.5.zip (35.6 MB, Windows portable)
+- downloads/RagsMC-Launcher-3.2.5-linux-x86_64.tar.gz (33.7 MB, Linux x86_64)
 Los SHA-256 publicados en index.html y falsos-positivos.html corresponden a
 estos archivos (Windows y Linux). Si se reemplazan los binarios hay que
 actualizar la tabla de hashes y el .sha256 junto al tar.gz.

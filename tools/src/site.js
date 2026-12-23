@@ -15,7 +15,7 @@
       "nav.community": "Comunidad",
       "nav.downloadCta": "Descargar",
 
-      "hero.badge": "v3.2.4 ya disponible",
+      "hero.badge": "v3.2.5 ya disponible",
       "hero.title1": "El launcher que",
       "hero.title2": "Minecraft merecía.",
       "hero.sub": "Rápido, simple y con identidad propia. Todo lo que necesitás para jugar, en un solo lugar.",
@@ -23,7 +23,7 @@
       "hero.cta2": "Ver capturas",
       "hero.meta1": "Gratis",
       "hero.meta2": "Sin registro",
-      "hero.meta3": "Windows 10/11 · Linux x86_64 · v3.2.4",
+      "hero.meta3": "Windows 10/11 · Linux x86_64 · v3.2.5",
       "hero.stat1": "Versión recomendada",
       "hero.stat2": "Loaders compatibles",
       "hero.stat3": "Gestor de mods",
@@ -82,12 +82,12 @@
       "video.eyebrow": "Video",
       "video.title1": "Miralo en acción.",
       "video.title2": "29 segundos.",
-      "video.desc": "Un recorrido real por el launcher 3.2.4: inicio, instalaciones, mods, perfil y ajustes. Sin audio.",
+      "video.desc": "Un recorrido real por el launcher: inicio, instalaciones, mods, perfil y ajustes. Sin audio.",
       "video.meta": "29 s · sin audio · 720p",
       "video.play": "Reproducir video",
       "video.playAria": "Reproducir video del launcher (29 segundos, sin audio)",
-      "video.aria": "Video de RagsMc Launcher 3.2.4: inicio, instalaciones, mods, perfil y ajustes. 29 segundos, sin audio.",
-      "video.cap": "Video oficial de RagsMc Launcher 3.2.4, hecho sobre capturas reales del launcher. MP4 H.264 de 29 segundos, sin pista de audio.",
+      "video.aria": "Video de RagsMc Launcher: inicio, instalaciones, mods, perfil y ajustes. 29 segundos, sin audio.",
+      "video.cap": "Video oficial de RagsMc Launcher, hecho sobre capturas reales del launcher. MP4 H.264 de 29 segundos, sin pista de audio.",
 
       "cmp.eyebrow": "Comparativa",
       "cmp.title1": "Sin humo,",
@@ -115,7 +115,7 @@
       "cmp.r6.a": "Estudio de skin propio y skins locales en multijugador",
       "cmp.r6.b": "Se cambian desde la web de Minecraft",
       "cmp.r7.f": "Actualizaciones",
-      "cmp.r7.a": "Avisa de versiones nuevas; en Linux se instala encima (3.2.4 sin autoactualización)",
+      "cmp.r7.a": "Avisa de versiones nuevas; en Linux se instala encima (3.2.5 sin autoactualización)",
       "cmp.r7.b": "Se actualiza solo",
       "cmp.note": "Datos del launcher oficial según su comportamiento público a diciembre de 2026; pueden cambiar. RagsMc Launcher no está afiliado a Mojang Studios ni Microsoft.",
 
@@ -137,6 +137,12 @@
       "roadmap.r3.title": "Mods 2.0",
       "roadmap.r3.desc": "Activar, desactivar y actualizar mods sin salir del launcher.",
       "roadmap.v324.title": "Linux x86_64",
+      "roadmap.v325.title": "Splash, multi-skin y macOS listo",
+      "roadmap.v325.desc": "Arranque sin ventana negra, mods de Modrinth y CurseForge en paralelo, biblioteca de skins y código de macOS preparado.",
+      "roadmap.v325.title": "Splash, multi-skin y macOS listo",
+      "roadmap.v325.desc": "Arranque sin ventana negra, mods de Modrinth y CurseForge en paralelo, biblioteca de skins y código de macOS preparado.",
+      "roadmap.v325.title": "Splash, multi-skin y macOS listo",
+      "roadmap.v325.desc": "Arranque sin ventana negra, mods de Modrinth y CurseForge en paralelo, biblioteca de skins y código de macOS preparado.",
       "roadmap.v324.desc": "Port completo para Linux con instalador, Java automático y la misma interfaz.",
       "roadmap.r4.title": "macOS",
       "roadmap.r4.desc": "Próximamente, sin fecha confirmada: el port a macOS es la fase v3.4 y se publica cuando esté listo.",
@@ -172,11 +178,11 @@
       "download.sideStatus": "Estable",
       "download.metaVersion": "Versión",
       "download.metaDate": "Publicado",
-      "download.metaDateWin": "Windows: 14 dic 2026",
-      "download.metaDateLinux": "Linux: 18 dic 2026",
+      "download.metaDateWin": "Windows: 23 dic 2026",
+      "download.metaDateLinux": "Linux: 23 dic 2026",
       "download.metaSize": "Tamaño",
-      "download.metaSizeWin": "Windows: 33.8 MB (ZIP 37.3 MB)",
-      "download.metaSizeLinux": "Linux: 35.4 MB",
+      "download.metaSizeWin": "Windows: 32,2 MB (ZIP 35,6 MB)",
+      "download.metaSizeLinux": "Linux: 33,7 MB",
       "download.metaPlatform": "Plataforma",
       "download.metaPlatformValue": "Windows 10/11 64-bit · Linux x86_64 (glibc 2.39+)",
       "download.includesTitle": "Incluye",
@@ -190,7 +196,7 @@
       "trust.cmdWinPs": "Windows · PowerShell",
       "trust.cmdWinCmd": "Windows · CMD",
       "trust.cmdLinux": "Linux · terminal",
-      "trust.zip": "¿Bajaste el ZIP portable? Usá el mismo comando con RagsMC_Launcher_Setup_v3.2.4.zip.",
+      "trust.zip": "¿Bajaste el ZIP portable? Usá el mismo comando con RagsMC_Launcher_Setup_v3.2.5.zip.",
       "trust.linuxHint": "En Linux, guardá el .sha256 en la misma carpeta que el .tar.gz: sha256sum -c lo lee solo.",
       "trust.foot": "Guía completa, con los tres hashes y qué hacer si no coincide:",
       "trust.guide": "Cómo verificar el SHA-256",
@@ -232,7 +238,7 @@
       "faq.q6": "¿Funciona en equipos de gama baja?",
       "faq.a6": "Sí. Detecta núcleos y RAM reales y elige entre cuatro perfiles: en equipos de 2 a 4 GB apaga sombras, blur, animaciones y video, y queda en 0,16 % de CPU en reposo. El límite real es el runtime: Windows 10/11 de 64 bits con D3D11 u OpenGL en Linux.",
       "faq.q7": "¿Funciona en Linux o macOS?",
-      "faq.a7": "Linux x86_64 sí, desde la 3.2.4 (18 dic 2026): paquete .tar.gz de 35.4 MB con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.",
+      "faq.a7": "Linux x86_64 sí, desde la 3.2.4: paquete .tar.gz de 33,7 MB (3.2.5, 23 dic 2026) con instalador por usuario en ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 y OpenGL. macOS está en el roadmap como fase v3.4 y figura como próximamente, sin fecha confirmada.",
       "faq.a7link": "Leer la guía de instalación en Linux",
       "faq.q8": "¿Cómo verifico que la descarga es auténtica?",
       "faq.a8": "Calculá el SHA-256 del archivo y comparalo con el publicado en la sección de descarga. En Windows podés usar certutil o Get-FileHash; en Linux, sha256sum -c con el archivo .sha256. Si no coincide, no ejecutes el archivo y descargalo de nuevo.",
@@ -244,7 +250,7 @@
       "faq.a10": "Sí. Podés jugar con una cuenta no premium o iniciar sesión con Microsoft, y cambiar entre cuentas sin reiniciar el launcher. En servidores offline la skin elegida se ve con authlib-injector 1.2.8 y el servidor de skins local.",
       "faq.a10link": "Leer la guía de cuentas y skins",
       "faq.q11": "¿El launcher se actualiza solo?",
-      "faq.a11": "El launcher avisa cuando hay una versión nueva y las actualizaciones son gratuitas; en Windows instalás la nueva versión cuando querés. En Linux, la release 3.2.4 se publica como paquete .tar.gz y no documenta actualización automática: para actualizar, descargás el paquete nuevo y lo instalás encima.",
+      "faq.a11": "El launcher avisa cuando hay una versión nueva y las actualizaciones son gratuitas; en Windows instalás la nueva versión cuando querés. En Linux, la release 3.2.5 se publica como paquete .tar.gz y no documenta actualización automática: para actualizar, descargás el paquete nuevo y lo instalás encima.",
       "faq.q12": "¿Qué pasó con las capas?",
       "faq.a12": "La pestaña Capas está en pausa mientras se termina el sistema de suscripción: muestra el aviso, la lista de lo que va a incluir y no deja elegir, importar ni guardar una capa. El PNG que ya estuviera en el perfil no se borra.",
       "faq.q13": "¿El launcher pide cuenta o usa telemetría?",
@@ -291,7 +297,7 @@
       "install.desc": "Descargá, instalá en Windows o Linux y elegí versión. El launcher se encarga del resto.",
       "install.s1.num": "Paso 01",
       "install.s1.title": "Descargá el instalador",
-      "install.s1.desc": "Bajá el .exe oficial desde esta página. Son 33 MB y no hace falta registrarse.",
+      "install.s1.desc": "Bajá el .exe oficial desde esta página. Son 32 MB y no hace falta registrarse.",
       "install.s2.num": "Paso 02",
       "install.s2.title": "Ejecutalo y esperá",
       "install.s2.desc": "Se instala por usuario en tu carpeta local, sin pedir permisos de administrador, y crea los accesos directos.",
@@ -374,6 +380,33 @@
       "hist.v322.i3": "Minimizar desde pantalla completa ya no vuelve a pantalla completa sin pedirlo: el regreso automático vence a los 20 s.",
       "hist.v322.i4": "Techo de rendimiento: en equipos de 2 núcleos o 4 GB, el perfil mínimo ya no cede al máximo al cambiar ajustes a mano.",
       "hist.v322.i5": "Detección de hardware por nombre de CPU y RAM real, con override RAGSMCTIER; el video de fondo se apaga en caliente si el equipo no lo sostiene.",
+      "hist.v325.title": "Splash nativo, mods completos y multi-skin",
+      "hist.v325.i1": "Arranque en dos fases: el runner nativo abre un splash centrado de 560×360 con fondo oscuro, título y panel Cargando..., mientras Rust y Flutter se inicializan en segundo plano. Desaparece la ventana negra intermedia.",
+      "hist.v325.i2": "Mods con los dos catálogos completos: Modrinth y CurseForge se consultan en paralelo y se intercalan en la misma grilla con portada real y total combinado, no solo los populares.",
+      "hist.v325.i3": "Multi-skin: biblioteca local de skins guardadas (skins/library) para cambiar de skin activa sin salir del perfil; la skin activa sigue guardada por UUID.",
+      "hist.v325.i4": "Recursos renovado: portada propia, buscador y filtros de categorías con chips compactos.",
+      "hist.v325.i5": "RagsClient: sección de ediciones optimizadas (Rendimiento y Aventura) que crea la instancia en un clic con el loader recomendado.",
+      "hist.v325.i6": "Barra lateral colapsable para pantallas chicas.",
+      "hist.v325.i7": "macOS preparado en el código (carga del núcleo en Frameworks, rutas de Java y empaquetado); sin binario publicado: falta compilarlo en una Mac con Xcode.",
+      "hist.v325.i8": "Build Linux x86_64 3.2.5 publicado el 23 dic 2026: .tar.gz de 33,7 MB con install.sh y uninstall.sh, instalación por usuario en ~/.local sin sudo y Java automático Temurin. Requiere glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
+      "hist.v325.title": "Splash nativo, mods completos y multi-skin",
+      "hist.v325.i1": "Arranque en dos fases: el runner nativo abre un splash centrado de 560×360 con fondo oscuro, título y panel Cargando..., mientras Rust y Flutter se inicializan en segundo plano. Desaparece la ventana negra intermedia.",
+      "hist.v325.i2": "Mods con los dos catálogos completos: Modrinth y CurseForge se consultan en paralelo y se intercalan en la misma grilla con portada real y total combinado, no solo los populares.",
+      "hist.v325.i3": "Multi-skin: biblioteca local de skins guardadas (skins/library) para cambiar de skin activa sin salir del perfil; la skin activa sigue guardada por UUID.",
+      "hist.v325.i4": "Recursos renovado: portada propia, buscador y filtros de categorías con chips compactos.",
+      "hist.v325.i5": "RagsClient: sección de ediciones optimizadas (Rendimiento y Aventura) que crea la instancia en un clic con el loader recomendado.",
+      "hist.v325.i6": "Barra lateral colapsable para pantallas chicas.",
+      "hist.v325.i7": "macOS preparado en el código (carga del núcleo en Frameworks, rutas de Java y empaquetado); sin binario publicado: falta compilarlo en una Mac con Xcode.",
+      "hist.v325.i8": "Build Linux x86_64 3.2.5 publicado el 23 dic 2026: .tar.gz de 33,7 MB con install.sh y uninstall.sh, instalación por usuario en ~/.local sin sudo y Java automático Temurin. Requiere glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
+      "hist.v325.title": "Splash nativo, mods completos y multi-skin",
+      "hist.v325.i1": "Arranque en dos fases: el runner nativo abre un splash centrado de 560×360 con fondo oscuro, título y panel Cargando..., mientras Rust y Flutter se inicializan en segundo plano. Desaparece la ventana negra intermedia.",
+      "hist.v325.i2": "Mods con los dos catálogos completos: Modrinth y CurseForge se consultan en paralelo y se intercalan en la misma grilla con portada real y total combinado, no solo los populares.",
+      "hist.v325.i3": "Multi-skin: biblioteca local de skins guardadas (skins/library) para cambiar de skin activa sin salir del perfil; la skin activa sigue guardada por UUID.",
+      "hist.v325.i4": "Recursos renovado: portada propia, buscador y filtros de categorías con chips compactos.",
+      "hist.v325.i5": "RagsClient: sección de ediciones optimizadas (Rendimiento y Aventura) que crea la instancia en un clic con el loader recomendado.",
+      "hist.v325.i6": "Barra lateral colapsable para pantallas chicas.",
+      "hist.v325.i7": "macOS preparado en el código (carga del núcleo en Frameworks, rutas de Java y empaquetado); sin binario publicado: falta compilarlo en una Mac con Xcode.",
+      "hist.v325.i8": "Build Linux x86_64 3.2.5 publicado el 23 dic 2026: .tar.gz de 33,7 MB con install.sh y uninstall.sh, instalación por usuario en ~/.local sin sudo y Java automático Temurin. Requiere glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
       "hist.v324.title": "Capas en pausa y build para Linux",
       "hist.v324.linux": "Build Linux x86_64 publicado el 18 dic 2026: paquete .tar.gz de 35.4 MB con install.sh y uninstall.sh, instalación por usuario en ~/.local sin sudo, Java automático Temurin y la misma interfaz. Requiere glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
       "hist.v324.i1": "La pestaña Capas queda bloqueada mientras se termina el sistema de suscripción: muestra el aviso, la lista de lo que va a incluir y no deja elegir, importar ni guardar una capa. El PNG que ya estuviera en el perfil no se borra.",
@@ -416,7 +449,7 @@
       "nav.community": "Community",
       "nav.downloadCta": "Download",
 
-      "hero.badge": "v3.2.4 out now",
+      "hero.badge": "v3.2.5 out now",
       "hero.title1": "The launcher",
       "hero.title2": "Minecraft deserved.",
       "hero.sub": "Fast, simple, and with an identity of its own. Everything you need to play, in one place.",
@@ -424,7 +457,7 @@
       "hero.cta2": "See screenshots",
       "hero.meta1": "Free",
       "hero.meta2": "No sign-up",
-      "hero.meta3": "Windows 10/11 · Linux x86_64 · v3.2.4",
+      "hero.meta3": "Windows 10/11 · Linux x86_64 · v3.2.5",
       "hero.stat1": "Recommended version",
       "hero.stat2": "Supported loaders",
       "hero.stat3": "Mod manager",
@@ -483,12 +516,12 @@
       "video.eyebrow": "Video",
       "video.title1": "See it in action.",
       "video.title2": "29 seconds.",
-      "video.desc": "A real tour of RagsMc Launcher 3.2.4: home, installs, mods, profile and settings. No audio.",
+      "video.desc": "A real tour of RagsMc Launcher: home, installs, mods, profile and settings. No audio.",
       "video.meta": "29 s · no audio · 720p",
       "video.play": "Play video",
       "video.playAria": "Play the launcher video (29 seconds, no audio)",
-      "video.aria": "RagsMc Launcher 3.2.4 video: home, installs, mods, profile and settings. 29 seconds, no audio.",
-      "video.cap": "Official RagsMc Launcher 3.2.4 video, built from real launcher captures. 29-second H.264 MP4, no audio track.",
+      "video.aria": "RagsMc Launcher video: home, installs, mods, profile and settings. 29 seconds, no audio.",
+      "video.cap": "Official RagsMc Launcher video, built from real launcher captures. 29-second H.264 MP4, no audio track.",
 
       "cmp.eyebrow": "Comparison",
       "cmp.title1": "No hype,",
@@ -516,7 +549,7 @@
       "cmp.r6.a": "Built-in skin studio and local skins in multiplayer",
       "cmp.r6.b": "Changed from the Minecraft website",
       "cmp.r7.f": "Updates",
-      "cmp.r7.a": "Notifies you of new versions; on Linux you install over it (3.2.4 has no auto-update)",
+      "cmp.r7.a": "Notifies you of new versions; on Linux you install over it (3.2.5 has no auto-update)",
       "cmp.r7.b": "Updates itself",
       "cmp.note": "Official launcher facts reflect its public behavior as of December 2026 and may change. RagsMc Launcher is not affiliated with Mojang Studios or Microsoft.",
 
@@ -538,6 +571,12 @@
       "roadmap.r3.title": "Mods 2.0",
       "roadmap.r3.desc": "Enable, disable, and update mods without leaving the launcher.",
       "roadmap.v324.title": "Linux x86_64",
+      "roadmap.v325.title": "Splash, multi-skin and macOS groundwork",
+      "roadmap.v325.desc": "Startup without the black window, Modrinth and CurseForge mods in parallel, skin library and macOS code prepared.",
+      "roadmap.v325.title": "Splash, multi-skin and macOS groundwork",
+      "roadmap.v325.desc": "Startup without the black window, Modrinth and CurseForge mods in parallel, skin library and macOS code prepared.",
+      "roadmap.v325.title": "Splash, multi-skin and macOS groundwork",
+      "roadmap.v325.desc": "Startup without the black window, Modrinth and CurseForge mods in parallel, skin library and macOS code prepared.",
       "roadmap.v324.desc": "Full Linux port with installer, automatic Java and the same interface.",
       "roadmap.r4.title": "macOS",
       "roadmap.r4.desc": "Coming soon, no confirmed date: the macOS port is phase v3.4 and ships when it's ready.",
@@ -573,11 +612,11 @@
       "download.sideStatus": "Stable",
       "download.metaVersion": "Version",
       "download.metaDate": "Published",
-      "download.metaDateWin": "Windows: Dec 14, 2026",
-      "download.metaDateLinux": "Linux: Dec 18, 2026",
+      "download.metaDateWin": "Windows: Dec 23, 2026",
+      "download.metaDateLinux": "Linux: Dec 23, 2026",
       "download.metaSize": "Size",
-      "download.metaSizeWin": "Windows: 33.8 MB (ZIP 37.3 MB)",
-      "download.metaSizeLinux": "Linux: 35.4 MB",
+      "download.metaSizeWin": "Windows: 32.2 MB (ZIP 35.6 MB)",
+      "download.metaSizeLinux": "Linux: 33.7 MB",
       "download.metaPlatform": "Platform",
       "download.metaPlatformValue": "Windows 10/11 64-bit \u00b7 Linux x86_64 (glibc 2.39+)",
       "download.includesTitle": "Includes",
@@ -591,7 +630,7 @@
       "trust.cmdWinPs": "Windows · PowerShell",
       "trust.cmdWinCmd": "Windows · CMD",
       "trust.cmdLinux": "Linux · terminal",
-      "trust.zip": "Downloaded the portable ZIP? Use the same command with RagsMC_Launcher_Setup_v3.2.4.zip.",
+      "trust.zip": "Downloaded the portable ZIP? Use the same command with RagsMC_Launcher_Setup_v3.2.5.zip.",
       "trust.linuxHint": "On Linux, keep the .sha256 file in the same folder as the .tar.gz: sha256sum -c reads it automatically.",
       "trust.foot": "Full guide, with all three hashes and what to do if it doesn't match:",
       "trust.guide": "How to verify the SHA-256",
@@ -633,7 +672,7 @@
       "faq.q6": "Does it work on low-end PCs?",
       "faq.a6": "Yes. It reads real cores and RAM and picks one of four profiles: on 2-4 GB machines it turns off shadows, blur, animations and video, and idle CPU drops to 0.16%. The real limit is the runtime: Windows 10/11 64-bit with D3D11, or OpenGL on Linux.",
       "faq.q7": "Does it work on Linux or macOS?",
-      "faq.a7": "Linux x86_64 yes, since 3.2.4 (Dec 18, 2026): a 35.4 MB .tar.gz package with per-user install to ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 and OpenGL. macOS is on the roadmap as phase v3.4 and listed as coming soon, with no confirmed date.",
+      "faq.a7": "Linux x86_64 yes, since 3.2.4: a 33.7 MB .tar.gz package (3.2.5, Dec 23, 2026) with per-user install to ~/.local, glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+), GTK 3 and OpenGL. macOS is on the roadmap as phase v3.4 and listed as coming soon, with no confirmed date.",
       "faq.a7link": "Read the Linux installation guide",
       "faq.q8": "How do I verify the download is authentic?",
       "faq.a8": "Compute the file's SHA-256 and compare it with the one published in the download section. On Windows you can use certutil or Get-FileHash; on Linux, sha256sum -c with the .sha256 file. If it doesn't match, don't run the file and download it again.",
@@ -645,7 +684,7 @@
       "faq.a10": "Yes. You can play with a non-premium account or sign in with Microsoft, and switch between accounts without restarting the launcher. On offline servers the chosen skin shows up with authlib-injector 1.2.8 and the local skin server.",
       "faq.a10link": "Read the accounts and skins guide",
       "faq.q11": "Does the launcher update itself?",
-      "faq.a11": "The launcher notifies you when a new version is out and updates are free; on Windows you install the new version whenever you want. On Linux, release 3.2.4 ships as a .tar.gz package and does not document automatic updates: to update, download the new package and install it over the old one.",
+      "faq.a11": "The launcher notifies you when a new version is out and updates are free; on Windows you install the new version whenever you want. On Linux, release 3.2.5 ships as a .tar.gz package and does not document automatic updates: to update, download the new package and install it over the old one.",
       "faq.q12": "What happened to capes?",
       "faq.a12": "The Capes tab is paused while the subscription system is finished: it shows the notice and the list of what it will include, and doesn't let you pick, import or save a cape. A PNG already in the profile is not deleted.",
       "faq.q13": "Does the launcher require an account or use telemetry?",
@@ -692,7 +731,7 @@
       "install.desc": "Download, install on Windows or Linux, and pick a version. The launcher handles the rest.",
       "install.s1.num": "Step 01",
       "install.s1.title": "Download the installer",
-      "install.s1.desc": "Get the official .exe from this page. It's 33 MB and needs no sign-up.",
+      "install.s1.desc": "Get the official .exe from this page. It's 32 MB and needs no sign-up.",
       "install.s2.num": "Step 02",
       "install.s2.title": "Run it and wait",
       "install.s2.desc": "It installs per user in your local folder without administrator rights, and creates the shortcuts.",
@@ -775,6 +814,33 @@
       "hist.v322.i3": "Minimising from fullscreen no longer returns to fullscreen on its own: the automatic resume expires after 20 s.",
       "hist.v322.i4": "Performance ceiling: on 2-core or 4 GB machines the minimal profile no longer yields to maximum when settings are changed by hand.",
       "hist.v322.i5": "Hardware detection by CPU name and real RAM, with a RAGSMCTIER override; the background video switches off live when the machine cannot hold it.",
+      "hist.v325.title": "Native splash, full mods and multi-skin",
+      "hist.v325.i1": "Two-phase startup: the native runner opens a centred 560×360 splash with a dark background, title and Loading... panel while Rust and Flutter initialise in the background. The intermediate black window is gone.",
+      "hist.v325.i2": "Mods with both full catalogues: Modrinth and CurseForge are queried in parallel and interleaved in the same grid with real cover art and a combined total, not just popular ones.",
+      "hist.v325.i3": "Multi-skin: local library of saved skins (skins/library) to switch the active skin without leaving the profile; the active skin is still stored by UUID.",
+      "hist.v325.i4": "Redesigned Resources: its own header art, search and category filters with compact chips.",
+      "hist.v325.i5": "RagsClient: optimised editions section (Performance and Adventure) that creates the instance in one click with the recommended loader.",
+      "hist.v325.i6": "Collapsible sidebar for small screens.",
+      "hist.v325.i7": "macOS groundwork in code (core loaded from Frameworks, Java roots and packaging); no published binary yet: it still has to be built on a Mac with Xcode.",
+      "hist.v325.i8": "Linux x86_64 3.2.5 build published on Dec 23, 2026: 33.7 MB .tar.gz with install.sh and uninstall.sh, per-user install to ~/.local with no sudo and automatic Temurin Java. Requires glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
+      "hist.v325.title": "Native splash, full mods and multi-skin",
+      "hist.v325.i1": "Two-phase startup: the native runner opens a centred 560×360 splash with a dark background, title and Loading... panel while Rust and Flutter initialise in the background. The intermediate black window is gone.",
+      "hist.v325.i2": "Mods with both full catalogues: Modrinth and CurseForge are queried in parallel and interleaved in the same grid with real cover art and a combined total, not just popular ones.",
+      "hist.v325.i3": "Multi-skin: local library of saved skins (skins/library) to switch the active skin without leaving the profile; the active skin is still stored by UUID.",
+      "hist.v325.i4": "Redesigned Resources: its own header art, search and category filters with compact chips.",
+      "hist.v325.i5": "RagsClient: optimised editions section (Performance and Adventure) that creates the instance in one click with the recommended loader.",
+      "hist.v325.i6": "Collapsible sidebar for small screens.",
+      "hist.v325.i7": "macOS groundwork in code (core loaded from Frameworks, Java roots and packaging); no published binary yet: it still has to be built on a Mac with Xcode.",
+      "hist.v325.i8": "Linux x86_64 3.2.5 build published on Dec 23, 2026: 33.7 MB .tar.gz with install.sh and uninstall.sh, per-user install to ~/.local with no sudo and automatic Temurin Java. Requires glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
+      "hist.v325.title": "Native splash, full mods and multi-skin",
+      "hist.v325.i1": "Two-phase startup: the native runner opens a centred 560×360 splash with a dark background, title and Loading... panel while Rust and Flutter initialise in the background. The intermediate black window is gone.",
+      "hist.v325.i2": "Mods with both full catalogues: Modrinth and CurseForge are queried in parallel and interleaved in the same grid with real cover art and a combined total, not just popular ones.",
+      "hist.v325.i3": "Multi-skin: local library of saved skins (skins/library) to switch the active skin without leaving the profile; the active skin is still stored by UUID.",
+      "hist.v325.i4": "Redesigned Resources: its own header art, search and category filters with compact chips.",
+      "hist.v325.i5": "RagsClient: optimised editions section (Performance and Adventure) that creates the instance in one click with the recommended loader.",
+      "hist.v325.i6": "Collapsible sidebar for small screens.",
+      "hist.v325.i7": "macOS groundwork in code (core loaded from Frameworks, Java roots and packaging); no published binary yet: it still has to be built on a Mac with Xcode.",
+      "hist.v325.i8": "Linux x86_64 3.2.5 build published on Dec 23, 2026: 33.7 MB .tar.gz with install.sh and uninstall.sh, per-user install to ~/.local with no sudo and automatic Temurin Java. Requires glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
       "hist.v324.title": "Capes paused and Linux build",
       "hist.v324.linux": "Linux x86_64 build published on Dec 18, 2026: 35.4 MB .tar.gz package with install.sh and uninstall.sh, per-user install to ~/.local with no sudo, automatic Temurin Java and the same interface. Requires glibc 2.39+ (Ubuntu 24.04+, Debian 13+, Fedora 40+).",
       "hist.v324.i1": "The Capes tab is locked while the subscription system is finished: it shows the notice and what the feature will include, and it no longer lets you pick, import or save a cape. A cape already stored in the profile is not deleted.",
@@ -1073,8 +1139,8 @@
 
     if ("IntersectionObserver" in window) {
       /* Observar la seccion, no el carrusel: si el observer apunta a un hijo,
-         Chrome tiene que renderizar la seccion entera (y su content-visibility
-         deja de servir). */
+         Chrome tiene que medir la seccion entera y se pierde el ahorro de las
+         secciones diferidas. */
       const galleryBox = gallery.closest("section") || gallery;
       new IntersectionObserver((entries) => {
         galleryVisible = entries[0].isIntersecting;
@@ -1325,6 +1391,68 @@
     });
   });
 
+  /* ---------- Secciones diferidas ----------
+     La clase lazy-sec (boot del head) deja las secciones lejanas con
+     content-visibility:hidden. Aca se observan sus cajas (existen con el alto
+     estimado de contain-intrinsic-size) y se les pone .near cuando estan a
+     ~1.2 pantallas: el layout se paga al acercarse y no en el arranque.
+     El observer mira contenedores, nunca .reveal sueltos. */
+  function initLazySections() {
+    const html = document.documentElement;
+    /* El poster del video es 31 KB y el scanner de precarga lo pide aunque la
+       seccion este diferida: pisaba a la imagen del hero en el arranque. Sale
+       de data-poster y se asigna recien cuando la seccion esta cerca. */
+    const loadPosters = (root) => {
+      const vids = $$("video[data-poster]", root || document);
+      vids.forEach((v) => {
+        v.poster = v.getAttribute("data-poster");
+        v.removeAttribute("data-poster");
+      });
+    };
+    if (!html.classList.contains("lazy-sec") || !("IntersectionObserver" in window)) { loadPosters(); return; }
+    const proj = document.getElementById("proyecto");
+    const secs = $$("main > .section:not(.hero):not(#proyecto), .site-footer");
+    if (proj) secs.unshift(proj);
+    if (!secs.length) { html.classList.remove("lazy-sec"); loadPosters(); return; }
+    let io = null;
+    let ioProj = null;
+    const reveal = (el) => {
+      if (el.classList.contains("near")) return;
+      el.classList.add("near");
+      if (el.querySelector("video[data-poster]")) loadPosters(el);
+      if (io) io.unobserve(el);
+      if (ioProj) ioProj.unobserve(el);
+    };
+    io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) reveal(entry.target); });
+    }, { rootMargin: "120% 0px 120% 0px", threshold: 0 });
+    secs.forEach((el) => { if (el !== proj) io.observe(el); });
+    /* #proyecto arranca oculto igual que el resto, pero se revela recien cuando
+       de verdad asoma a la vista (margen negativo abajo): el hero ocupa 100svh,
+       asi que en la carga queda fuera y su SVG, video y tarjetas no se maquetan
+       durante el arranque. */
+    if (proj) {
+      ioProj = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) reveal(entry.target); });
+      }, { rootMargin: "0px 0px -96px 0px", threshold: 0 });
+      ioProj.observe(proj);
+    }
+    /* Con #ancla se materializa todo lo que queda hasta el destino para que
+       el salto no se apoye en alturas estimadas. */
+    const revealTo = (hash) => {
+      if (!hash || hash.length < 2) return;
+      const target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      secs.forEach((el) => {
+        if (el === target || (el.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING)) reveal(el);
+      });
+    };
+    revealTo(window.location.hash);
+    window.addEventListener("hashchange", () => revealTo(window.location.hash));
+    /* Marca para el failsafe del boot: el observer quedo armado. */
+    html.setAttribute("data-lazy", "on");
+  }
+
   /* ---------- Reveals ---------- */
   function initReveals() {
     const elements = $$(".reveal");
@@ -1336,11 +1464,11 @@
       return;
     }
     /* Se observa el contenedor, no cada hijo. Observar 60 .reveal sueltos
-       obliga a Chrome a renderizar TODAS las secciones con content-visibility
-       para calcular su interseccion, y eso apagaba el ahorro de layout en
-       movil (1 s de Style & Layout, TBT ~230 ms). Con un observer por seccion
-       el navegador solo mide la caja grande; los hijos se revelan cuando la
-       seccion ya entro. */
+       obliga a Chrome a maquetar TODAS las secciones diferidas para calcular
+       su interseccion, y eso apagaba el ahorro de layout en movil (1 s de
+       Style & Layout, TBT ~230 ms). Con un observer por seccion el navegador
+       solo mide la caja grande; los hijos se revelan cuando la seccion ya
+       entro. */
     const groups = new Map();
     elements.forEach((el) => {
       const box = el.closest("section, footer") || document.body;
@@ -1428,7 +1556,7 @@
       const now = Date.now();
       if (header) header.classList.toggle("scrolled", y > 18);
       /* el alto real del documento se refresca dos veces por segundo, no en
-         cada frame: content-visibility lo cambia a medida que se materializa */
+         cada frame: cambia cuando una seccion diferida pasa a .near */
       if (now - lastMeasure > 500) {
         docMax = document.documentElement.scrollHeight - window.innerHeight;
         lastMeasure = now;
@@ -1552,6 +1680,7 @@
 
   applyTheme(initialTheme, false);
   applyLang(lang, false);
+  initLazySections();
   /* Las 53 apariciones estan todas debajo del pliegue (la primera recien en la
      seccion 02). Programarlas en tiempo libre saca su estilo y layout del
      primer long task sin cambiar nada de lo que se ve al entrar. */
